@@ -28,13 +28,15 @@ nav a{text-decoration:none}
 .btn:active{transform:scale(.97)}
 header .btn{padding:8px 16px;font-size:.9rem}
 a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:3px}
-.flight{height:340vh}
+.flight{height:560vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
-.wall{overflow:hidden;padding:96px 0 0}
-.wall .row{display:flex;gap:6px;margin-bottom:6px;width:max-content;will-change:transform}
-.wall img{display:block;height:clamp(110px,17vw,220px);aspect-ratio:3/2;object-fit:cover;background:var(--deep)}
-@media(prefers-reduced-motion:reduce){.wall .rows{overflow-x:auto}}
+.wall{overflow:hidden;padding:32px 0 8px}
+.strip{display:flex;width:max-content;animation:slide 320s linear infinite}
+.wall img{display:block;flex:none;height:72px;width:108px;margin-right:4px;object-fit:cover;background:var(--deep);border-radius:4px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:760px){.wall img{height:54px;width:81px}.strip{animation-duration:260s}}
+@media(prefers-reduced-motion:reduce){.strip{animation:none}.wall{overflow-x:auto}}
 .tag,#pin{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
 .tag{font:11px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--light);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;transition:opacity 200ms}
 .tag i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;background:linear-gradient(#8fe3e4,#8fe3e4) 0 0/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 0 0/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 100% 0/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 100% 0/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 0 100%/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 0 100%/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 100% 100%/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 100% 100%/1px 9px;background-repeat:no-repeat}
@@ -161,8 +163,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="cap last"><h2>Your business, on the map.</h2><div class="go"><a class="btn" href="#contact">Get on the map</a></div></div>
 </div>
 </div>
-<section class="wall" aria-label="Photographs of Earth and space from NASA"><div class="wrap"><h2>The view from up here.</h2></div>
-<div class="rows"><div class="row"><img src="img/01.jpg" alt="" loading="lazy" decoding="async"><img src="img/02.jpg" alt="" loading="lazy" decoding="async"><img src="img/03.jpg" alt="" loading="lazy" decoding="async"><img src="img/04.jpg" alt="" loading="lazy" decoding="async"><img src="img/05.jpg" alt="" loading="lazy" decoding="async"><img src="img/06.jpg" alt="" loading="lazy" decoding="async"><img src="img/07.jpg" alt="" loading="lazy" decoding="async"><img src="img/08.jpg" alt="" loading="lazy" decoding="async"><img src="img/09.jpg" alt="" loading="lazy" decoding="async"><img src="img/10.jpg" alt="" loading="lazy" decoding="async"><img src="img/11.jpg" alt="" loading="lazy" decoding="async"><img src="img/12.jpg" alt="" loading="lazy" decoding="async"></div><div class="row"><img src="img/13.jpg" alt="" loading="lazy" decoding="async"><img src="img/14.jpg" alt="" loading="lazy" decoding="async"><img src="img/15.jpg" alt="" loading="lazy" decoding="async"><img src="img/16.jpg" alt="" loading="lazy" decoding="async"><img src="img/17.jpg" alt="" loading="lazy" decoding="async"><img src="img/18.jpg" alt="" loading="lazy" decoding="async"><img src="img/19.jpg" alt="" loading="lazy" decoding="async"><img src="img/20.jpg" alt="" loading="lazy" decoding="async"><img src="img/21.jpg" alt="" loading="lazy" decoding="async"><img src="img/22.jpg" alt="" loading="lazy" decoding="async"><img src="img/23.jpg" alt="" loading="lazy" decoding="async"><img src="img/24.jpg" alt="" loading="lazy" decoding="async"></div><div class="row"><img src="img/25.jpg" alt="" loading="lazy" decoding="async"><img src="img/26.jpg" alt="" loading="lazy" decoding="async"><img src="img/27.jpg" alt="" loading="lazy" decoding="async"><img src="img/28.jpg" alt="" loading="lazy" decoding="async"><img src="img/29.jpg" alt="" loading="lazy" decoding="async"><img src="img/30.jpg" alt="" loading="lazy" decoding="async"><img src="img/31.jpg" alt="" loading="lazy" decoding="async"><img src="img/32.jpg" alt="" loading="lazy" decoding="async"><img src="img/33.jpg" alt="" loading="lazy" decoding="async"><img src="img/34.jpg" alt="" loading="lazy" decoding="async"><img src="img/35.jpg" alt="" loading="lazy" decoding="async"><img src="img/36.jpg" alt="" loading="lazy" decoding="async"></div></div></section>
+
 <section class="pad" id="services"><div class="wrap"><h2>What we do.</h2>
 <ul class="cards">
 <li><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M3 12h26M8 9h.1M12 9h.1"/></svg><h3>Websites</h3><p>New or rebuilt. Clean, quick and easy on a phone.</p></li>
@@ -191,12 +192,10 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <p class="num">Or WhatsApp us on 079 447 3865.</p>
 </form></div></section>
 </main>
+<div class="wall" aria-label="Photographs of Earth and space from NASA"><div class="strip"><img src="img/01.jpg" alt="" loading="lazy" decoding="async"><img src="img/02.jpg" alt="" loading="lazy" decoding="async"><img src="img/03.jpg" alt="" loading="lazy" decoding="async"><img src="img/04.jpg" alt="" loading="lazy" decoding="async"><img src="img/05.jpg" alt="" loading="lazy" decoding="async"><img src="img/06.jpg" alt="" loading="lazy" decoding="async"><img src="img/07.jpg" alt="" loading="lazy" decoding="async"><img src="img/08.jpg" alt="" loading="lazy" decoding="async"><img src="img/09.jpg" alt="" loading="lazy" decoding="async"><img src="img/10.jpg" alt="" loading="lazy" decoding="async"><img src="img/11.jpg" alt="" loading="lazy" decoding="async"><img src="img/12.jpg" alt="" loading="lazy" decoding="async"><img src="img/13.jpg" alt="" loading="lazy" decoding="async"><img src="img/14.jpg" alt="" loading="lazy" decoding="async"><img src="img/15.jpg" alt="" loading="lazy" decoding="async"><img src="img/16.jpg" alt="" loading="lazy" decoding="async"><img src="img/17.jpg" alt="" loading="lazy" decoding="async"><img src="img/18.jpg" alt="" loading="lazy" decoding="async"><img src="img/19.jpg" alt="" loading="lazy" decoding="async"><img src="img/20.jpg" alt="" loading="lazy" decoding="async"><img src="img/21.jpg" alt="" loading="lazy" decoding="async"><img src="img/22.jpg" alt="" loading="lazy" decoding="async"><img src="img/23.jpg" alt="" loading="lazy" decoding="async"><img src="img/24.jpg" alt="" loading="lazy" decoding="async"><img src="img/25.jpg" alt="" loading="lazy" decoding="async"><img src="img/26.jpg" alt="" loading="lazy" decoding="async"><img src="img/27.jpg" alt="" loading="lazy" decoding="async"><img src="img/28.jpg" alt="" loading="lazy" decoding="async"><img src="img/29.jpg" alt="" loading="lazy" decoding="async"><img src="img/30.jpg" alt="" loading="lazy" decoding="async"><img src="img/31.jpg" alt="" loading="lazy" decoding="async"><img src="img/32.jpg" alt="" loading="lazy" decoding="async"><img src="img/33.jpg" alt="" loading="lazy" decoding="async"><img src="img/34.jpg" alt="" loading="lazy" decoding="async"><img src="img/35.jpg" alt="" loading="lazy" decoding="async"><img src="img/36.jpg" alt="" loading="lazy" decoding="async"><img src="img/01.jpg" alt="" loading="lazy" decoding="async"><img src="img/02.jpg" alt="" loading="lazy" decoding="async"><img src="img/03.jpg" alt="" loading="lazy" decoding="async"><img src="img/04.jpg" alt="" loading="lazy" decoding="async"><img src="img/05.jpg" alt="" loading="lazy" decoding="async"><img src="img/06.jpg" alt="" loading="lazy" decoding="async"><img src="img/07.jpg" alt="" loading="lazy" decoding="async"><img src="img/08.jpg" alt="" loading="lazy" decoding="async"><img src="img/09.jpg" alt="" loading="lazy" decoding="async"><img src="img/10.jpg" alt="" loading="lazy" decoding="async"><img src="img/11.jpg" alt="" loading="lazy" decoding="async"><img src="img/12.jpg" alt="" loading="lazy" decoding="async"><img src="img/13.jpg" alt="" loading="lazy" decoding="async"><img src="img/14.jpg" alt="" loading="lazy" decoding="async"><img src="img/15.jpg" alt="" loading="lazy" decoding="async"><img src="img/16.jpg" alt="" loading="lazy" decoding="async"><img src="img/17.jpg" alt="" loading="lazy" decoding="async"><img src="img/18.jpg" alt="" loading="lazy" decoding="async"><img src="img/19.jpg" alt="" loading="lazy" decoding="async"><img src="img/20.jpg" alt="" loading="lazy" decoding="async"><img src="img/21.jpg" alt="" loading="lazy" decoding="async"><img src="img/22.jpg" alt="" loading="lazy" decoding="async"><img src="img/23.jpg" alt="" loading="lazy" decoding="async"><img src="img/24.jpg" alt="" loading="lazy" decoding="async"><img src="img/25.jpg" alt="" loading="lazy" decoding="async"><img src="img/26.jpg" alt="" loading="lazy" decoding="async"><img src="img/27.jpg" alt="" loading="lazy" decoding="async"><img src="img/28.jpg" alt="" loading="lazy" decoding="async"><img src="img/29.jpg" alt="" loading="lazy" decoding="async"><img src="img/30.jpg" alt="" loading="lazy" decoding="async"><img src="img/31.jpg" alt="" loading="lazy" decoding="async"><img src="img/32.jpg" alt="" loading="lazy" decoding="async"><img src="img/33.jpg" alt="" loading="lazy" decoding="async"><img src="img/34.jpg" alt="" loading="lazy" decoding="async"><img src="img/35.jpg" alt="" loading="lazy" decoding="async"><img src="img/36.jpg" alt="" loading="lazy" decoding="async"></div></div>
 <footer><div class="wrap">Hailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br><small>Space photos, Earth imagery and satellite models: NASA.</small></div></footer>
 <script>
 (()=>{
-const rows=[...document.querySelectorAll(".wall .row")],wall=document.querySelector(".wall"),calm=matchMedia("(prefers-reduced-motion: reduce)");
-function drift(){if(calm.matches)return;const r=wall.getBoundingClientRect(),k=Math.min(Math.max((innerHeight-r.top)/(innerHeight+r.height),0),1);rows.forEach((el,i)=>{const room=Math.max(el.scrollWidth-innerWidth,0);el.style.transform="translateX("+(-room*(i%2?1-k:k))+"px)"})}
-addEventListener("scroll",drift,{passive:true});addEventListener("resize",drift);drift();
 const pinBtn=document.getElementById("pin");
 window.hopWhatsApp=hopWhatsApp;
 function hopWhatsApp(){const b=document.querySelector("header .wa");b.classList.remove("now");void b.offsetWidth;b.classList.add("now");setTimeout(()=>b.classList.remove("now"),850)}
@@ -304,7 +303,7 @@ function draw(now){
   const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(!w||!h)return;
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   W=w;H=h;const asp=w/h;wide=Math.min(1,asp/1.5);
-  const t=still.matches?3:(now-t0)/1000,s=scrollAmount();sm=still.matches?s:sm+(s-sm)*.14;
+  const t=still.matches?3:(now-t0)/1000,s=scrollAmount();sm=still.matches?s:sm+(s-sm)*.045;
   F=[1/tan/asp,1/tan];
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   // everything is placed as [scroll, across, down, depth] in fractions of the screen, so it drifts and never wanders
@@ -320,8 +319,8 @@ function draw(now){
   for(let i=1;i<=22;i++){const k=i*.55+1;put(hx-dx*k,hy-dy*k-k*k*.006,hz,.62,.8,.95,.55*(1-i/23),.13)}
   put(hx,hy,hz,.3,.7,.8,.5,5.5);put(hx-dx*.15,hy-dy*.15,hz,.93,.97,1,.62,2.3);
   // Earth first, then satellites, then light effects
-  const e=at([[0,[0,-34,-46]],[.42,[0,-27,-44]],[.72,[0,-19,-38]],[1,[0,-13.5,-30]]],sm),R=12;
-  const DUR={lat:-29.85*Math.PI/180,lon:31*Math.PI/180},turn=(1-ease(sm/.9))*1.9+(still.matches?0:Math.sin(t*.1)*.012);
+  const e=at([[0,[0,-34,-46]],[.3,[0,-29.5,-44.5]],[.6,[0,-23,-41]],[.82,[0,-17.5,-35.5]],[1,[0,-13.5,-30]]],sm),R=12;
+  const DUR={lat:-29.85*Math.PI/180,lon:31*Math.PI/180},turn=(1-ease(sm/.95))*.9+(still.matches?0:Math.sin(t*.1)*.012);
   const em=M(T(e[0],e[1],e[2]),RX(DUR.lat-50*Math.PI/180),RY(-DUR.lon+turn),S(R));
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
   gl.bindTexture(gl.TEXTURE_2D,tex);gl.useProgram(earth.p);gl.uniform1i(earth.u.night,1);gl.uniform2f(earth.u.F,...F);gl.bindBuffer(gl.ARRAY_BUFFER,ballB);gl.enableVertexAttribArray(earth.a.p);gl.vertexAttribPointer(earth.a.p,3,gl.FLOAT,false,0,0);
@@ -330,7 +329,7 @@ function draw(now){
   gl.uniformMatrix4fv(earth.u.M,false,M(T(e[0],e[1],e[2]),S(R*1.025)));gl.uniform1f(earth.u.glow,1);gl.drawArrays(gl.TRIANGLES,0,ball.length/3);
   gl.depthMask(true);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.useProgram(mesh.p);gl.uniform2f(mesh.u.F,...F);gl.enableVertexAttribArray(mesh.a.p);gl.enableVertexAttribArray(mesh.a.n);
-  const float=k=>still.matches?0:Math.sin(t*.6+k)*.12;
+  const float=k=>still.matches?0:Math.sin(t*.35+k)*.07;
   // name, across/down/depth per scroll (wide screen, phone), height as a share of the screen, gentle turn
   const craft=[
     ["hailey",[[0,[.14,.74,-16]],[.45,[.22,.63,-16]],[1,[.15,.46,-17]]],[[0,[.24,.80,-16]],[.45,[.26,.62,-16]],[1,[.17,.42,-17]]],.22,()=>M(RY(Math.sin(t*.5)*.3),RX(.08),RZ(-.08)),C.coral],
