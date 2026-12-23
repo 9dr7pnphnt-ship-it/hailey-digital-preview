@@ -304,6 +304,11 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .webprices{margin:0 0 26px}.webprices h3{font-size:1.5rem;margin:0 0 6px}.webprices p{color:var(--soft);margin:0 0 14px}.off{display:inline-block;background:var(--coral);color:#1a0904;border-radius:99px;padding:4px 12px;margin-right:6px}.pricegrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.pricegrid article{background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}.pricegrid h4{margin:0;font-size:1.1rem}.pricegrid p{margin:0 0 6px;font-size:.88rem;flex:1}.pricegrid .market{margin:0}.pricegrid small{color:var(--soft)}.pricegrid strong{font:800 2rem ui-rounded,sans-serif}.webprices .note{font-size:.78rem;margin:12px 0 0}
 .for{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:99px;background:#3fb9bb22;color:#7fe0e2;font-size:.8rem;font-weight:700;scroll-margin-top:90px}
 .wants{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.wants a{padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(159,182,189,.45);color:var(--light);text-decoration:none;font-weight:700;font-size:.92rem;transition:transform 140ms var(--out)}.wants a:active{transform:scale(.97)}@media(hover:hover){.wants a:hover{box-shadow:inset 0 0 0 1.5px var(--coral)}}
+.orbitbox{display:grid;place-items:center;padding:12px}#orbit{width:100%;max-width:440px;touch-action:none;cursor:grab;overflow:visible}
+.score{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}.score b{font:800 4.4rem/1 ui-rounded,"SF Pro Rounded",sans-serif}.score small{color:var(--soft);font-size:1.1rem}.score span{display:block;color:#7fe0e2;font-weight:700}
+.stars{font-size:2.2rem;letter-spacing:6px;line-height:1;width:max-content;background:linear-gradient(90deg,#ffc34a var(--fill,80%),#ffffff26 var(--fill,80%));-webkit-background-clip:text;background-clip:text;color:transparent}
+#bookform{display:flex;flex-direction:column;gap:12px}#bookform[hidden],#booksend[hidden]{display:none}#bookform input{margin-top:6px}.hp{position:absolute;left:-9999px;width:1px;height:1px}#booknote{margin:0;color:#7fe0e2;font-weight:700}#booknote:empty{display:none}
+[hidden]{display:none!important}
 .calhead{display:flex;justify-content:space-between;align-items:center}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
@@ -329,7 +334,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <p class="lead">Real ones. Tap in and have a scroll.</p>
 <div class="sites"><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Plumb Africa</h3><p>Plumbers, but make it space age.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" aria-label="Open the Plumb Africa website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Mesty Olive Oil</h3><p>That tin really pours.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" aria-label="Open the Mesty Olive Oil website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>D-Infotech</h3><p>Whole shop, live map, sorted.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" aria-label="Open the D-Infotech website">Open it &#8599;</a></div></article></div></div></section>
 
-<section class="pad" id="toys"><div class="wrap"><h2>What do you want to do?</h2><div class="wants" role="group" aria-label="Pick a tool"><a href="#book">Book a meeting</a><a href="#t-product">Show off my product</a><a href="#t-room">Let people see it at home</a><a href="#t-old">Refresh my website</a><a href="#t-quote">Get a quote</a><a href="#t-lounge">Sell a whole room</a><a href="#brand">Get a new look</a><a href="#video">Get seen on social</a><a href="#maker">Plan a room</a><a href="#shop">Sell online</a><a href="#chat">Sell on WhatsApp</a></div>
+<section class="pad" id="toys"><div class="wrap"><h2>What do you want to do?</h2><div class="wants" role="group" aria-label="Pick a tool"><a href="#rate">Get reviews</a><a href="#book">Book a meeting</a><a href="#t-product">Show off my product</a><a href="#t-room">Let people see it at home</a><a href="#t-old">Refresh my website</a><a href="#t-quote">Get a quote</a><a href="#t-lounge">Sell a whole room</a><a href="#brand">Get a new look</a><a href="#video">Get seen on social</a><a href="#maker">Plan a room</a><a href="#shop">Sell online</a><a href="#chat">Sell on WhatsApp</a></div>
 <p class="lead">Pick one. Each of these can go on your own website.</p>
 
 <div class="toy pop">
@@ -433,6 +438,17 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="row"><button type="button" class="pill" id="spinit">Turn piece</button><button type="button" class="pill" id="binit">Remove piece</button></div>
 <a class="btn" id="plansend" href="https://wa.me/27794473865">Send my layout</a></div></div></div></section>
 
+<section class="pad" id="rate"><div class="wrap"><span class="for">You want more reviews</span><h2>Rate it from orbit.</h2>
+<p class="lead">Swing the comet round, light up the stars and send your score on WhatsApp.</p>
+<div class="toy pop">
+<div class="stagebox orbitbox"><svg id="orbit" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
+<div class="score" aria-live="polite"><b id="rnum">8</b><small>/10</small><span id="rword">So good</span></div></div>
+<div class="panel"><label class="lbl">Your score<input type="range" id="rscore" min="1" max="10" step="1" value="8"></label>
+<div class="stars" id="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<div><span class="lbl">What stood out?</span><div class="row"><button type="button" class="pill" data-tag="Quick" aria-pressed="false">Quick</button><button type="button" class="pill" data-tag="Friendly" aria-pressed="false">Friendly</button><button type="button" class="pill" data-tag="Great quality" aria-pressed="false">Great quality</button><button type="button" class="pill" data-tag="Good price" aria-pressed="false">Good price</button><button type="button" class="pill" data-tag="Would come back" aria-pressed="false">Would come back</button></div></div>
+<label class="lbl">Tell us more<input type="text" id="rtext" maxlength="140" autocomplete="off"></label>
+<a class="btn" id="rsend" href="https://wa.me/27794473865">Send my rating</a></div></div></div></section>
+
 <section class="pad" id="shop"><div class="wrap"><span class="for" >You want to sell online</span><h2>Your online store.</h2>
 <p class="lead">Add a few things and check out. It's a demo, so nothing gets sold.</p>
 <div class="toy pop">
@@ -451,11 +467,11 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="plans"><article class="plan"><h3>Basic</h3><p>Keeps the lights on.</p><span class="market"><em>Market price</em> <del>R 499</del></span><strong>R 399<small> a month</small></strong><ul><li>Updates and security checks</li><li>Weekly backups</li><li>Contact form checks</li><li>1 hour of changes a month</li></ul><a class="btn" href="#book" data-plan="Basic">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Basic%20care%20package%20%28R399%20a%20month%29.">WhatsApp now</a></article><article class="plan best"><h3>Mid</h3><p>For a business that keeps moving.</p><span class="market"><em>Market price</em> <del>R 999</del></span><strong>R 799<small> a month</small></strong><ul><li>Everything in Basic</li><li>3 hours of changes a month</li><li>Monthly visitor report</li><li>Google listing kept fresh</li></ul><a class="btn" href="#book" data-plan="Mid">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Mid%20care%20package%20%28R799%20a%20month%29.">WhatsApp now</a></article><article class="plan"><h3>Elite</h3><p>We're basically your team.</p><span class="market"><em>Market price</em> <del>R 2 499</del></span><strong>R 1 399<small> a month</small></strong><ul><li>Everything in Mid</li><li>8 hours of changes a month</li><li>2 short social videos a month</li><li>Same day help, monthly sit-down</li></ul><a class="btn" href="#book" data-plan="Elite">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Elite%20care%20package%20%28R1%20399%20a%20month%29.">WhatsApp now</a></article></div></div></section>
 
 <section class="pad" id="book"><div class="wrap"><h2>Book a meeting.</h2>
-<p class="lead">Open the calendar, tap a day and a time, and it lands on our WhatsApp ready to send.</p>
+<p class="lead">Open the calendar, pick a day and a time, and book your spot.</p>
 <button type="button" class="btn" id="bookopen" aria-expanded="false" aria-controls="booktool">Open the calendar</button>
 <div class="toy pop" id="booktool" hidden>
 <div class="panel"><div class="calhead"><button type="button" class="pill" id="prev" aria-label="Month before">&#8249;</button><b id="month"></b><button type="button" class="pill" id="next" aria-label="Next month">&#8250;</button></div><div id="cal"></div></div>
-<div class="panel quote"><span class="lbl">Times</span><div class="row" id="times"></div><p id="picked" aria-live="polite"></p><a class="btn" id="booksend" href="https://wa.me/27794473865?text=">Book it on WhatsApp</a><a class="btn ghost" id="bookmail" hidden>Send by email</a></div></div></div></section>
+<div class="panel quote"><span class="lbl">Times</span><div class="row" id="times"></div><p id="picked" aria-live="polite"></p><form id="bookform" hidden><label class="lbl">Your name<input type="text" id="bname2" maxlength="60" autocomplete="name" required></label><label class="lbl">Your number<input type="text" id="bphone" inputmode="tel" maxlength="20" autocomplete="tel" required></label><input type="text" id="bweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" id="bookgo">Confirm booking</button></form><p id="booknote" aria-live="polite"></p><a class="btn" id="booksend" href="https://wa.me/27794473865?text=">Book it on WhatsApp</a><a class="btn ghost" id="bookmail" hidden>Send by email</a></div></div></div></section>
 
 <section class="pad end"><div class="wrap"><h2>Got an idea? Let's cook.</h2>
 <p class="lead">Send us a voice note, a screenshot or a napkin sketch. We'll take it from there.</p>
@@ -707,12 +723,46 @@ const ROWS=[
 ["Book a meeting", "Bespreek 'n vergadering", "Bhukha umhlangano", "Bhukisha intlanganiso", "Beeletša kopano", "Beeletsa kopano", "Beheletsa kopano"],
 ["Open the calendar", "Maak die kalender oop", "Vula ikhalenda", "Vula ikhalenda", "Bula khalentara", "Bula khalentara", "Bula khalendara"],
 ["Open the calendar, tap a day and a time, and it lands on our WhatsApp ready to send.", "Maak die kalender oop, tik 'n dag en tyd, en dit land op ons WhatsApp, reg om te stuur.", "Vula ikhalenda, thepha usuku nesikhathi, bese kufika ku-WhatsApp yethu kulungele ukuthunyelwa.", "Vula ikhalenda, cofa umhla nexesha, ize ifike ku-WhatsApp yethu ilungele ukuthunyelwa.", "Bula khalentara, kgotla letšatši le nako, gomme e fihla go WhatsApp ya rena e lokile go romelwa.", "Bula khalentara, tobetsa letsatsi le nako, mme e goroga mo WhatsApp ya rona e siame go romelwa.", "Bula khalendara, tobetsa letsatsi le nako, mme e fihla ho WhatsApp ya rona e loketse ho romelwa."],
-["Send by email", "Stuur per e-pos", "Thumela nge-imeyili", "Thumela nge-imeyile", "Romela ka imeile", "Romela ka imeile", "Romela ka imeile"]];
+["Send by email", "Stuur per e-pos", "Thumela nge-imeyili", "Thumela nge-imeyile", "Romela ka imeile", "Romela ka imeile", "Romela ka imeile"],
+["You want more reviews", "Jy wil meer resensies hê", "Ufuna izibuyekezo eziningi", "Ufuna izimvo ezingakumbi", "O nyaka ditshekatsheko tše ntši", "O batla ditshekatsheko tse dintsi", "O batla ditlhahlobo tse ngata"],
+["Rate it from orbit.", "Gee 'n punt uit die ruimte.", "Linganisa usemkhathini.", "Linganisela usemajukujukwini.", "Lekanyetša o le lefaufau.", "Lekanyetsa o le lefaufau.", "Lekanya o le sepakapakeng."],
+["Swing the comet round, light up the stars and send your score on WhatsApp.", "Swaai die komeet om, laat die sterre brand en stuur jou punt op WhatsApp.", "Jikelezisa ikhomethi, khanyisa izinkanyezi uthumele amaphuzu akho ku-WhatsApp.", "Jikelezisa ikhomethi, khanyisa iinkwenkwezi uthumele amanqaku akho ku-WhatsApp.", "Dikološa khomete, tshuma dinaledi gomme o romele dintlha ka WhatsApp.", "Dikolosa khomete, tshuba dinaledi mme o romele dintlha ka WhatsApp.", "Potolosa khomete, bonesa dinaledi mme o romele dintlha ka WhatsApp."],
+["Get reviews", "Kry resensies", "Thola izibuyekezo", "Fumana izimvo", "Hwetša ditshekatsheko", "Bona ditshekatsheko", "Fumana ditlhahlobo"],
+["Your score", "Jou punt", "Amaphuzu akho", "Amanqaku akho", "Dintlha tša gago", "Dintlha tsa gago", "Dintlha tsa hao"],
+["What stood out?", "Wat het uitgestaan?", "Yini egqamile?", "Yintoni ebalaseleyo?", "Ke eng se se tšweletšego?", "Ke eng se se tlhageletseng?", "Ke eng se ipabotseng?"],
+["Quick", "Vinnig", "Kusheshile", "Ikhawulezile", "Ka pela", "Ka bonako", "Ka potlako"],
+["Friendly", "Vriendelik", "Kunobungane", "Ibinobubele", "Ka botho", "Ka botsalano", "Ka botswalle"],
+["Great quality", "Uitstekende gehalte", "Izinga eliphezulu", "Umgangatho ophezulu", "Boleng bjo bobotse", "Boleng jo bontle", "Boleng bo botle"],
+["Good price", "Goeie prys", "Intengo enhle", "Ixabiso elihle", "Theko ye botse", "Tlhwatlhwa e ntle", "Theko e ntle"],
+["Would come back", "Ek sal terugkom", "Ngingabuya", "Ndingabuya", "Nka boa", "Nka boa", "Nka kgutla"],
+["Tell us more", "Vertel ons meer", "Sitshele kabanzi", "Sixelele ngakumbi", "Re botše tše dingwe", "Re bolelele go oketsegileng", "Re bolelle ho eketsehileng"],
+["Send my rating", "Stuur my punt", "Thumela amaphuzu ami", "Thumela amanqaku am", "Romela dintlha tša ka", "Romela dintlha tsa me", "Romela dintlha tsa ka"],
+["Oh no", "Ag nee", "Hawu cha", "Yho hayi", "Aowa", "Nnyaa bathong", "Tjhe bo"],
+["Not great", "Nie goed nie", "Akukuhle kangako", "Akukuhle kangako", "Ga se gabotse", "Ga se sentle", "Ha ho hotle"],
+["Meh", "So-so", "Kahle nje", "Akunto", "Ga se selo", "Ga se sepe", "Ha se letho"],
+["Could be better", "Kan beter wees", "Kungaba ngcono", "Kunokuba ngcono", "Go ka ba kaone", "Go ka nna botoka", "Ho ka ba betere"],
+["Okay", "Orraait", "Kulungile", "Kulungile", "Go lokile", "Go siame", "Ho lokile"],
+["Decent", "Ordentlik", "Kuyagculisa", "Kuyanelisa", "Go a kgotsofatša", "Go a kgotsofatsa", "Ho a kgotsofatsa"],
+["Good", "Goed", "Kuhle", "Kuhle", "Go botse", "Go siame thata", "Ho hotle"],
+["So good", "So goed", "Kuhle kakhulu", "Kuhle kakhulu", "Go botse kudu", "Go monate thata", "Ho monate haholo"],
+["Brilliant", "Briljant", "Kuhle ngokumangalisayo", "Kubalasele", "Go a makatša", "Go gaisa thata", "Ho babatseha"],
+["Out of this world", "Buite hierdie wêreld", "Akukho emhlabeni", "Akukho ehlabathini", "Ga se ga lefase leno", "Ga se ga lefatshe leno", "Ha se ha lefatshe lena"],
+["Open the calendar, pick a day and a time, and book your spot.", "Maak die kalender oop, kies 'n dag en tyd, en bespreek jou plek.", "Vula ikhalenda, khetha usuku nesikhathi, ubhukhe indawo yakho.", "Vula ikhalenda, khetha umhla nexesha, ubhukishe indawo yakho.", "Bula khalentara, kgetha letšatši le nako, gomme o beeletše sebaka sa gago.", "Bula khalentara, tlhopha letsatsi le nako, mme o beeletse sebaka sa gago.", "Bula khalendara, kgetha letsatsi le nako, mme o beheletse sebaka sa hao."],
+["Your number", "Jou nommer", "Inombolo yakho", "Inombolo yakho", "Nomoro ya gago", "Nomoro ya gago", "Nomoro ya hao"],
+["Confirm booking", "Bevestig bespreking", "Qinisekisa ukubhukha", "Qinisekisa ibhukhingi", "Tiišetša peeletšo", "Netefatsa peeletso", "Netefatsa peeletso"],
+["Checking free times…", "Kyk na oop tye…", "Sihlola izikhathi ezivulekile…", "Sijonga amaxesha avulekileyo…", "Re lekola dinako tše di sa lego…", "Re leba dinako tse di santseng di le teng…", "Re sheba dinako tse sa ntseng di le teng…"],
+["That day is full. Try another.", "Daardie dag is vol. Probeer 'n ander.", "Lolo suku lugcwele. Zama olunye.", "Loo mhla uzele. Zama omnye.", "Letšatši leo le tletše. Leka le lengwe.", "Letsatsi leo le tletse. Leka le lengwe.", "Letsatsi leo le tletse. Leka le leng."],
+["Couldn't reach the calendar. Send it on WhatsApp instead.", "Kon nie die kalender bereik nie. Stuur dit eerder op WhatsApp.", "Asikwazanga ukufinyelela ikhalenda. Kuthumele ku-WhatsApp.", "Asikwazanga ukufikelela kwikhalenda. Yithumele ku-WhatsApp.", "Ga re a kgona go fihlelela khalentara. Romela ka WhatsApp.", "Ga re a kgona go fitlhelela khalentara. Romela ka WhatsApp.", "Ha re a kgona ho fihlella khalendara. Romela ka WhatsApp."],
+["Booking…", "Bespreek…", "Siyabhukha…", "Siyabhukisha…", "Re a beeletša…", "Re a beeletsa…", "Re a beheletsa…"],
+["Booked! We'll see you then.", "Bespreek! Ons sien jou dan.", "Kubhukhiwe! Sizokubona ngaleso sikhathi.", "Kubhukishiwe! Siza kukubona ngoko.", "Go beeletšwe! Re tla go bona ka nako yeo.", "Go beeletswe! Re tla go bona ka nako eo.", "Ho beheletswe! Re tla o bona ka nako eo."],
+["Someone just took that time. Pick another.", "Iemand het pas daardie tyd gevat. Kies 'n ander.", "Kukhona osanda kusithatha leso sikhathi. Khetha esinye.", "Kukho osandul' ukulithatha elo xesha. Khetha elinye.", "Motho yo mongwe o sa tšwa go tšea nako yeo. Kgetha ye nngwe.", "Mongwe o sa tswa go tsaya nako eo. Tlhopha e nngwe.", "Motho e mong o sa tswa nka nako eo. Kgetha e nngwe."],
+["Check your name and number.", "Gaan jou naam en nommer na.", "Hlola igama nenombolo yakho.", "Khangela igama nenombolo yakho.", "Lekola leina le nomoro ya gago.", "Tlhola leina le nomoro ya gago.", "Hlahloba lebitso le nomoro ya hao."],
+["Couldn't book. Send it on WhatsApp instead.", "Kon nie bespreek nie. Stuur dit eerder op WhatsApp.", "Asikwazanga ukubhukha. Kuthumele ku-WhatsApp.", "Asikwazanga ukubhukisha. Yithumele ku-WhatsApp.", "Ga re a kgona go beeletša. Romela ka WhatsApp.", "Ga re a kgona go beeletsa. Romela ka WhatsApp.", "Ha re a kgona ho beheletsa. Romela ka WhatsApp."]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
 // remember every piece of text in its English form, then swap it
-const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body",nodes=[];
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body,#rword,#booknote",nodes=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
 const select=document.getElementById("lang");
@@ -1016,7 +1066,10 @@ opener.addEventListener("click",()=>show(box.hidden));
 const hash=()=>{if(location.hash==="#book")show(true)};addEventListener("hashchange",hash);
 $$('a[href="#book"]').forEach(a=>a.addEventListener("click",()=>show(true)));hash();
 // our hours. Weekdays 9 to 4, Saturday mornings. Closed Sundays and public holidays.
-const HOURS={1:["09:00","10:30","12:00","14:00","15:30"],6:["09:00","10:30"]};for(const d of[2,3,4,5])HOURS[d]=HOURS[1];
+const HOURS={1:["09:00","10:00","11:00","12:00","13:00","14:00","15:00"],6:["09:00","10:00","11:00"]};for(const d of[2,3,4,5])HOURS[d]=HOURS[1];
+// the HM booking service link (booking/SETUP.md). Empty = bookings go to WhatsApp by hand
+const BOOKING_URL=window.BOOKING_URL||"";
+const form=$("#bookform"),note=$("#booknote");form.hidden=!BOOKING_URL;$("#booksend").hidden=!!BOOKING_URL;
 const OFF=["2026-12-25","2026-12-26","2027-01-01","2027-03-22","2027-03-26","2027-03-29","2027-04-27","2027-05-01","2027-06-16","2027-08-09","2027-09-24","2027-12-16","2027-12-27"];
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=new Date();today.setHours(0,0,0,0);let month=new Date(today.getFullYear(),today.getMonth(),1),day=null,time=null,plan="";
@@ -1027,7 +1080,12 @@ function send(){const a=$("#booksend"),ready=day&&time;a.classList.toggle("off",
  $("#picked").textContent=ready?long(day)+", "+time:T("Pick a day and a time.");
  const mail=$("#bookmail");mail.hidden=!(MAIL&&ready);if(MAIL)mail.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Meeting request")+"&body="+encodeURIComponent("Hi Hailey Digital, can we meet on "+(ready?long(day)+" at "+time:"")+"?");
  a.href=WA+encodeURIComponent("Hi Hailey Digital, can we sit down on "+(ready?long(day)+" at "+time:"...")+(plan?" to talk about the "+plan+" care package":"")+"?")}
-function times(){const box=$("#times");box.innerHTML="";if(!day)return;for(const h of HOURS[day.getDay()]){const b=Object.assign(document.createElement("button"),{type:"button",className:"pill",textContent:h});b.setAttribute("aria-pressed",h===time);b.addEventListener("click",()=>{time=h;press([...box.children],b);send();window.open($("#booksend").href,"_blank","noopener")});box.appendChild(b)}}
+let asked=0;
+async function times(){const box=$("#times");box.innerHTML="";if(!day)return;let list=HOURS[day.getDay()];
+ if(BOOKING_URL){const mine=++asked;note.textContent=T("Checking free times…");
+  try{const r=await(await fetch(BOOKING_URL+"?date="+key(day))).json();if(mine!==asked)return;list=r.times;note.textContent=list.length?"":T("That day is full. Try another.")}
+  catch(e){if(mine!==asked)return;note.textContent=T("Couldn't reach the calendar. Send it on WhatsApp instead.");$("#booksend").hidden=false}}
+ box.innerHTML="";for(const h of list){const b=Object.assign(document.createElement("button"),{type:"button",className:"pill",textContent:h});b.setAttribute("aria-pressed",h===time);b.addEventListener("click",()=>{time=h;press([...box.children],b);note.textContent="";send();if(!BOOKING_URL)window.open($("#booksend").href,"_blank","noopener")});box.appendChild(b)}}
 function draw(){$("#month").textContent=month.toLocaleDateString(loc(),{month:"long",year:"numeric"});grid.innerHTML="";
  for(const d of["Mo","Tu","We","Th","Fr","Sa","Su"])grid.appendChild(Object.assign(document.createElement("b"),{textContent:d}));
  const lead=(month.getDay()+6)%7,days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
@@ -1038,6 +1096,15 @@ function draw(){$("#month").textContent=month.toLocaleDateString(loc(),{month:"l
 $("#prev").addEventListener("click",()=>{month.setMonth(month.getMonth()-1);draw()});
 $("#next").addEventListener("click",()=>{month.setMonth(month.getMonth()+1);draw()});
 $("#booksend").addEventListener("click",e=>{if(!day||!time)e.preventDefault()});
+form.addEventListener("submit",async e=>{e.preventDefault();if(!day||!time){note.textContent=T("Pick a day and a time.");return}
+ const btn=$("#bookgo");btn.disabled=true;note.textContent=T("Booking…");
+ try{const r=await(await fetch(BOOKING_URL,{method:"POST",body:JSON.stringify({date:key(day),time,name:$("#bname2").value,phone:$("#bphone").value,website:$("#bweb").value,about:plan?plan+" care package":""})})).json();
+  if(r.ok){note.textContent=T("Booked! We'll see you then.")+" "+long(day)+", "+time;time=null;form.reset()}
+  else if(r.error==="taken"){note.textContent=T("Someone just took that time. Pick another.");time=null;await times()}
+  else note.textContent=T(r.error==="details"?"Check your name and number.":"Couldn't book. Send it on WhatsApp instead.");
+  if(r.error==="busy")$("#booksend").hidden=false}
+ catch(err){note.textContent=T("Couldn't book. Send it on WhatsApp instead.");$("#booksend").hidden=false}
+ btn.disabled=false;send()});
 // "Book now" on a package comes to the calendar and remembers which one
 $$("[data-plan]").forEach(a=>a.addEventListener("click",()=>{plan=a.dataset.plan;send()}));
 document.addEventListener("langchange",()=>{draw();send()});
@@ -1104,6 +1171,33 @@ async function play(){const id=++run;body.innerHTML="";input.textContent="";stat
 $$("[data-chat]").forEach(b=>b.addEventListener("click",()=>{name=b.dataset.chat;press($$("[data-chat]"),b);play()}));
 // only runs while it is on screen
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!seen){seen=true;play()}else if(!e.isIntersecting&&seen){seen=false;run++}},{threshold:.3}).observe(body)})();
+
+// ---- rate it from orbit: swing the comet, send the score ----
+(()=>{const svg=$("#orbit");if(!svg)return;const NS="http://www.w3.org/2000/svg",R=128,slider=$("#rscore"),text=$("#rtext");
+const WORDS=["Oh no","Not great","Meh","Could be better","Okay","Decent","Good","So good","Brilliant","Out of this world"];
+const el=(tag,at,to)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);to.appendChild(e);return e};
+const spot=(n,r=R)=>{const a=(n/10)*Math.PI*2-Math.PI/2;return[Math.cos(a)*r,Math.sin(a)*r]};
+el("circle",{r:R,fill:"none",stroke:"#3fb9bb33","stroke-width":2,"stroke-dasharray":"3 7"},svg);
+const trail=el("circle",{r:R,fill:"none",stroke:"#ff6b4a","stroke-width":6,"stroke-linecap":"round",transform:"rotate(-90)",pathLength:100,style:"transition:stroke-dasharray 220ms cubic-bezier(.23,1,.32,1)"},svg);
+const dots=[];for(let n=1;n<=10;n++){const[x,y]=spot(n),d=el("circle",{cx:x,cy:y,r:7,fill:"#1d3c4d"},svg);dots.push(d)}
+const comet=el("g",{},svg);el("circle",{r:19,fill:"#ff6b4a",opacity:.25},comet);el("circle",{r:11,fill:"#ffe3d6"},comet);
+let score=8,dragging=false;
+function burst(){if(still)return;for(let i=0;i<22;i++){const a=i/22*6.283,c=el("circle",{r:2+i%3,fill:i%2?"#ffc34a":"#7fe0e2"},svg);
+ c.animate([{transform:`translate(${Math.cos(a)*60}px,${Math.sin(a)*60}px)`,opacity:1},{transform:`translate(${Math.cos(a)*175}px,${Math.sin(a)*175}px)`,opacity:0}],{duration:750,easing:"cubic-bezier(.23,1,.32,1)",fill:"forwards"}).onfinish=()=>c.remove()}}
+function send(){const tags=$$("[data-tag]").filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.tag);
+ $("#rsend").href=WA+encodeURIComponent("Hi Hailey Digital, my rating is "+score+"/10."+(tags.length?" What stood out: "+tags.join(", ")+".":"")+(text.value.trim()?" "+text.value.trim():""))}
+function set(n){n=Math.max(1,Math.min(10,n));const up=n===10&&score!==10;score=n;slider.value=n;$("#rnum").textContent=n;$("#rword").textContent=T(WORDS[n-1]);
+ const[x,y]=spot(n);comet.style.transform=`translate(${x}px,${y}px)`;trail.setAttribute("stroke-dasharray",n*10+" 100");
+ dots.forEach((d,i)=>d.setAttribute("fill",i<n?"#ffc34a":"#1d3c4d"));$("#stars").style.setProperty("--fill",n*10+"%");send();if(up)burst()}
+const aim=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());let k=Math.atan2(p.x,-p.y)/(Math.PI*2);if(k<0)k+=1;let n=Math.round(k*10)||10;
+ // no jumping from 10 straight round to 1
+ if(dragging&&Math.abs(n-score)>5)n=score>5?10:1;set(n)};
+svg.addEventListener("pointerdown",e=>{aim(e);dragging=true;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener("pointermove",e=>{if(dragging)aim(e)});
+for(const n of["pointerup","pointercancel"])svg.addEventListener(n,()=>dragging=false);
+slider.addEventListener("input",()=>set(+slider.value));text.addEventListener("input",send);
+$$("[data-tag]").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");send()}));
+document.addEventListener("langchange",()=>set(score));set(score)})();
 })();
 </script>
 
