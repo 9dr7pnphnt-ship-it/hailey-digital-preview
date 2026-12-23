@@ -252,6 +252,8 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .toy.one.center{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
 .panel input[type=text]{margin-top:6px}.paynow input{margin-top:6px}
 #brandbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;background:var(--bg-v);color:var(--fg);font-family:var(--font);transition:background-color 250ms}
+#brandbox[data-vibe=cosmic]{--bg-v:#060d16;--fg:#eef3f2;--ac:#ff6b4a;--on:#1a0904;--font:ui-rounded,"SF Pro Rounded",sans-serif;--r:18px}
+#brandbox[data-vibe=cosmic]>div{background:radial-gradient(circle at 70% 15%,#1d3c4d,#0b1a23 70%);color:var(--fg);box-shadow:inset 0 0 0 1px #3fb9bb40}#brandbox[data-vibe=cosmic] .m-sign{background:radial-gradient(circle at 30% 80%,#0f8b8d,#0b1a23 75%)}#brandbox[data-vibe=cosmic] .m-bag i{border-color:#ff6b4a}
 #brandbox[data-vibe=fresh]{--bg-v:#e7f3ea;--fg:#123c2c;--ac:#2f9e6b;--on:#fff;--font:ui-rounded,"SF Pro Rounded",sans-serif;--r:18px}
 #brandbox[data-vibe=bold]{--bg-v:#111;--fg:#fff;--ac:#d7ff3a;--on:#111;--font:Futura,"Century Gothic",sans-serif;--r:2px}
 #brandbox[data-vibe=classic]{--bg-v:#f4eddf;--fg:#2a1f17;--ac:#8c2f39;--on:#fff6e8;--font:Didot,Baskerville,Georgia,serif;--r:4px}
@@ -296,6 +298,9 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .msg.card{width:82%;padding:5px}.msg.card .pic{height:84px;border-radius:8px;background:#ffc93c;display:grid;place-items:center;font-size:2.6rem}.msg.card b{display:block;padding:6px 6px 0}.msg.card span{display:block;padding:0 6px 6px;color:#8696a0;font-size:.8rem}.msg.card .act{border-top:1px solid #ffffff1a;text-align:center;color:#53bdeb;font-weight:700;padding:8px}
 .msg.dots{display:flex;gap:4px;padding:12px}.msg.dots i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:dot 900ms infinite}.msg.dots i:nth-child(2){animation-delay:150ms}.msg.dots i:nth-child(3){animation-delay:300ms}@keyframes dot{40%{transform:translateY(-4px);opacity:.5}}
 .wa-foot{display:flex;gap:8px;padding:9px 10px;background:#202c33;align-items:center}.wa-foot span{flex:1;min-height:36px;background:#2a3942;border-radius:20px;padding:8px 14px;color:#e9edef;font-size:.85rem;overflow:hidden;white-space:nowrap}.wa-foot em{width:36px;height:36px;border-radius:50%;background:#00a884;color:#fff;font-style:normal;display:grid;place-items:center}
+.lab{background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 37% 62%,#ffffffb0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 27%,#bfe9ff 50%,transparent 51%),radial-gradient(1px 1px at 84% 74%,#ffffff90 50%,transparent 51%),radial-gradient(1px 1px at 53% 8%,#ffd9c9 50%,transparent 51%),radial-gradient(1px 1px at 22% 86%,#ffffff70 50%,transparent 51%);background-size:340px 340px,290px 290px,410px 410px,370px 370px,250px 250px,310px 310px}
+.yours{background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 37% 62%,#ffffffb0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 27%,#bfe9ff 50%,transparent 51%),radial-gradient(1px 1px at 84% 74%,#ffffff90 50%,transparent 51%),radial-gradient(1px 1px at 53% 8%,#ffd9c9 50%,transparent 51%),radial-gradient(1px 1px at 22% 86%,#ffffff70 50%,transparent 51%),linear-gradient(transparent 66%,#3fb9bb30 66%,#0b1a23 67%,#050b10),radial-gradient(ellipse at 50% 30%,#1d3c4d,#08131b 75%);background-size:200px 200px,170px 170px,240px 240px,220px 220px,150px 150px,190px 190px,auto,auto}
+.new{background:radial-gradient(circle at 80% 70%,#14384a,#060d16 60%);color:#eef3f2}.new .bar i{background:var(--coral);color:#1a0904}.new svg>circle{fill:#12313f}
 .calhead{display:flex;justify-content:space-between;align-items:center}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
@@ -374,7 +379,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <button type="button" class="swatch" data-for="couch" data-colour="#b85c4a" style="background:#b85c4a" aria-label="Brick couch" aria-pressed="false"></button>
 <button type="button" class="swatch" data-for="couch" data-colour="#4a4e57" style="background:#4a4e57" aria-label="Charcoal couch" aria-pressed="false"></button></div></div>
 <div><span class="lbl">Walls</span><div class="row">
-<button type="button" class="swatch" data-for="wall" data-colour="#efe3cd" style="background:#efe3cd" aria-label="Cream walls" aria-pressed="true"></button>
+<button type="button" class="swatch" data-for="wall" data-colour="#233a5c" style="background:#233a5c" aria-label="Midnight walls" aria-pressed="true"></button><button type="button" class="swatch" data-for="wall" data-colour="#efe3cd" style="background:#efe3cd" aria-label="Cream walls" aria-pressed="false"></button>
 <button type="button" class="swatch" data-for="wall" data-colour="#a9c0a6" style="background:#a9c0a6" aria-label="Sage walls" aria-pressed="false"></button>
 <button type="button" class="swatch" data-for="wall" data-colour="#e8b7a0" style="background:#e8b7a0" aria-label="Peach walls" aria-pressed="false"></button>
 <button type="button" class="pill" id="night" aria-pressed="false">Night time</button></div></div>
@@ -388,9 +393,9 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <p class="lead">Type your business name, pick a vibe and watch it dress up.</p>
 <div class="toy pop one">
 <div class="panel"><label class="lbl">Your business name<input type="text" id="bname" maxlength="18" placeholder="Your Brand" autocomplete="off"></label>
-<div class="row"><button type="button" class="pill" data-vibe-pick="fresh" aria-pressed="true">Fresh</button><button type="button" class="pill" data-vibe-pick="bold" aria-pressed="false">Bold</button><button type="button" class="pill" data-vibe-pick="classic" aria-pressed="false">Classic</button><button type="button" class="pill" data-vibe-pick="playful" aria-pressed="false">Playful</button></div>
+<div class="row"><button type="button" class="pill" data-vibe-pick="cosmic" aria-pressed="true">Cosmic</button><button type="button" class="pill" data-vibe-pick="fresh" aria-pressed="false">Fresh</button><button type="button" class="pill" data-vibe-pick="bold" aria-pressed="false">Bold</button><button type="button" class="pill" data-vibe-pick="classic" aria-pressed="false">Classic</button><button type="button" class="pill" data-vibe-pick="playful" aria-pressed="false">Playful</button></div>
 <a class="btn" id="brandsend" href="https://wa.me/27794473865?text=">Make it mine</a></div>
-<div id="brandbox" data-vibe="fresh"><div class="m-card"><span class="bi"></span><b class="bn"></b><small>Hillcrest · 079 000 0000</small></div>
+<div id="brandbox" data-vibe="cosmic"><div class="m-card"><span class="bi"></span><b class="bn"></b><small>Hillcrest · 079 000 0000</small></div>
 <div class="m-sign"><b class="bn"></b><small>open for business</small></div>
 <div class="m-app"><span class="bi"></span><small class="bn"></small></div>
 <div class="m-bag"><i></i><b class="bn"></b></div></div></div></div></section>
@@ -421,7 +426,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="panel"><label class="lbl">Width <b id="wv"></b><input type="range" id="rw" min="2.5" max="7" step="0.1" value="4.5"></label>
 <label class="lbl">Length <b id="lv"></b><input type="range" id="rl" min="2.5" max="7" step="0.1" value="3.6"></label>
 <div><span class="lbl">Add</span><div class="row"><button type="button" class="pill" data-add="Couch">Couch</button><button type="button" class="pill" data-add="Bed">Bed</button><button type="button" class="pill" data-add="Table">Table</button><button type="button" class="pill" data-add="Chair">Chair</button><button type="button" class="pill" data-add="Cupboard">Cupboard</button><button type="button" class="pill" data-add="Rug">Rug</button><button type="button" class="pill" data-add="Plant">Plant</button></div></div>
-<div><span class="lbl">Floor</span><div class="row"><button type="button" class="swatch" data-floor="#c79a6b" style="background:#c79a6b" aria-label="Oak floor" aria-pressed="true"></button><button type="button" class="swatch" data-floor="#7a5336" style="background:#7a5336" aria-label="Walnut floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#c9c6c0" style="background:#c9c6c0" aria-label="Concrete floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#e9e4da" style="background:#e9e4da" aria-label="Cream tile floor" aria-pressed="false"></button></div></div>
+<div><span class="lbl">Floor</span><div class="row"><button type="button" class="swatch" data-floor="#152a3d" style="background:#152a3d" aria-label="Midnight floor" aria-pressed="true"></button><button type="button" class="swatch" data-floor="#c79a6b" style="background:#c79a6b" aria-label="Oak floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#7a5336" style="background:#7a5336" aria-label="Walnut floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#c9c6c0" style="background:#c9c6c0" aria-label="Concrete floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#e9e4da" style="background:#e9e4da" aria-label="Cream tile floor" aria-pressed="false"></button></div></div>
 <div class="row"><button type="button" class="pill" id="spinit">Turn piece</button><button type="button" class="pill" id="binit">Remove piece</button></div>
 <a class="btn" id="plansend" href="https://wa.me/27794473865">Send my layout</a></div></div></div></section>
 
@@ -653,7 +658,8 @@ const ROWS=[
 ["Order", "Bestel", "Oda", "Odola", "Oda", "Oda", "Odara"],
 ["Pay", "Betaal", "Khokha", "Hlawula", "Lefa", "Duela", "Lefa"],
 ["Book", "Bespreek", "Bhukha", "Bhukisha", "Beeletša", "Beeletsa", "Beheletsa"],
-["I want this on WhatsApp", "Ek wil dit op WhatsApp hê", "Ngikufuna lokhu ku-WhatsApp", "Ndiyayifuna le nto ku-WhatsApp", "Ke nyaka se go WhatsApp", "Ke batla seno mo WhatsApp", "Ke batla sena ho WhatsApp"]];
+["I want this on WhatsApp", "Ek wil dit op WhatsApp hê", "Ngikufuna lokhu ku-WhatsApp", "Ndiyayifuna le nto ku-WhatsApp", "Ke nyaka se go WhatsApp", "Ke batla seno mo WhatsApp", "Ke batla sena ho WhatsApp"],
+["Cosmic", "Kosmies", "Okwasemkhathini", "Okwasemajukujukwini", "Ya lefaufau", "Ya lefaufau", "Ya sepakapaka"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
@@ -731,7 +737,7 @@ const ITEMS={
  lamp:{at:[-2.1,0,-1.9],shadow:[.5,.5],parts:(c,n)=>[[box(.62,.07,.62,.03),METAL,T(0,.04,0)],[box(.07,2.3,.07,.02),METAL,T(0,1.2,0)],[shade,"#ffe3ae",T(0,2.25,0),n*.95]]},
  plant:{at:[2.35,0,-2.2],shadow:[.55,.55],parts:()=>[[pot,"#d9825b",T(0,0,0)],...[[0,1.25,0,.85],[-.3,.98,.1,.6],[.32,1.02,-.05,.64],[.08,1.68,.05,.55],[-.18,1.45,-.15,.5]].map(([x,y,z,s],i)=>[leafBall,i%2?"#2f7d4f":"#3c9460",M(T(x,y,z),S(s,s*1.15,s))])]},
  art:{at:[-2.92,0,.45],parts:()=>[[box(.08,1.35,1.75,.02),WOOD,T(0,2.35,0)],[box(.09,1.19,1.59,.01),"#f2e6cf",T(.01,2.35,0)],[leafBall,"#e0673f",M(T(.07,2.55,-.25),S(.06,.6,.6))],[box(.02,.4,1.59,.005),"#3f7f86",T(.07,1.96,0)]]}};
-const state={couch:"#2f6f73",rug:"#c96f4a",wall:"#efe3cd"};
+const state={couch:"#2f6f73",rug:"#c96f4a",wall:"#233a5c"};
 const have={};for(const k in ITEMS)have[k]={on:false,x:0,v:0};
 let night=0,nightTo=0,yaw=0,yawTo=0,drag=null,F=[1,1],seen=false,raf=0,last=0,moved=false;
 const tan=Math.tan(17*Math.PI/180);
@@ -985,13 +991,13 @@ draw();send()})();
 // ---- room maker: a floor plan in metres ----
 (()=>{const svg=$("#plan");if(!svg)return;const NS="http://www.w3.org/2000/svg";
 const KIT={Couch:[2,.9,"#2f6f73"],Bed:[1.6,2,"#8fa9c4"],Table:[1.2,.7,"#8a5a34"],Chair:[.55,.55,"#d9a441"],Cupboard:[1.4,.55,"#5a4636"],Rug:[2.2,1.5,"#b85c4a"],Plant:[.45,.45,"#3c9460"]};
-let W=4.5,L=3.6,floor="#c79a6b",items=[{n:"Rug",x:2.25,y:2,r:0},{n:"Couch",x:2.25,y:3,r:0},{n:"Table",x:2.25,y:1.9,r:0},{n:"Plant",x:.45,y:.45,r:0}],sel=1,grab=null;
+let W=4.5,L=3.6,floor="#152a3d",items=[{n:"Rug",x:2.25,y:2,r:0},{n:"Couch",x:2.25,y:3,r:0},{n:"Table",x:2.25,y:1.9,r:0},{n:"Plant",x:.45,y:.45,r:0}],sel=1,grab=null;
 const el=(tag,at,to)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);to&&to.appendChild(e);return e};
 const size=it=>{const[w,h]=KIT[it.n];return it.r%2?[h,w]:[w,h]};
 const keep=it=>{const[w,h]=size(it);it.x=Math.max(w/2,Math.min(W-w/2,it.x));it.y=Math.max(h/2,Math.min(L-h/2,it.y))};
 function draw(){svg.setAttribute("viewBox",`-.45 -.45 ${W+.9} ${L+.9}`);svg.innerHTML="";
- el("rect",{x:-.1,y:-.1,width:W+.2,height:L+.2,fill:"#e8e2d6"},svg);el("rect",{x:0,y:0,width:W,height:L,fill:floor},svg);
- for(let i=1;i<W;i++)el("line",{x1:i,y1:0,x2:i,y2:L,stroke:"#0000001f","stroke-width":.012},svg);for(let i=1;i<L;i++)el("line",{x1:0,y1:i,x2:W,y2:i,stroke:"#0000001f","stroke-width":.012},svg);
+ el("rect",{x:-.1,y:-.1,width:W+.2,height:L+.2,fill:"#3fb9bb"},svg);el("rect",{x:0,y:0,width:W,height:L,fill:floor},svg);
+ for(let i=1;i<W;i++)el("line",{x1:i,y1:0,x2:i,y2:L,stroke:"#9fe0e626","stroke-width":.012},svg);for(let i=1;i<L;i++)el("line",{x1:0,y1:i,x2:W,y2:i,stroke:"#9fe0e626","stroke-width":.012},svg);
  el("text",{x:W/2,y:-.2,fill:"#eef3f2","font-size":.22,"text-anchor":"middle"},svg).textContent=W.toFixed(1)+" m";
  el("text",{x:-.2,y:L/2,fill:"#eef3f2","font-size":.22,"text-anchor":"middle",transform:`rotate(-90 -.2 ${L/2})`},svg).textContent=L.toFixed(1)+" m";
  // rugs lie under everything else
