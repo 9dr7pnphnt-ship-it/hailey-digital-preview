@@ -982,7 +982,12 @@ const ROWS=[
 ["Get seen on social", "Word op sosiale media gesien", "Bonakala ezinkundleni", "Bonakala kwiindawo zentlalo", "Bonwa ditšhabeng", "Bonwa mo setšhabeng", "Bonwa marangrang"],
 ["Plan a room", "Beplan 'n kamer", "Hlela igumbi", "Ceba igumbi", "Beakanya phapoši", "Rulaganya phaposi", "Rala phaposi"],
 ["Sell online", "Verkoop aanlyn", "Dayisa ku-inthanethi", "Thengisa kwi-intanethi", "Rekiša inthaneteng", "Rekisa mo inthaneteng", "Rekisa inthaneteng"],
-["Take bookings", "Neem besprekings", "Thatha ukubhukha", "Thatha iibhukhingi", "Amogela dipeeletšo", "Amogela dipeeletso", "Amohela dipeeletso"]];
+["Take bookings", "Neem besprekings", "Thatha ukubhukha", "Thatha iibhukhingi", "Amogela dipeeletšo", "Amogela dipeeletso", "Amohela dipeeletso"],
+["Book a meeting.", "Bespreek 'n vergadering.", "Bhukha umhlangano.", "Bhukisha intlanganiso.", "Beeletša kopano.", "Beeletsa kopano.", "Beheletsa kopano."],
+["Book a meeting", "Bespreek 'n vergadering", "Bhukha umhlangano", "Bhukisha intlanganiso", "Beeletša kopano", "Beeletsa kopano", "Beheletsa kopano"],
+["Open the calendar", "Maak die kalender oop", "Vula ikhalenda", "Vula ikhalenda", "Bula khalentara", "Bula khalentara", "Bula khalendara"],
+["Open the calendar, tap a day and a time, and it lands on our WhatsApp ready to send.", "Maak die kalender oop, tik 'n dag en tyd, en dit land op ons WhatsApp, reg om te stuur.", "Vula ikhalenda, thepha usuku nesikhathi, bese kufika ku-WhatsApp yethu kulungele ukuthunyelwa.", "Vula ikhalenda, cofa umhla nexesha, ize ifike ku-WhatsApp yethu ilungele ukuthunyelwa.", "Bula khalentara, kgotla letšatši le nako, gomme e fihla go WhatsApp ya rena e lokile go romelwa.", "Bula khalentara, tobetsa letsatsi le nako, mme e goroga mo WhatsApp ya rona e siame go romelwa.", "Bula khalendara, tobetsa letsatsi le nako, mme e fihla ho WhatsApp ya rona e loketse ho romelwa."],
+["Send by email", "Stuur per e-pos", "Thumela nge-imeyili", "Thumela nge-imeyile", "Romela ka imeile", "Romela ka imeile", "Romela ka imeile"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
