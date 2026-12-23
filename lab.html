@@ -242,7 +242,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 @keyframes bub{from{opacity:0;transform:translateY(12px) scale(.94)}}
 .toy.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 .toy.one.center{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
-.panel input[type=text]{margin-top:6px}
+.panel input[type=text]{margin-top:6px}.paynow input{margin-top:6px}
 #brandbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;background:var(--bg-v);color:var(--fg);font-family:var(--font);transition:background-color 250ms}
 #brandbox[data-vibe=fresh]{--bg-v:#e7f3ea;--fg:#123c2c;--ac:#2f9e6b;--on:#fff;--font:ui-rounded,"SF Pro Rounded",sans-serif;--r:18px}
 #brandbox[data-vibe=bold]{--bg-v:#111;--fg:#fff;--ac:#d7ff3a;--on:#111;--font:Futura,"Century Gothic",sans-serif;--r:2px}
@@ -277,6 +277,9 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .plan ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px;flex:1;align-content:start}.plan li{padding-left:22px;position:relative}.plan li::before{content:"\2713";position:absolute;left:0;color:#4fd0d2;font-weight:800}
 .plan .btn{text-align:center}
 .planbox{display:grid;place-items:center;padding:14px;min-height:380px}#plan{width:100%;max-height:520px;touch-action:none;font-family:inherit}#plan .item{cursor:move}#plan .item.sel rect,#plan .item.sel circle{stroke:#ff6b4a;stroke-width:.07}
+.market{color:var(--soft);font-size:.9rem;margin-bottom:-8px}.market em{font-style:normal}.market del{font-weight:700;font-size:1.15rem;text-decoration:2px line-through var(--coral)}
+.paynow{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:24px;margin-bottom:18px}.paynow h3{font-size:1.5rem;margin:0 0 8px}.paynow p{color:var(--soft);margin:0 0 10px}.paynow>div:last-child{display:flex;flex-direction:column;gap:12px}.paynow .btn{text-align:center}.from b{display:block;color:var(--light);font:800 2.4rem ui-rounded,sans-serif}
+@media(max-width:760px){.paynow{grid-template-columns:minmax(0,1fr)}}
 .calhead{display:flex;justify-content:space-between;align-items:center}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
@@ -405,7 +408,11 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 
 <section class="pad" id="care"><div class="wrap"><h2>We look after you.</h2>
 <p class="lead">Pick how much you want us to do. Month to month, stop any time.</p>
-<div class="plans"><article class="plan"><h3>Basic</h3><p>Keeps the lights on.</p><strong>R 399<small> a month</small></strong><ul><li>Updates and security checks</li><li>Weekly backups</li><li>Contact form checks</li><li>1 hour of changes a month</li></ul><a class="btn" href="#book" data-plan="Basic">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Basic%20care%20package%20%28R399%20a%20month%29.">WhatsApp now</a></article><article class="plan best"><h3>Mid</h3><p>For a business that keeps moving.</p><strong>R 799<small> a month</small></strong><ul><li>Everything in Basic</li><li>3 hours of changes a month</li><li>Monthly visitor report</li><li>Google listing kept fresh</li></ul><a class="btn" href="#book" data-plan="Mid">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Mid%20care%20package%20%28R799%20a%20month%29.">WhatsApp now</a></article><article class="plan"><h3>Elite</h3><p>We're basically your team.</p><strong>R 1 399<small> a month</small></strong><ul><li>Everything in Mid</li><li>8 hours of changes a month</li><li>2 short social videos a month</li><li>Same day help, monthly sit-down</li></ul><a class="btn" href="#book" data-plan="Elite">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Elite%20care%20package%20%28R1%20399%20a%20month%29.">WhatsApp now</a></article></div></div></section>
+<div class="paynow"><div><h3>What do you pay now?</h3><p>For your last website, and each month to keep it online. Tell us and we'll see if we can do better.</p><p class="from"><span>Full basic website, from</span> <b>R 5 800</b></p></div>
+<div><label class="lbl">My last website cost (R)<input type="text" id="paidsite" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+<label class="lbl">I pay each month (R)<input type="text" id="paidmonth" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+<a class="btn" id="paysend" href="https://wa.me/27794473865">Compare on WhatsApp</a></div></div>
+<div class="plans"><article class="plan"><h3>Basic</h3><p>Keeps the lights on.</p><span class="market"><em>Market price</em> <del>R 499</del></span><strong>R 399<small> a month</small></strong><ul><li>Updates and security checks</li><li>Weekly backups</li><li>Contact form checks</li><li>1 hour of changes a month</li></ul><a class="btn" href="#book" data-plan="Basic">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Basic%20care%20package%20%28R399%20a%20month%29.">WhatsApp now</a></article><article class="plan best"><h3>Mid</h3><p>For a business that keeps moving.</p><span class="market"><em>Market price</em> <del>R 999</del></span><strong>R 799<small> a month</small></strong><ul><li>Everything in Basic</li><li>3 hours of changes a month</li><li>Monthly visitor report</li><li>Google listing kept fresh</li></ul><a class="btn" href="#book" data-plan="Mid">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Mid%20care%20package%20%28R799%20a%20month%29.">WhatsApp now</a></article><article class="plan"><h3>Elite</h3><p>We're basically your team.</p><span class="market"><em>Market price</em> <del>R 2 499</del></span><strong>R 1 399<small> a month</small></strong><ul><li>Everything in Mid</li><li>8 hours of changes a month</li><li>2 short social videos a month</li><li>Same day help, monthly sit-down</li></ul><a class="btn" href="#book" data-plan="Elite">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Elite%20care%20package%20%28R1%20399%20a%20month%29.">WhatsApp now</a></article></div></div></section>
 
 <section class="pad" id="book"><div class="wrap"><h2>Let's sit down.</h2>
 <p class="lead">Pick a day and a time that suits you. We'll confirm on WhatsApp.</p>
@@ -606,7 +613,14 @@ const ROWS=[
 ["Watch one", "Kyk een", "Bukela eyodwa", "Bukela enye", "Bogela ye nngwe", "Lebelela e nngwe", "Shebella e nngwe"],
 ["Try the shop", "Probeer die winkel", "Zama isitolo", "Zama ivenkile", "Leka lebenkele", "Leka lebenkele", "Leka lebenkele"],
 ["Pick a time", "Kies 'n tyd", "Khetha isikhathi", "Khetha ixesha", "Kgetha nako", "Tlhopha nako", "Kgetha nako"],
-["See the packages", "Sien die pakkette", "Bona amaphakheji", "Bona iipakethe", "Bona diphuthelwana", "Bona diphuthelwana", "Bona diphutheloana"]];
+["See the packages", "Sien die pakkette", "Bona amaphakheji", "Bona iipakethe", "Bona diphuthelwana", "Bona diphuthelwana", "Bona diphutheloana"],
+["Market price", "Markprys", "Inani lasemakethe", "Ixabiso lemarike", "Theko ya mmaraka", "Tlhwatlhwa ya mmaraka", "Theko ya mmaraka"],
+["What do you pay now?", "Wat betaal jy nou?", "Ukhokha malini manje?", "Uhlawula malini ngoku?", "O lefa bokae ga bjale?", "O duela bokae jaanong?", "O lefa bokae hona joale?"],
+["For your last website, and each month to keep it online. Tell us and we'll see if we can do better.", "Vir jou vorige webwerf, en elke maand om dit aanlyn te hou. Sê vir ons en ons kyk of ons beter kan doen.", "Ngewebhusayithi yakho yokugcina, nanyanga zonke ukuze ihlale ku-inthanethi. Sitshele sizobona ukuthi singenza ngcono yini.", "Ngewebhusayithi yakho yokugqibela, nanyanga nganye ukuze ihlale kwi-intanethi. Sixelele siza kubona ukuba singenza ngcono na.", "Ka wepesaete ya gago ya mafelelo, le kgwedi ye nngwe le ye nngwe go e boloka inthaneteng. Re botše re tla bona ge re ka dira bokaone.", "Ka webosaete ya gago ya bofelo, le kgwedi le kgwedi go e boloka mo inthaneteng. Re bolelele re tla bona fa re ka dira botoka.", "Bakeng sa webosaete ya hao ya ho qetela, le kgwedi le kgwedi ho e boloka inthaneteng. Re bolelle re tla bona hore na re ka etsa betere."],
+["Full basic website, from", "Volledige basiese webwerf, vanaf", "Iwebhusayithi eyisisekelo ephelele, kusukela ku-", "Iwebhusayithi esisiseko epheleleyo, ukusuka kwi-", "Wepesaete ya motheo ye e feletšego, go tloga go", "Webosaete ya motheo e e feletseng, go simolola ka", "Webosaete ya motheo e felletseng, ho tloha ho"],
+["My last website cost (R)", "My vorige webwerf het gekos (R)", "Iwebhusayithi yami yokugcina yabiza (R)", "Iwebhusayithi yam yokugqibela yaxabisa (R)", "Wepesaete ya ka ya mafelelo e jele (R)", "Webosaete ya me ya bofelo e jele (R)", "Webosaete ya ka ya ho qetela e jele (R)"],
+["I pay each month (R)", "Ek betaal elke maand (R)", "Ngikhokha nyanga zonke (R)", "Ndihlawula nyanga nganye (R)", "Ke lefa kgwedi ye nngwe le ye nngwe (R)", "Ke duela kgwedi le kgwedi (R)", "Ke lefa kgwedi le kgwedi (R)"],
+["Compare on WhatsApp", "Vergelyk op WhatsApp", "Qhathanisa ku-WhatsApp", "Thelekisa ku-WhatsApp", "Bapetša ka WhatsApp", "Bapisa ka WhatsApp", "Bapisa ka WhatsApp"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
@@ -968,6 +982,12 @@ $$("[data-floor]").forEach(b=>b.addEventListener("click",()=>{floor=b.dataset.fl
 $("#spinit").addEventListener("click",()=>{if(items[sel]){items[sel].r=(items[sel].r+1)%2;draw()}});
 $("#binit").addEventListener("click",()=>{if(items[sel]){items.splice(sel,1);sel=items.length-1;draw()}});
 document.addEventListener("langchange",draw);draw()})();
+
+// ---- what do you pay now ----
+(()=>{const a=$("#paysend"),s=$("#paidsite"),m=$("#paidmonth");if(!a)return;
+const num=e=>e.value=e.value.replace(/\D/g,"");
+function draw(){num(s);num(m);a.href=WA+encodeURIComponent("Hi Hailey Digital, "+(s.value?"my last website cost R"+s.value:"I'd like a new website")+(m.value?" and I pay R"+m.value+" a month":"")+". Can you do better?")}
+s.addEventListener("input",draw);m.addEventListener("input",draw);draw()})();
 })();
 </script>
 
