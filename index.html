@@ -178,7 +178,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="go small"><a class="btn ghost" href="#contact">Get on the map</a><a class="btn ghost" href="#services">See what we do</a></div>
 </div>
 <div class="cap mid"><h2>Stay connected.</h2><p class="line">Websites, online stores and bookings that reach your customers.</p></div>
-<div class="cap last"><h2>Your business, on the map.</h2><div class="go"><a class="btn" href="#contact">Get on the map</a></div></div>
+<div class="cap last"><h2>Your business, on the map.</h2><button class="fly" type="button" id="again"><span class="shot"><img src="img/07.jpg" alt=""></span><span>Take the flight</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10.5 6 3 10.5z"/></svg></button><div class="go small"><a class="btn ghost" href="#contact">Get on the map</a></div></div>
 </div>
 </div>
 
@@ -227,7 +227,10 @@ function takeOff(){land();const start=performance.now(),room=()=>run.offsetHeigh
     if(s<beats[beats.length-1][0]+1)flying=requestAnimationFrame(step);
     else{land();document.getElementById("services").scrollIntoView({behavior:"smooth"})}};
   flying=requestAnimationFrame(step)}
-fly.addEventListener("click",takeOff);
+fly.addEventListener("click",takeOff);document.getElementById("again").addEventListener("click",takeOff);
+// a phone that reloads would otherwise come back halfway down, past the button
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(!location.hash)scrollTo({top:0,behavior:"instant"});
 const pinBtn=document.getElementById("pin");
 window.hopWhatsApp=hopWhatsApp;
 function hopWhatsApp(){const b=document.querySelector("header .wa");b.classList.remove("now");void b.offsetWidth;b.classList.add("now");setTimeout(()=>b.classList.remove("now"),850)}
