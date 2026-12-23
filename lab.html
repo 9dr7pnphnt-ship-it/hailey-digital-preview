@@ -124,6 +124,7 @@ section.pad{padding:96px 0}
 .cards svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .cards h3{font-size:1.3rem;margin-bottom:6px}
 .cards p{margin:0;color:var(--soft)}
+.trusted{margin:0 0 18px}.trusted p{margin:0 0 10px;font-weight:700}.trusted ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.trusted li{display:flex;align-items:center;gap:8px;border-radius:99px;padding:8px 14px 8px 9px;box-shadow:inset 0 0 0 1.5px rgba(159,182,189,.35);font-weight:600;font-size:.92rem}.trusted svg{width:20px;height:20px}
 .cards li{position:relative;transition:transform 180ms var(--out),border-color 180ms}.cards li:active{transform:scale(.98)}
 .cards a.more{display:inline-block;margin-top:14px;color:#4fd0d2;font-weight:700;text-decoration:none}.cards a.more::after{content:"";position:absolute;inset:0;border-radius:18px}
 @media(hover:hover) and (pointer:fine){.cards li:hover{transform:translateY(-3px);border-color:#4fd0d2}}
@@ -280,6 +281,14 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .market{color:var(--soft);font-size:.9rem;margin-bottom:-8px}.market em{font-style:normal}.market del{font-weight:700;font-size:1.15rem;text-decoration:2px line-through var(--coral)}
 .paynow{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:24px;margin-bottom:18px}.paynow h3{font-size:1.5rem;margin:0 0 8px}.paynow p{color:var(--soft);margin:0 0 10px}.paynow>div:last-child{display:flex;flex-direction:column;gap:12px}.paynow .btn{text-align:center}.from b{display:block;color:var(--light);font:800 2.4rem ui-rounded,sans-serif}
 @media(max-width:760px){.paynow{grid-template-columns:minmax(0,1fr)}}
+.wa-phone{width:min(340px,100%);border-radius:34px;border:8px solid #05090c;overflow:hidden;background:#0b141a;box-shadow:0 20px 50px #0008;display:flex;flex-direction:column;height:560px}
+.wa-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#202c33;color:#e9edef}.wa-head i{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#1a0904;display:grid;place-items:center;font-style:normal;font-weight:800}.wa-head small{display:block;color:#8696a0;font-size:.75rem}
+.wa-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px}
+.msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:.88rem;line-height:1.35;color:#e9edef;background:#202c33;align-self:flex-start;flex:none;animation:bub 280ms var(--out) backwards}
+.msg.me{align-self:flex-end;background:#005c4b}.msg.me::after{content:" \2713\2713";color:#53bdeb;font-size:.7rem}
+.msg.card{width:82%;padding:5px}.msg.card .pic{height:84px;border-radius:8px;background:#ffc93c;display:grid;place-items:center;font-size:2.6rem}.msg.card b{display:block;padding:6px 6px 0}.msg.card span{display:block;padding:0 6px 6px;color:#8696a0;font-size:.8rem}.msg.card .act{border-top:1px solid #ffffff1a;text-align:center;color:#53bdeb;font-weight:700;padding:8px}
+.msg.dots{display:flex;gap:4px;padding:12px}.msg.dots i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:dot 900ms infinite}.msg.dots i:nth-child(2){animation-delay:150ms}.msg.dots i:nth-child(3){animation-delay:300ms}@keyframes dot{40%{transform:translateY(-4px);opacity:.5}}
+.wa-foot{display:flex;gap:8px;padding:9px 10px;background:#202c33;align-items:center}.wa-foot span{flex:1;min-height:36px;background:#2a3942;border-radius:20px;padding:8px 14px;color:#e9edef;font-size:.85rem;overflow:hidden;white-space:nowrap}.wa-foot em{width:36px;height:36px;border-radius:50%;background:#00a884;color:#fff;font-style:normal;display:grid;place-items:center}
 .calhead{display:flex;justify-content:space-between;align-items:center}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
@@ -389,6 +398,15 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="row"><button type="button" class="pill" data-app="tiktok" aria-pressed="true">TikTok</button><button type="button" class="pill" data-app="insta" aria-pressed="false">Instagram</button><button type="button" class="pill" data-app="face" aria-pressed="false">Facebook</button></div>
 <a class="btn" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%20would%20like%20a%20short%20advert%20video%20like%20the%20puppy%20one.">I want a video</a></div></div></section>
 
+<section class="pad" id="chat"><div class="wrap"><h2>Sell on WhatsApp.</h2>
+<p class="lead">Your customer asks, picks and pays, all in the chat. Watch one play. It's a demo, no money moves.</p>
+<div class="toy pop one center">
+<div class="wa-phone"><div class="wa-head"><i>H</i><div><b>Happy Pup</b><small id="wa-status">online</small></div></div>
+<div class="wa-body" id="wa-body" aria-live="off"></div>
+<div class="wa-foot"><span id="wa-input"></span><em aria-hidden="true">&#10148;</em></div></div>
+<div class="row"><button type="button" class="pill" data-chat="order" aria-pressed="true">Order</button><button type="button" class="pill" data-chat="pay" aria-pressed="false">Pay</button><button type="button" class="pill" data-chat="book" aria-pressed="false">Book</button></div>
+<a class="btn" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20WhatsApp%20ordering%20for%20my%20business.">I want this on WhatsApp</a></div></div></section>
+
 <section class="pad" id="maker"><div class="wrap"><h2>Room maker.</h2>
 <p class="lead">A simple planner for interior designers. Size the room, drag the furniture, send the layout.</p>
 <div class="toy pop">
@@ -408,6 +426,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 
 <section class="pad" id="care"><div class="wrap"><h2>We look after you.</h2>
 <p class="lead">Pick how much you want us to do. Month to month, stop any time.</p>
+<div class="trusted"><p>Trusted by local businesses</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f8b8d"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Plumb Africa</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f8b8d"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mesty Olive Oil</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f8b8d"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>D-Infotech</li></ul></div>
 <div class="paynow"><div><h3>What do you pay now?</h3><p>For your last website, and each month to keep it online. Tell us and we'll see if we can do better.</p><p class="from"><span>Full basic website, from</span> <b>R 5 800</b></p></div>
 <div><label class="lbl">My last website cost (R)<input type="text" id="paidsite" inputmode="numeric" maxlength="9" autocomplete="off"></label>
 <label class="lbl">I pay each month (R)<input type="text" id="paidmonth" inputmode="numeric" maxlength="9" autocomplete="off"></label>
@@ -620,12 +639,19 @@ const ROWS=[
 ["Full basic website, from", "Volledige basiese webwerf, vanaf", "Iwebhusayithi eyisisekelo ephelele, kusukela ku-", "Iwebhusayithi esisiseko epheleleyo, ukusuka kwi-", "Wepesaete ya motheo ye e feletšego, go tloga go", "Webosaete ya motheo e e feletseng, go simolola ka", "Webosaete ya motheo e felletseng, ho tloha ho"],
 ["My last website cost (R)", "My vorige webwerf het gekos (R)", "Iwebhusayithi yami yokugcina yabiza (R)", "Iwebhusayithi yam yokugqibela yaxabisa (R)", "Wepesaete ya ka ya mafelelo e jele (R)", "Webosaete ya me ya bofelo e jele (R)", "Webosaete ya ka ya ho qetela e jele (R)"],
 ["I pay each month (R)", "Ek betaal elke maand (R)", "Ngikhokha nyanga zonke (R)", "Ndihlawula nyanga nganye (R)", "Ke lefa kgwedi ye nngwe le ye nngwe (R)", "Ke duela kgwedi le kgwedi (R)", "Ke lefa kgwedi le kgwedi (R)"],
-["Compare on WhatsApp", "Vergelyk op WhatsApp", "Qhathanisa ku-WhatsApp", "Thelekisa ku-WhatsApp", "Bapetša ka WhatsApp", "Bapisa ka WhatsApp", "Bapisa ka WhatsApp"]];
+["Compare on WhatsApp", "Vergelyk op WhatsApp", "Qhathanisa ku-WhatsApp", "Thelekisa ku-WhatsApp", "Bapetša ka WhatsApp", "Bapisa ka WhatsApp", "Bapisa ka WhatsApp"],
+["Trusted by local businesses", "Vertrou deur plaaslike besighede", "Sithenjwa amabhizinisi endawo", "Sithenjwa ngamashishini asekuhlaleni", "Re tshepša ke dikgwebo tša ga gaborena", "Re ikanngwa ke dikgwebo tsa selegae", "Re tsheptjwa ke dikgwebo tsa lehae"],
+["Sell on WhatsApp.", "Verkoop op WhatsApp.", "Dayisa ku-WhatsApp.", "Thengisa ku-WhatsApp.", "Rekiša ka WhatsApp.", "Rekisa ka WhatsApp.", "Rekisa ka WhatsApp."],
+["Your customer asks, picks and pays, all in the chat. Watch one play. It's a demo, no money moves.", "Jou kliënt vra, kies en betaal, alles in die klets. Kyk een speel. Dis 'n demo, geen geld beweeg nie.", "Ikhasimende liyabuza, likhethe, likhokhe, konke engxoxweni. Bukela eyodwa. Yidemo, ayikho imali ehambayo.", "Umthengi uyabuza, akhethe, ahlawule, konke kwincoko. Bukela enye. Yidemo, akukho mali ihambayo.", "Moreki o botšiša, a kgethe, a lefe, ka moka ka poledišanong. Bogela ye nngwe. Ke pontšho, ga go tšhelete ye e sepelago.", "Moreki o botsa, a tlhophe, a duele, tsotlhe mo puisanong. Lebelela e nngwe. Ke pontsho, ga go madi a a tsamayang.", "Moreki o botsa, a kgethe, a lefe, tsohle moqoqong. Shebella e nngwe. Ke pontsho, ha ho tjhelete e tsamayang."],
+["Order", "Bestel", "Oda", "Odola", "Oda", "Oda", "Odara"],
+["Pay", "Betaal", "Khokha", "Hlawula", "Lefa", "Duela", "Lefa"],
+["Book", "Bespreek", "Bhukha", "Bhukisha", "Beeletša", "Beeletsa", "Beheletsa"],
+["I want this on WhatsApp", "Ek wil dit op WhatsApp hê", "Ngikufuna lokhu ku-WhatsApp", "Ndiyayifuna le nto ku-WhatsApp", "Ke nyaka se go WhatsApp", "Ke batla seno mo WhatsApp", "Ke batla sena ho WhatsApp"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
 // remember every piece of text in its English form, then swap it
-const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox",nodes=[];
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body",nodes=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
 const select=document.getElementById("lang");
@@ -988,6 +1014,26 @@ document.addEventListener("langchange",draw);draw()})();
 const num=e=>e.value=e.value.replace(/\D/g,"");
 function draw(){num(s);num(m);a.href=WA+encodeURIComponent("Hi Hailey Digital, "+(s.value?"my last website cost R"+s.value:"I'd like a new website")+(m.value?" and I pay R"+m.value+" a month":"")+". Can you do better?")}
 s.addEventListener("input",draw);m.addEventListener("input",draw);draw()})();
+
+// ---- sell on WhatsApp: a chat that types itself (a demo: nothing is sent or paid) ----
+(()=>{const body=$("#wa-body");if(!body)return;const input=$("#wa-input"),status=$("#wa-status");
+const card=(icon,title,sub,act)=>`<div class="pic">${icon}</div><b>${title}</b><span>${sub}</span><div class="act">${act}</div>`;
+// ["me", typed text] is the customer; ["them", text] and ["card", ...] are the shop
+const CHATS={
+order:[["me","Hi! Do you have puppy food? 🐶"],["them","Howzit! We sure do. This one's a favourite:"],["card",card("🥣","Puppy Crunch, 2 kg","R 180 · in stock","Add to order")],["me","Yes please, one bag"],["them","Done. Deliver it or will you collect?"],["me","Deliver, please"],["them","Sharp. It'll be with you tomorrow 🚚"]],
+pay:[["me","Can I pay for my order?"],["them","Of course. Here's your secure pay link:"],["card",card("💳","Order #1042","Puppy Crunch, 2 kg · R 180","Pay R 180")],["them","Payment received ✅ Thanks!"],["card",card("🧾","Your receipt","R 180 paid · delivery tomorrow","View receipt")],["me","That was easy!"]],
+book:[["me","Can my pup get a wash this week? 🛁"],["them","For sure. Thursday 10:00 or Friday 14:00?"],["me","Friday 2pm please"],["card",card("📅","Puppy wash","Friday, 14:00 · R 150","Add to calendar")],["them","Booked. We'll remind you the day before 🐾"]]};
+let name="order",run=0,seen=false;
+const wait=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===run?ok():no(),still?0:ms));
+function add(cls,content,html){const m=document.createElement("div");m.className="msg "+cls;if(html)m.innerHTML=content;else m.textContent=content;body.appendChild(m);while(body.children.length>12)body.firstChild.remove();return m}
+async function play(){const id=++run;body.innerHTML="";input.textContent="";status.textContent="online";
+ try{for(;;){for(const[who,text]of CHATS[name]){
+   if(who==="me"){await wait(700,id);if(!still)for(const ch of text){input.textContent+=ch;await wait(38,id)}await wait(250,id);input.textContent="";add("me",text)}
+   else{await wait(400,id);status.textContent="typing…";const d=add("dots","<i></i><i></i><i></i>",true);await wait(1100,id);d.remove();status.textContent="online";add(who==="card"?"card":"",text,who==="card")}}
+  if(still)return;await wait(4500,id);body.innerHTML=""}}catch(e){}}
+$$("[data-chat]").forEach(b=>b.addEventListener("click",()=>{name=b.dataset.chat;press($$("[data-chat]"),b);play()}));
+// only runs while it is on screen
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!seen){seen=true;play()}else if(!e.isIntersecting&&seen){seen=false;run++}},{threshold:.3}).observe(body)})();
 })();
 </script>
 
