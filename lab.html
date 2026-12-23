@@ -313,6 +313,9 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .big b{font:800 3.6rem/1 ui-rounded,"SF Pro Rounded",sans-serif;font-variant-numeric:tabular-nums}.big small{color:var(--soft);margin-left:6px}
 .meter{width:100%;height:10px;border-radius:9px;background:#ffffff14;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#0f8b8d,#ff6b4a);transform-origin:0 50%;transform:scaleX(0);transition:transform 200ms var(--out)}
 .bars{display:flex;align-items:flex-end;gap:5px;width:100%;height:90px}.bars i{flex:1;height:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(#3fb9bb,#0f8b8d55);transform-origin:50% 100%;transform:scaleY(.05);transition:transform 420ms var(--out)}
+.widgets .lbl{width:100%}.widgets input[type=range]{width:100%;accent-color:#ff6b4a}
+.widgets p.sign{display:flex;align-items:center;gap:10px;font-size:1.9rem;color:inherit}.sign i{width:14px;height:14px;border-radius:50%;background:#ff6b4a}.sign.on i{background:#3ddc84;box-shadow:0 0 0 6px #3ddc8422}
+.taps{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:10px}.taps li{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:10px}.taps i{height:10px;border-radius:9px;background:linear-gradient(90deg,#0f8b8d,#ff6b4a);transform-origin:0 50%;transform:scaleX(.03);transition:transform 220ms var(--out)}.taps b{text-align:right;font-variant-numeric:tabular-nums}
 .calhead{display:flex;justify-content:space-between;align-items:center}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
@@ -459,6 +462,9 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <article><span class="for">Check your connection</span><h3>Internet speed test</h3><div class="big"><b id="spd">0</b><small>Mbps</small></div><div class="meter"><i id="spdbar"></i></div><p id="spdnote">Tap to test. Uses about 10 MB of data.</p><button type="button" class="btn" id="spdgo">Test my speed</button></article>
 <article><span class="for">How quick is this page</span><h3>Page load time</h3><div class="big"><b id="loadt">-</b><small>seconds</small></div><p>Measured on your device, just now. Slow pages lose customers.</p></article>
 <article><span class="for">See who's visiting</span><h3>Visitor chart</h3><div class="big"><b id="views">0</b><small>views</small></div><div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row"><button type="button" class="pill" data-range="week" aria-pressed="false">This week</button><button type="button" class="pill" data-range="month" aria-pressed="true">This month</button></div><p>Sample numbers. On your site it shows your real visitors.</p></article>
+<article><span class="for">Show when you're open</span><h3>Open-now sign</h3><p class="sign" id="sign"><i></i><b id="signtop">-</b></p><p id="signsub"></p><p>Changes by itself with your Google hours.</p></article>
+<article><span class="for">See what gets tapped</span><h3>Live tap counter</h3><ul class="taps"><li><span>WhatsApp</span><i data-bar="wa"></i><b data-count="wa">0</b></li><li><span>Bookings</span><i data-bar="book"></i><b data-count="book">0</b></li><li><span>Tool buttons</span><i data-bar="tool"></i><b data-count="tool">0</b></li></ul><p>Real taps on this page, counted while you're here. Tap a button and watch.</p></article>
+<article><span class="for">Lift your Google stars</span><h3>Review goal</h3><label class="lbl">Your rating now<input type="range" id="rvnow" min="1" max="4.9" step="0.1" value="4.2"><b id="rvnowv">4.2</b></label><label class="lbl">How many reviews<input type="range" id="rvcount" min="1" max="200" step="1" value="30"><b id="rvcountv">30</b></label><label class="lbl">Rating you want<input type="range" id="rvgoal" min="4" max="4.9" step="0.1" value="4.8"><b id="rvgoalv">4.8</b></label><div class="big"><b id="rvneed">90</b><small>five-star reviews to get there</small></div></article>
 </div></div></section>
 
 <section class="pad" id="shop"><div class="wrap"><span class="for" >You want to sell online</span><h2>Your online store.</h2>
@@ -791,12 +797,30 @@ const ROWS=[
 ["views", "besoeke", "ukubukwa", "imiboniso", "dipogelo", "dipono", "dipono"],
 ["This week", "Hierdie week", "Kuleli sonto", "Kule veki", "Beke ye", "Beke e", "Beke ena"],
 ["This month", "Hierdie maand", "Kule nyanga", "Kule nyanga", "Kgwedi ye", "Kgwedi e", "Kgwedi ena"],
-["Sample numbers. On your site it shows your real visitors.", "Voorbeeldsyfers. Op jou werf wys dit jou regte besoekers.", "Amanani ayisampula. Kusayithi lakho abonisa izivakashi zakho zangempela.", "Amanani omzekelo. Kwisayithi yakho abonisa abatyeleli bakho bokwenene.", "Dipalo tša mohlala. Saeteng ya gago e bontšha baeti ba gago ba nnete.", "Dipalo tsa sekao. Mo saeteng ya gago e bontsha baeti ba gago ba mmatota.", "Dipalo tsa mohlala. Saeteng ya hao e bontsha baeti ba hao ba nnete."]];
+["Sample numbers. On your site it shows your real visitors.", "Voorbeeldsyfers. Op jou werf wys dit jou regte besoekers.", "Amanani ayisampula. Kusayithi lakho abonisa izivakashi zakho zangempela.", "Amanani omzekelo. Kwisayithi yakho abonisa abatyeleli bakho bokwenene.", "Dipalo tša mohlala. Saeteng ya gago e bontšha baeti ba gago ba nnete.", "Dipalo tsa sekao. Mo saeteng ya gago e bontsha baeti ba gago ba mmatota.", "Dipalo tsa mohlala. Saeteng ya hao e bontsha baeti ba hao ba nnete."],
+["Show when you're open", "Wys wanneer jy oop is", "Bonisa lapho uvulile", "Bonisa xa uvulile", "Bontšha ge o bula", "Bontsha fa o butse", "Bontsha ha o bulile"],
+["Open-now sign", "Nou-oop-bordjie", "Uphawu lokuthi kuvuliwe", "Uphawu lokuba kuvuliwe", "Leswao la gore go bulwe", "Letshwao la gore go butswe", "Letshwao la hore ho bulehile"],
+["Changes by itself with your Google hours.", "Verander vanself volgens jou Google-ure.", "Luzishintsha ngokwamahora akho e-Google.", "Luzitshintsha ngokwamaxesha akho kuGoogle.", "Le itšhentšha ka diiri tša gago tša Google.", "Le a ipetola ka diura tsa gago tsa Google.", "Le a iphetola ka dihora tsa hao tsa Google."],
+["Open now", "Nou oop", "Kuvuliwe manje", "Kuvuliwe ngoku", "Go bulwe bjale", "Go butswe jaanong", "Ho bulehile jwale"],
+["Closed now", "Nou toe", "Kuvaliwe manje", "Kuvaliwe ngoku", "Go tswaletšwe", "Go tswetswe", "Ho kwetswe"],
+["Closes at", "Sluit om", "Kuvalwa ngo", "Kuvalwa ngo", "Go tswalelwa ka", "Go tswalwa ka", "Ho kwalwa ka"],
+["Opens today at", "Maak vandag oop om", "Kuvulwa namuhla ngo", "Kuvulwa namhlanje ngo", "Go bulwa lehono ka", "Go bulwa gompieno ka", "Ho bulwa kajeno ka"],
+["Message us and we'll reply when we open.", "Stuur 'n boodskap en ons antwoord wanneer ons oopmaak.", "Sithumelele umyalezo sizophendula uma sivula.", "Sithumele umyalezo siza kuphendula xa sivula.", "Re romele molaetša, re tla araba ge re bula.", "Re romelele molaetsa, re tla araba fa re bula.", "Re romelle molaetsa, re tla araba ha re bula."],
+["See what gets tapped", "Sien wat getik word", "Bona okuthephiwayo", "Bona okucofwayo", "Bona seo se kgotlwago", "Bona se se tobetswang", "Bona se tobetswang"],
+["Live tap counter", "Lewendige tikteller", "Isibali sokuthepha bukhoma", "Isibali socofo esiphilayo", "Sebadi sa go kgotla se phelago", "Sebadi sa go tobetsa se se tshelang", "Sebadi sa ho tobetsa se phelang"],
+["Tool buttons", "Nutsknoppies", "Izinkinobho zamathuluzi", "Amaqhosha ezixhobo", "Dikonope tša didirišwa", "Dikonopo tsa didiriswa", "Dikonopo tsa disebediswa"],
+["Real taps on this page, counted while you're here. Tap a button and watch.", "Regte tikke op hierdie bladsy, getel terwyl jy hier is. Tik 'n knoppie en kyk.", "Ukuthepha kwangempela kuleli khasi, kubalwa usalapha. Thepha inkinobho ubuke.", "Ucofo lokwenene kweli phepha, lubalwa usekho. Cofa iqhosha ubukele.", "Go kgotla ga nnete letlakaleng le, go balwa ge o sa le mo. Kgotla konope o lebelele.", "Go tobetsa ga mmatota mo tsebeng e, go balwa fa o sa le fano. Tobetsa konopo o lebe.", "Ho tobetsa ha nnete leqepheng lena, ho balwa ha o sa le mona. Tobetsa konopo o shebe."],
+["Lift your Google stars", "Lig jou Google-sterre", "Khuphula izinkanyezi zakho ze-Google", "Nyusa iinkwenkwezi zakho zikaGoogle", "Godiša dinaledi tša gago tša Google", "Tsholetsa dinaledi tsa gago tsa Google", "Phahamisa dinaledi tsa hao tsa Google"],
+["Review goal", "Resensiedoelwit", "Umgomo wezibuyekezo", "Usukelo lwezimvo", "Nepo ya ditshekatsheko", "Maikaelelo a ditshekatsheko", "Sepheo sa ditlhahlobo"],
+["Your rating now", "Jou gradering nou", "Isilinganiso sakho manje", "Umlinganiselo wakho ngoku", "Maemo a gago bjale", "Maemo a gago jaanong", "Boemo ba hao jwale"],
+["How many reviews", "Hoeveel resensies", "Zingaki izibuyekezo", "Zingaphi izimvo", "Ditshekatsheko tše kae", "Ditshekatsheko tse kae", "Ditlhahlobo tse kae"],
+["Rating you want", "Gradering wat jy wil hê", "Isilinganiso osifunayo", "Umlinganiselo owufunayo", "Maemo ao o a nyakago", "Maemo a o a batlang", "Boemo boo o bo batlang"],
+["five-star reviews to get there", "vyfster-resensies om daar te kom", "izibuyekezo ezinezinkanyezi ezinhlanu ukuze ufike lapho", "izimvo ezineenkwenkwezi ezintlanu ukuze ufike apho", "ditshekatsheko tša dinaledi tše hlano go fihla moo", "ditshekatsheko tsa dinaledi tse tlhano go fitlha koo", "ditlhahlobo tsa dinaledi tse hlano ho fihla moo"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
 // remember every piece of text in its English form, then swap it
-const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body,#rword,#booknote,#spdnote",nodes=[];
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body,#rword,#booknote,#spdnote,#signtop,#signsub",nodes=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
 const select=document.getElementById("lang");
@@ -1253,6 +1277,27 @@ function chart(){const d=DATA[range],max=Math.max(...d),total=d.reduce((a,b)=>a+
  const out=$("#views"),t0=performance.now();if(!seen)return;const tick=now=>{const k=still?1:Math.min(1,(now-t0)/700);out.textContent=Math.round(total*(1-Math.pow(1-k,3))).toLocaleString("en-ZA");if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 $$("[data-range]").forEach(b=>b.addEventListener("click",()=>{range=b.dataset.range;press($$("[data-range]"),b);chart()}));
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){seen=true;chart();o.disconnect()}},{threshold:.5}).observe($("#bars"));chart()})();
+
+// ---- open-now sign, live tap counter, review goal ----
+(()=>{const sign=$("#sign");if(!sign)return;
+// same hours as the booking calendar; change them together (0 = Sunday)
+const OPEN={1:[9,16],2:[9,16],3:[9,16],4:[9,16],5:[9,16],6:[9,12]};
+const SHUT=["2026-12-25","2026-12-26","2027-01-01","2027-03-22","2027-03-26","2027-03-29","2027-04-27","2027-05-01","2027-06-16","2027-08-09","2027-09-24","2027-12-16","2027-12-27"];
+function hours(){const p={};for(const x of new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Johannesburg",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()))p[x.type]=x.value;
+ const date=p.year+"-"+p.month+"-"+p.day,h=+p.hour+p.minute/60,today=!SHUT.includes(date)&&OPEN[new Date(date+"T12:00:00Z").getUTCDay()];
+ const open=today&&h>=today[0]&&h<today[1],pad=n=>String(n).padStart(2,"0")+":00";sign.classList.toggle("on",!!open);
+ $("#signtop").textContent=T(open?"Open now":"Closed now");
+ $("#signsub").textContent=open?T("Closes at")+" "+pad(today[1]):today&&h<today[0]?T("Opens today at")+" "+pad(today[0]):T("Message us and we'll reply when we open.")}
+hours();setInterval(hours,30000);document.addEventListener("langchange",hours);
+const n={wa:0,book:0,tool:0};
+document.addEventListener("click",e=>{const el=e.target.closest("a,button");if(!el)return;
+ const k=el.matches('a[href*="wa.me"]')?"wa":el.matches('#bookopen,#bookgo,a[href="#book"]')?"book":el.matches("button")?"tool":null;if(!k)return;n[k]++;
+ const max=Math.max(...Object.values(n));for(const q in n){$('[data-count="'+q+'"]').textContent=n[q];$('[data-bar="'+q+'"]').style.transform="scaleX("+(n[q]?n[q]/max:.03)+")"}},true);
+const now=$("#rvnow"),count=$("#rvcount"),goal=$("#rvgoal");
+function need(){const r=+now.value,c=+count.value,g=+goal.value;$("#rvnowv").textContent=r.toFixed(1);$("#rvcountv").textContent=c;$("#rvgoalv").textContent=g.toFixed(1);
+ // (r*c + 5*x) / (c + x) >= g
+ $("#rvneed").textContent=Math.max(0,Math.ceil(c*(g-r)/(5-g)-1e-6))}
+for(const s of[now,count,goal])s.addEventListener("input",need);need()})();
 })();
 </script>
 
