@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examples: Hailey Digital</title>
+<meta name="description" content="Websites built by Hailey Digital, and sample brand designs.">
+<style>
+:root{--bg:#050b10;--deep:#0b1a23;--dark:#10222e;--teal:#0f8b8d;--coral:#ff6b4a;--light:#eef3f2;--soft:#9fb6bd;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:380ms var(--out) both leave}::view-transition-new(root){animation:520ms var(--out) both arrive}
+@keyframes leave{to{opacity:0;transform:scale(1.12)}}@keyframes arrive{from{opacity:0;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.peek a{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid rgba(159,182,189,.2)}.peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+@media(max-width:760px){.peek a{aspect-ratio:62/100}.peek{gap:8px}}
+body{margin:0;background:var(--bg);color:var(--light);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:5;background:rgba(5,11,16,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-family:ui-rounded,sans-serif;white-space:nowrap}
+.brand svg{width:40px;height:40px}
+nav{display:flex;gap:22px;align-items:center;font-size:.95rem}
+nav a{text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:99px;padding:13px 24px;background:var(--coral);color:#1a0904;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform 140ms var(--out)}
+.btn.ghost{background:transparent;color:var(--light);box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.4)}
+.btn:active{transform:scale(.97)}
+header .btn{padding:8px 16px;font-size:.9rem}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:3px}
+.flight{height:1350vh}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:4;background:radial-gradient(circle at var(--x,50%) var(--y,60%),#fff 0,#ffd9a8 12%,#ff6b4acc 30%,#ff6b4a00 68%)}
+#desk{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;z-index:3;background:radial-gradient(ellipse at 50% 40%,#10233a 0,#070f1c 45%,#02050a 100%)}
+#deskcap{position:absolute;left:0;right:0;top:11.5%;text-shadow:0 2px 18px #000,0 0 6px #000;text-align:center;opacity:0;visibility:hidden;z-index:4;pointer-events:none;padding:0 20px}
+#deskcap b{display:block;font-size:clamp(1.8rem,4.6vw,3.2rem);letter-spacing:-.02em;line-height:1.1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+.wall{overflow:hidden;padding:32px 0 8px}
+.strip{display:flex;width:max-content;animation:slide 320s linear infinite}
+.wall img{display:block;flex:none;height:72px;width:108px;margin-right:4px;object-fit:cover;background:var(--deep);border-radius:4px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:760px){.wall img{height:54px;width:81px}.strip{animation-duration:260s}}
+@media(prefers-reduced-motion:reduce){.strip{animation:none}.wall{overflow-x:auto}}
+.tag,#pin{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+.tag{font:11px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--light);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;transition:opacity 200ms}
+.tag i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;background:linear-gradient(#8fe3e4,#8fe3e4) 0 0/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 0 0/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 100% 0/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 100% 0/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 0 100%/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 0 100%/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 100% 100%/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 100% 100%/1px 9px;background-repeat:no-repeat}
+.tag div{position:absolute;left:24px;top:-4px;border-left:1px solid #8fe3e4;padding-left:8px}
+.tag.flip div{left:auto;right:24px;border:0;border-right:1px solid #8fe3e4;padding:0 8px 0 0;text-align:right}
+.tag b,.tag span{display:block}.tag b{color:#8fe3e4}
+.tag.big i{left:-38px;top:-38px;width:76px;height:76px}.tag.big div{left:46px;top:14px}.tag.big.flip div{left:auto;right:46px}
+#pin{pointer-events:auto;visibility:hidden;border:0;padding:0;background:none;width:0;height:0;color:var(--light);cursor:pointer;z-index:2}
+#pin .bob{position:absolute;left:-26px;top:-66px;width:52px;height:66px;transform-origin:50% 100%;animation:bob 1.6s infinite}
+#pin svg{display:block;width:52px;height:66px;filter:drop-shadow(0 4px 8px #000a);transition:transform 220ms var(--out);transform-origin:50% 100%}
+#pin .shade{position:absolute;left:-14px;top:-4px;width:28px;height:9px;border-radius:50%;background:#000;animation:shade 1.6s infinite}
+#pin .ring,.wa::after{content:"";position:absolute;border:2px solid var(--coral);opacity:0;pointer-events:none}
+.wa::after{border-color:#25d366}
+#pin .ring{left:-26px;top:-11px;width:52px;height:22px;border-radius:50%;animation:ring 1.6s infinite}
+#pin .place{position:absolute;left:30px;top:-46px;padding:4px 10px;border-radius:99px;background:rgba(16,34,46,.92);font:700 12px/1.3 ui-rounded,sans-serif;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity 180ms,transform 220ms var(--out)}
+#pin:focus-visible .place,#pin.on .place{opacity:1;transform:none}
+#pin:active svg{transform:scale(.9)}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1.08,.9);animation-timing-function:cubic-bezier(.2,.7,.4,1)}12%{transform:translateY(-4px) scale(.98,1.03);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-22px) scale(1);animation-timing-function:cubic-bezier(.6,0,.8,.3)}88%{transform:translateY(-4px) scale(.98,1.04)}}
+@keyframes shade{0%,100%{transform:scale(1.1);opacity:.55}50%{transform:scale(.6);opacity:.25}}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(1.8);opacity:0}}
+.wa{position:relative;display:inline-flex;align-items:center;gap:7px;animation:hop 5s 1.5s infinite,green 5s 1.5s infinite}
+.wa::after{inset:0;border-radius:99px;animation:wave 5s 1.5s infinite}
+.wa .chat{width:19px;height:19px;fill:currentColor}
+.wa.now{animation:hop-now 800ms;background:#25d366;color:#fff}
+@keyframes green{0%,1%{background:var(--coral);color:#1a0904}3%,15%{background:#25d366;color:#fff}20%,100%{background:var(--coral);color:#1a0904}}
+/* the logo jiggles with the flash, and its signal keeps loading */
+.brand svg{transform-origin:50% 80%;animation:jig 5s 1.5s infinite}
+header:has(.wa.now) .brand svg{animation:jig-now 800ms}
+@keyframes jig{0%,3%,17%,100%{transform:none}5%{transform:rotate(-12deg) scale(1.1)}8%{transform:rotate(10deg) scale(1.1)}11%{transform:rotate(-6deg)}14%{transform:rotate(3deg)}}
+@keyframes jig-now{20%{transform:rotate(-13deg) scale(1.12)}45%{transform:rotate(10deg)}70%{transform:rotate(-5deg)}}
+.brand path[d^="M12 37"],#pin path[d^="M12 37"]{animation:loading 1.5s infinite}
+.brand path[d^="M3 44"],#pin path[d^="M3 44"]{animation:loading 1.5s .28s infinite}
+@keyframes loading{0%,100%{opacity:.15}30%,62%{opacity:1}}
+.tag.under i{display:block}.tag.under div,.tag.under.flip div{left:0;right:auto;border:0;padding:0;text-align:center}
+.star{position:absolute;pointer-events:none;font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--light);text-shadow:0 0 6px #000}
+.star i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff;animation:flash 7s infinite}
+.star span{position:absolute;left:12px;top:-5px;opacity:0;animation:name 7s infinite}
+.s1{left:6%;top:47%}.s2{left:89%;top:21%}.s2 span{left:auto;right:12px}.s2 i,.s2 span{animation-delay:3.5s}
+@keyframes flash{0%,28%,100%{transform:scale(1);box-shadow:0 0 4px 1px #9fd8ff66}6%{transform:scale(2);box-shadow:0 0 22px 8px #bfe6ffcc}}
+@keyframes name{0%,32%,100%{opacity:0}7%,24%{opacity:1}}
+@media(max-width:760px){.s1{left:7%;top:52%}.s2,#t-hubble{display:none}.cap h1{font-size:2.8rem}.cap .line{font-size:1.08rem}.cap.first .small{font-size:.92rem}.tag .more{display:none}}
+@keyframes hop{0%,16%,100%{transform:none}3%{transform:translateY(-6px) rotate(-3deg)}6%{transform:translateY(0) rotate(3deg)}9%{transform:translateY(-3px) rotate(-1.5deg)}12%{transform:none}}
+@keyframes hop-now{0%,100%{transform:none}20%{transform:translateY(-9px) rotate(-5deg) scale(1.08)}45%{transform:rotate(4deg) scale(.97)}70%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes wave{0%{transform:scale(1);opacity:.8}14%,100%{transform:scale(1.35,1.7);opacity:0}}
+.wa:active{animation:none;transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.wa:hover{animation:none;transform:translateY(-3px) scale(1.05)}.wa:hover .chat{animation:wiggle 600ms}#pin:hover svg{transform:scale(1.18)}#pin:hover .place{opacity:1;transform:none}}
+@keyframes wiggle{25%{transform:rotate(-14deg)}55%{transform:rotate(10deg)}80%{transform:rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){#pin .bob,#pin .shade,#pin .ring,.wa,.wa::after,.wa .chat,.brand svg,.brand path,#pin path,.star i,.star span{animation:none!important}}
+.note{position:absolute;right:12px;bottom:8px;margin:0;font-size:11px;color:var(--soft);text-shadow:0 0 6px #000}
+@media(max-width:760px){.tag{font-size:9.5px}.tag .more{display:none}}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:0;right:0;padding:0 20px;text-align:center;text-shadow:0 2px 24px var(--bg),0 0 8px var(--bg)}
+.cap.first{top:27%}
+.cap.mid{top:16%;opacity:0;visibility:hidden}
+.cap.last{top:15%;opacity:0;visibility:hidden}
+.fly{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;margin:22px auto 0;padding:7px 22px 7px 7px;border:0;border-radius:99px;background:var(--coral);color:#1a0904;font:700 1.08rem inherit;font-family:inherit;cursor:pointer;text-shadow:none;box-shadow:0 10px 34px #ff6b4a55;transition:transform 140ms var(--out)}
+.fly .shot{width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff9}
+.fly img{width:100%;height:100%;object-fit:cover}
+.fly svg{width:12px;height:12px;fill:currentColor}
+.fly:active{transform:scale(.97)}
+.go.small{margin-top:16px;gap:8px}.go.small .btn{padding:8px 15px;font-size:.84rem}
+#halt{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:5;padding:9px 18px;border-radius:99px;border:1px solid #eef3f266;background:#06111acc;color:var(--light);font:600 .85rem inherit;font-family:inherit;cursor:pointer}
+#halt[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.fly{display:none}}
+.cap h1{font-size:clamp(3.2rem,11vw,7.6rem);font-weight:800}
+.cap h1 i{font-style:normal;color:var(--coral)}
+.cap h2{margin:0}
+.line{font-size:clamp(1.2rem,3vw,1.9rem);margin:14px auto 8px;max-width:30ch}
+.small{color:var(--soft);margin:0 0 28px}
+.go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.flight.flat,.flat .stage{height:100svh}
+@media(prefers-reduced-motion:reduce){.flight{height:auto}.stage{position:relative}}
+section.pad{padding:96px 0}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));padding:0;margin:0;list-style:none}
+.cards li{background:var(--deep);border:1px solid rgba(159,182,189,.16);border-radius:18px;padding:24px}
+.cards svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.cards h3{font-size:1.3rem;margin-bottom:6px}
+.cards p{margin:0;color:var(--soft)}
+.steps{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--teal);padding-top:16px}
+.steps li::before{content:counter(s);font:800 2.4rem ui-rounded,sans-serif;color:var(--coral)}
+.steps h3{margin:6px 0}
+.steps p{margin:0;color:var(--soft)}
+.local{background:var(--light);color:var(--dark)}
+.local .wrap{display:grid;gap:40px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.local svg{display:block;width:min(360px,100%);height:auto;margin:0 auto}
+.local p{font-size:1.2rem;max-width:34ch}
+form{display:grid;gap:18px;max-width:620px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend,.f{margin-bottom:8px;color:var(--soft)}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;border-radius:99px;padding:9px 16px;box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.3);cursor:pointer}
+.chip input:checked+span{background:var(--teal);box-shadow:none}
+.chip{border-radius:99px}
+input[type=text]{width:100%;background:var(--deep);border:1px solid rgba(159,182,189,.3);border-radius:12px;color:var(--light);padding:14px;font:inherit}
+.num{color:var(--soft);margin:0}
+footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(--soft);font-size:.95rem}
+@media(max-width:760px){nav{gap:10px}nav a:not(.btn):not(.work){display:none}.brand span{font-size:.9rem}header .wrap{gap:8px;padding:0 14px}header .btn{padding:7px 12px;font-size:.85rem}nav .work{font-weight:700;font-size:.85rem;padding:6px 11px;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.4)}}
+@media(max-width:350px){.brand span{display:none}}
+@media(hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){header{background:var(--bg);backdrop-filter:none}}
+</style>
+<style>#work{padding-top:108px}#work h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}.after{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:56px}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.0 2.0 92.0 92.0"><path d="M27 18v58M27 54c0-10 7-16 16-16s15 6 15 16" fill="none" stroke="#eef3f2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 56 83 67 71.5 71.5 67 83z" fill="#ff6b4a" stroke="#ff6b4a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M12 37A12 12 0 0 1 12 19" fill="none" stroke="#0f8b8d" stroke-width="5" stroke-linecap="round"/>
+<path d="M3 44A23 23 0 0 1 3 12" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/></svg><span>hailey digital</span></a>
+<nav><a href="index.html#services">What we do</a><a class="work" href="examples.html">Examples</a><a href="index.html#how">How it works</a><a href="index.html#local">Local</a><a href="index.html#contact">Contact us</a><a class="btn wa" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20to%20know%20more."><svg class="chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413"/></svg><span>WhatsApp</span></a></nav>
+</div></header>
+<main><style>
+#work .lead{color:var(--soft);margin:-14px 0 30px;max-width:46ch}
+.works{list-style:none;margin:0;padding:0;display:grid;gap:16vh}
+.works li{position:sticky;top:calc(78px + var(--i)*7px);background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:14px;box-shadow:0 -12px 40px #0009;margin:0 auto;width:min(100%,calc((100vh - 250px)*1.6 + 30px));width:min(100%,calc((100svh - 250px)*1.6 + 30px))}
+.works .name{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:2px 4px 12px}
+.works h3{font-size:1.25rem}
+.works p{margin:2px 0 0;color:var(--soft);font-size:.9rem;line-height:1.35}
+.works .kind{flex:none;font-size:.75rem;font-weight:700;border-radius:99px;padding:5px 11px;background:var(--teal);color:#fff}
+.works .kind.open{background:var(--coral);color:#1a0904;text-decoration:none;font-size:.85rem;padding:9px 14px}
+.works a.screen{display:block}
+.works .kind.sample{background:transparent;color:var(--light);box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.35)}
+.screen{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#06111a}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.mock{width:100%;height:100%;container-type:size}
+.pg{position:relative;width:100%;height:100%;overflow:hidden;font-size:1.65cqw;line-height:1.4}
+.pg .top{position:absolute;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.pg .top b{font-size:1.5em}
+.pg .top i{font-style:normal;margin-left:2em;opacity:.8}
+.pg .words{position:absolute;left:6%;top:24%;width:50%;z-index:2}
+.pg em{display:block;font-style:normal;font-size:1.05em;margin-bottom:1em}
+.pg strong{display:block;font-size:5.4em;line-height:1;letter-spacing:-.02em}
+.pg .words p{color:inherit;font-size:1.25em;margin:1.1em 0 1.6em;max-width:24em;opacity:.85}
+.pg u{display:inline-block;text-decoration:none;font-weight:700;padding:.85em 1.7em;font-size:1.1em}
+.pg .art{position:absolute;right:2%;top:13%;width:47%;height:84%;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-1.6%)}}
+@container (max-aspect-ratio:1/1){
+.pg{font-size:3.7cqw}
+.pg .top{left:7%;right:7%;top:3.5%}
+.pg .top i{display:none}.pg .top i:first-child{display:inline}
+.pg .words{left:7%;right:7%;width:auto;top:12%}
+.pg strong{font-size:3.6em}
+.pg .words p{margin:.8em 0 1.1em}
+.pg .art{left:6%;right:6%;width:88%;top:auto;bottom:0;height:47%}}
+/* each sample has its own taste */
+.m-loaf .pg{background:#f3e9d8;color:#3a2418;font-family:Baskerville,"Libre Baskerville",Georgia,serif}
+.m-loaf strong{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400}
+.m-loaf em{font-style:italic;color:#b5532f;font-size:1.25em}
+.m-loaf u{background:#b5532f;color:#fff6e8;border-radius:4px}
+.m-reef .pg{background:#0e2a3b;color:#f4ead9;font-family:"Avenir Next",-apple-system,sans-serif}
+.m-reef strong,.m-reef .top b{font-family:"Avenir Next Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase}
+.m-reef strong{font-size:6.3em;line-height:.9;letter-spacing:0}
+.m-reef em{color:#ff8a3d;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.85em}
+.m-reef u{background:#ff8a3d;color:#0e2a3b;border-radius:99px}
+.m-still .pg{background:#dfe4da;color:#33433a;font-family:Optima,Candara,"Segoe UI",sans-serif}
+.m-still strong{font-weight:400;font-size:4.6em;line-height:1.08}
+.m-still .top b{font-weight:400;letter-spacing:.3em}
+.m-still u{font-weight:400;border-radius:99px;box-shadow:inset 0 0 0 1px #33433a}
+.m-volt .pg{background:#0b0b0b;color:#fff;font-family:Futura,"Century Gothic",sans-serif}
+.m-volt strong{font-style:italic;font-weight:800;text-transform:uppercase;font-size:6.6em;line-height:.9;color:#d7ff3a}
+.m-volt .top b{font-style:italic;font-weight:800;font-size:2em}
+.m-volt u{background:#d7ff3a;color:#0b0b0b;text-transform:uppercase;transform:skewX(-10deg)}
+.m-volt .ghost{position:absolute;right:-2%;bottom:-4%;font-size:19em;line-height:1;font-weight:800;font-style:italic;color:transparent;-webkit-text-stroke:1px #ffffff24}
+.m-hive .pg{background:#ffd23f;color:#17130a;font-family:"Arial Rounded MT Bold",Nunito,ui-rounded,sans-serif}
+.m-hive .top{border:.25em solid #17130a;border-radius:99px;background:#fff;padding:.3em 1.4em;top:4%}
+.m-hive .words{top:21%}
+.m-hive strong{font-size:5.6em;line-height:.98}
+.m-hive u{background:#fff;border:.22em solid #17130a;border-radius:.8em;box-shadow:.35em .35em 0 #17130a}
+.m-ember .pg{background:radial-gradient(circle at 72% 45%,#5a2442 0,#2a1226 45%,#170915 100%);color:#f3e3cf;font-family:Baskerville,"Libre Baskerville",Georgia,serif}
+.m-ember strong{font-weight:400;font-style:italic;font-size:5em;line-height:1.05}
+.m-ember em{color:#e7b45a;letter-spacing:.28em;text-transform:uppercase;font-size:.8em}
+.m-ember .top b{font-weight:400;font-style:italic;color:#e7b45a}
+.m-ember u{font-weight:400;color:#e7b45a;box-shadow:inset 0 0 0 1px #e7b45a}
+.m-ember .flame{animation:flick 1.9s ease-in-out infinite alternate}
+@keyframes flick{35%{transform:scale(.94,1.07) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-2deg)}}
+/* tall screens: size the big headlines to fit (after the themes, so these win) */
+@container (max-aspect-ratio:1/1){
+.m-reef strong{font-size:4.9em}.m-volt strong{font-size:5em}.m-hive strong{font-size:3.5em}.m-still strong{font-size:3.5em}.m-loaf strong{font-size:3.7em}.m-ember strong{font-size:3.7em}
+.m-volt .ghost{font-size:9em}.m-hive .art{height:41%}.m-reef .art{height:44%}}
+@media(max-width:760px){
+.works li{top:calc(70px + var(--i)*5px);padding:10px;border-radius:18px;width:min(100%,max(250px,calc((100vh - 215px)*.62 + 20px)));width:min(100%,max(250px,calc((100svh - 215px)*.62 + 20px)))}
+.works h3{font-size:1.08rem}.works p{font-size:.82rem}
+.screen{aspect-ratio:62/100}}
+@media(prefers-reduced-motion:reduce){.pg .art,.m-ember .flame{animation:none}}
+@media(max-height:620px){.works li{position:static}.works{gap:20px}}
+</style><section class="pad" id="work"><div class="wrap"><h1>Websites and brands.</h1><p class="lead">Tap one of ours to open the real website. The sample designs after them show how different a brand can look.</p><ol class="works"><li style="--i:0"><div class="name"><div><h3>Plumb Africa</h3><p>Built by us. A flight from space down to the job.</p></div><a class="kind open" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" aria-label="Open the Plumb Africa website">Open site &#8599;</a></div><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website: Earth at night with the headline The future runs on pipes" loading="lazy" decoding="async"></picture></a></li><li style="--i:1"><div class="name"><div><h3>Mesty Olive Oil</h3><p>Built by us. A real tin that pours as the page opens.</p></div><a class="kind open" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" aria-label="Open the Mesty Olive Oil website">Open site &#8599;</a></div><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty website: a tin of olive oil pouring into a bowl" loading="lazy" decoding="async"></picture></a></li><li style="--i:2"><div class="name"><div><h3>D-Infotech</h3><p>Built by us. A living map with an online store.</p></div><a class="kind open" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" aria-label="Open the D-Infotech website">Open site &#8599;</a></div><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website: an aerial map with the headline All your tech, one shop" loading="lazy" decoding="async"></picture></a></li><li style="--i:3"><div class="name"><div><h3>Bakery</h3><p>Warm and homemade</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-loaf" role="img" aria-label="Sample website design for Morning Loaf"><div class="pg" aria-hidden="true"><div class="top"><b>Morning Loaf</b><span><i>Bread</i><i>Order</i><i>Find us</i></span></div><div class="words"><em>Baked before sunrise</em><strong>Real bread,<br>slow made.</strong><p>Order today, collect warm tomorrow.</p><u>Order a loaf</u></div><svg class="art" viewBox="0 0 400 400"><circle cx="200" cy="210" r="172" fill="#e6d3b3"/><ellipse cx="200" cy="300" rx="150" ry="26" fill="#3a2418" opacity=".18"/>
+<defs><radialGradient id="ex-crust" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#eab465"/><stop offset=".55" stop-color="#b8712f"/><stop offset="1" stop-color="#6e3a14"/></radialGradient></defs>
+<path d="M62 244C62 158 124 112 200 112s138 46 138 132c0 42-62 62-138 62S62 286 62 244z" fill="url(#ex-crust)"/>
+<g fill="none" stroke="#f6deb0" stroke-width="13" stroke-linecap="round"><path d="M128 168q30 22 34 66"/><path d="M190 146q32 28 34 80"/><path d="M256 162q24 24 26 58"/></g>
+<g stroke="#a4762f" stroke-width="5" fill="#c99a45" stroke-linecap="round"><path d="M332 372 364 236" fill="none"/><ellipse cx="366" cy="224" rx="9" ry="20" transform="rotate(14 366 224)"/><ellipse cx="348" cy="258" rx="8" ry="18" transform="rotate(-24 348 258)"/><ellipse cx="374" cy="262" rx="8" ry="18" transform="rotate(46 374 262)"/><ellipse cx="340" cy="294" rx="8" ry="18" transform="rotate(-24 340 294)"/><ellipse cx="366" cy="298" rx="8" ry="18" transform="rotate(46 366 298)"/></g></svg></div></div></div></li><li style="--i:4"><div class="name"><div><h3>Coffee roaster</h3><p>Bold and energetic</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-reef" role="img" aria-label="Sample website design for REEF ROAST"><div class="pg" aria-hidden="true"><div class="top"><b>REEF ROAST</b><span><i>Beans</i><i>Subscribe</i><i>Visit</i></span></div><div class="words"><em>Roasted by the coast</em><strong>Wake up<br>properly.</strong><p>Fresh beans at your door every second week.</p><u>Shop beans</u></div><svg class="art" viewBox="0 0 400 400"><circle cx="200" cy="200" r="168" fill="#ff8a3d"/>
+<path d="M122 96h156l18 270q-96 20-192 0z" fill="#14201f"/><path d="M122 96h156l3 38H119z" fill="#223332"/><path d="M134 96V70h132v26" fill="#223332"/>
+<rect x="132" y="176" width="136" height="132" rx="8" fill="#f4ead9"/>
+<g fill="#0e2a3b" font-family="'Avenir Next Condensed','Arial Narrow',sans-serif" font-weight="800" text-anchor="middle"><text x="200" y="220" font-size="38">REEF</text><text x="200" y="256" font-size="38">ROAST</text><text x="200" y="290" font-size="15" letter-spacing="3">WHOLE BEAN</text></g>
+<path d="M148 328q26-20 52 0t52 0" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/><g transform="translate(70 330) rotate(30)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(112 356) rotate(-40)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(322 344) rotate(62)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(340 96) rotate(20)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(58 122) rotate(-25)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g></svg></div></div></div></li><li style="--i:5"><div class="name"><div><h3>Skincare</h3><p>Calm and clean</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-still" role="img" aria-label="Sample website design for stillwater"><div class="pg" aria-hidden="true"><div class="top"><b>stillwater</b><span><i>Shop</i><i>Ritual</i><i>About</i></span></div><div class="words"><em>Small batches</em><strong>Quiet care<br>for your skin.</strong><p>Plant oils, short ingredient lists.</p><u>See the range</u></div><svg class="art" viewBox="0 0 400 400"><path d="M70 372V190a130 130 0 0 1 260 0v182z" fill="#c9d2c4"/>
+<ellipse cx="208" cy="356" rx="150" ry="18" fill="#33433a" opacity=".18"/>
+<path d="M58 352c0-30 34-46 76-46s74 18 74 46z" fill="#a9a79c"/>
+<g><rect x="168" y="150" width="104" height="204" rx="30" fill="#f7f6f0"/><rect x="178" y="160" width="22" height="182" rx="11" fill="#fff"/><rect x="196" y="120" width="48" height="34" rx="6" fill="#6f7f6f"/><path d="M206 120V78a14 14 0 0 1 28 0v42z" fill="#33433a"/>
+<g fill="#33433a" font-family="Optima,Candara,sans-serif" text-anchor="middle"><text x="220" y="244" font-size="17" letter-spacing="3">STILL</text><text x="220" y="268" font-size="17" letter-spacing="3">WATER</text><text x="220" y="300" font-size="11">face oil · 30 ml</text></g></g>
+<path d="M112 300c-40-40-42-96-16-130 30 30 40 86 16 130z" fill="#7d9478"/><path d="M112 298c-6-44-10-82-16-118" fill="none" stroke="#dfe4da" stroke-width="3"/></svg></div></div></div></li><li style="--i:6"><div class="name"><div><h3>Sportswear</h3><p>Loud and fast</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-volt" role="img" aria-label="Sample website design for VOLT"><div class="pg" aria-hidden="true"><div class="ghost">VOLT</div><div class="top"><b>VOLT</b><span><i>Men</i><i>Women</i><i>Drops</i></span></div><div class="words"><em>New season</em><strong>Run<br>louder.</strong><p>Light trainers built for early starts.</p><u>Shop the drop</u></div><svg class="art" viewBox="0 0 400 400"><g stroke="#d7ff3a" stroke-width="7" stroke-linecap="round"><path d="M14 186h76M2 218h58M30 250h44" opacity=".8"/></g>
+<g transform="rotate(-14 210 220)"><path d="M66 250c-6-46 6-96 34-104 22 26 56 32 88 14l26-18c30 46 82 68 128 78 30 7 42 24 40 44H72z" fill="#f4f4f0"/>
+<path d="M66 250c-6-46 6-96 34-104 10 34 24 76 66 108H68z" fill="#d7ff3a"/>
+<path d="M120 252c60-6 116-24 162-52l26 14c-48 34-98 50-150 50z" fill="#d7ff3a"/>
+<g stroke="#0b0b0b" stroke-width="8" stroke-linecap="round"><path d="M192 174l30 22M214 160l30 22M236 150l28 22"/></g>
+<path d="M62 262h322c4 30-18 44-52 44H96c-28 0-38-18-34-44z" fill="#fff"/><path d="M70 306h56l8 14H78zM164 306h56l8 14h-56zM258 306h56l8 14h-56z" fill="#d7ff3a"/></g></svg></div></div></div></li><li style="--i:7"><div class="name"><div><h3>Honey and food</h3><p>Bright and playful</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-hive" role="img" aria-label="Sample website design for hive nine"><div class="pg" aria-hidden="true"><div class="top"><b>hive nine</b><span><i>Honey</i><i>Gifts</i><i>Stockists</i></span></div><div class="words"><em>Straight from the hive</em><strong>Sticky.<br>Sunny.<br>Ours.</strong><p>Raw honey from local keepers.</p><u>Get a jar</u></div><svg class="art" viewBox="0 0 400 400"><path transform="translate(78 108)" d="M0 -42L37 -21.0V21.0L0 42L-37 21.0V-21.0z" fill="#fff" stroke="#17130a" stroke-width="6"/><path transform="translate(330 130)" d="M0 -34L30 -17.0V17.0L0 34L-30 17.0V-17.0z" fill="#ff9f1c" stroke="#17130a" stroke-width="6"/><path transform="translate(342 300)" d="M0 -46L40 -23.0V23.0L0 46L-40 23.0V-23.0z" fill="#fff" stroke="#17130a" stroke-width="6"/><path transform="translate(62 292)" d="M0 -28L24 -14.0V14.0L0 28L-24 14.0V-14.0z" fill="#ff9f1c" stroke="#17130a" stroke-width="6"/><rect x="128" y="86" width="144" height="42" rx="10" fill="#17130a"/><path d="M118 128h164c20 14 30 34 30 58v140a34 34 0 0 1-34 34H122a34 34 0 0 1-34-34V186c0-24 10-44 30-58z" fill="#ff9f1c" stroke="#17130a" stroke-width="8"/>
+<rect x="112" y="204" width="176" height="112" rx="12" fill="#fff" stroke="#17130a" stroke-width="6"/>
+<g fill="#17130a" font-family="'Arial Rounded MT Bold',Nunito,sans-serif" font-weight="800" text-anchor="middle"><text x="200" y="252" font-size="38">HIVE 9</text><text x="200" y="290" font-size="18">raw honey</text></g>
+<path d="M112 152q-8 14-8 34v96" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg></div></div></div></li><li style="--i:8"><div class="name"><div><h3>Home and gifts</h3><p>Rich and elegant</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-ember" role="img" aria-label="Sample website design for Ember House"><div class="pg" aria-hidden="true"><div class="top"><b>Ember House</b><span><i>Candles</i><i>Gifting</i><i>Studio</i></span></div><div class="words"><em>Poured by hand</em><strong>Light the<br>evening.</strong><p>Soy candles made in small runs.</p><u>Explore candles</u></div><svg class="art" viewBox="0 0 400 400"><defs><linearGradient id="ex-wax" x1="0" x2="1"><stop offset="0" stop-color="#b89b86"/><stop offset=".35" stop-color="#f3e3cf"/><stop offset="1" stop-color="#8f7062"/></linearGradient>
+<radialGradient id="ex-glow"><stop offset="0" stop-color="#ffb84d" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="360" rx="172" ry="16" fill="#e7b45a" opacity=".28"/><rect x="70" y="232" width="66" height="124" rx="10" fill="url(#ex-wax)"/><path d="M103.0 232v-14" stroke="#1c0b19" stroke-width="4"/><g class="flame" style="transform-origin:103.0px 222px"><circle cx="103.0" cy="194" r="46" fill="url(#ex-glow)"/><path d="M103.0 164c16 22 20 34 14 45a16 16 0 0 1-28 0c-6-11-2-23 14-45z" fill="#ffd27a"/><ellipse cx="103.0" cy="205" rx="6" ry="11" fill="#fff6e0"/></g><rect x="166" y="158" width="72" height="198" rx="10" fill="url(#ex-wax)"/><path d="M202.0 158v-14" stroke="#1c0b19" stroke-width="4"/><g class="flame" style="transform-origin:202.0px 148px"><circle cx="202.0" cy="120" r="46" fill="url(#ex-glow)"/><path d="M202.0 90c16 22 20 34 14 45a16 16 0 0 1-28 0c-6-11-2-23 14-45z" fill="#ffd27a"/><ellipse cx="202.0" cy="131" rx="6" ry="11" fill="#fff6e0"/></g><rect x="268" y="268" width="62" height="88" rx="10" fill="url(#ex-wax)"/><path d="M299.0 268v-14" stroke="#1c0b19" stroke-width="4"/><g class="flame" style="transform-origin:299.0px 258px"><circle cx="299.0" cy="230" r="46" fill="url(#ex-glow)"/><path d="M299.0 200c16 22 20 34 14 45a16 16 0 0 1-28 0c-6-11-2-23 14-45z" fill="#ffd27a"/><ellipse cx="299.0" cy="241" rx="6" ry="11" fill="#fff6e0"/></g><rect x="40" y="354" width="320" height="10" rx="5" fill="#e7b45a"/></svg></div></div></div></li></ol><div class="after"><a class="btn" href="index.html#contact">Get on the map</a><a class="btn ghost" href="index.html">Back to the start</a></div></div></section></main>
+<footer><div class="wrap">Hailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br><small>Space photos, Earth imagery and satellite models: NASA.</small></div></footer>
+</body>
+</html>

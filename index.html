@@ -12,6 +12,12 @@
 :root{--bg:#050b10;--deep:#0b1a23;--dark:#10222e;--teal:#0f8b8d;--coral:#ff6b4a;--light:#eef3f2;--soft:#9fb6bd;--out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:380ms var(--out) both leave}::view-transition-new(root){animation:520ms var(--out) both arrive}
+@keyframes leave{to{opacity:0;transform:scale(1.12)}}@keyframes arrive{from{opacity:0;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.peek a{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid rgba(159,182,189,.2)}.peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+@media(max-width:760px){.peek a{aspect-ratio:62/100}.peek{gap:8px}}
 body{margin:0;background:var(--bg);color:var(--light);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
 h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}
@@ -151,7 +157,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <path d="M55 56 83 67 71.5 71.5 67 83z" fill="#ff6b4a" stroke="#ff6b4a" stroke-width="7" stroke-linejoin="round"/>
 <path d="M12 37A12 12 0 0 1 12 19" fill="none" stroke="#0f8b8d" stroke-width="5" stroke-linecap="round"/>
 <path d="M3 44A23 23 0 0 1 3 12" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/></svg><span>hailey digital</span></a>
-<nav><a href="#services">What we do</a><a class="work" href="#work">Examples</a><a href="#how">How it works</a><a href="#local">Local</a><a href="#contact">Contact us</a><a class="btn wa" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20to%20know%20more."><svg class="chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413"/></svg><span>WhatsApp</span></a></nav>
+<nav><a href="#services">What we do</a><a class="work" href="examples.html">Examples</a><a href="#how">How it works</a><a href="#local">Local</a><a href="#contact">Contact us</a><a class="btn wa" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20to%20know%20more."><svg class="chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413"/></svg><span>WhatsApp</span></a></nav>
 </div></header>
 <main id="top">
 <div class="flight">
@@ -192,102 +198,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <li><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6M22 3v6M11 20l4 4 7-7"/></svg><h3>Bookings</h3><p>Customers pick a time. It comes to your WhatsApp.</p></li>
 <li><svg viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7M24 3v7h-7"/></svg><h3>Monthly care</h3><p>We keep it updated so you can get on with work.</p></li>
 </ul></div></section>
-<style>
-#work .lead{color:var(--soft);margin:-14px 0 30px;max-width:46ch}
-.works{list-style:none;margin:0;padding:0;display:grid;gap:16vh}
-.works li{position:sticky;top:calc(78px + var(--i)*7px);background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:14px;box-shadow:0 -12px 40px #0009;margin:0 auto;width:min(100%,calc((100vh - 250px)*1.6 + 30px));width:min(100%,calc((100svh - 250px)*1.6 + 30px))}
-.works .name{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:2px 4px 12px}
-.works h3{font-size:1.25rem}
-.works p{margin:2px 0 0;color:var(--soft);font-size:.9rem;line-height:1.35}
-.works .kind{flex:none;font-size:.75rem;font-weight:700;border-radius:99px;padding:5px 11px;background:var(--teal);color:#fff}
-.works .kind.sample{background:transparent;color:var(--light);box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.35)}
-.screen{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#06111a}
-.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.mock{width:100%;height:100%;container-type:size}
-.pg{position:relative;width:100%;height:100%;overflow:hidden;font-size:1.65cqw;line-height:1.4}
-.pg .top{position:absolute;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.pg .top b{font-size:1.5em}
-.pg .top i{font-style:normal;margin-left:2em;opacity:.8}
-.pg .words{position:absolute;left:6%;top:24%;width:50%;z-index:2}
-.pg em{display:block;font-style:normal;font-size:1.05em;margin-bottom:1em}
-.pg strong{display:block;font-size:5.4em;line-height:1;letter-spacing:-.02em}
-.pg .words p{color:inherit;font-size:1.25em;margin:1.1em 0 1.6em;max-width:24em;opacity:.85}
-.pg u{display:inline-block;text-decoration:none;font-weight:700;padding:.85em 1.7em;font-size:1.1em}
-.pg .art{position:absolute;right:2%;top:13%;width:47%;height:84%;animation:drift 7s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translateY(-1.6%)}}
-@container (max-aspect-ratio:1/1){
-.pg{font-size:3.7cqw}
-.pg .top{left:7%;right:7%;top:3.5%}
-.pg .top i{display:none}.pg .top i:first-child{display:inline}
-.pg .words{left:7%;right:7%;width:auto;top:12%}
-.pg strong{font-size:3.6em}
-.pg .words p{margin:.8em 0 1.1em}
-.pg .art{left:6%;right:6%;width:88%;top:auto;bottom:0;height:47%}}
-/* each sample has its own taste */
-.m-loaf .pg{background:#f3e9d8;color:#3a2418;font-family:Baskerville,"Libre Baskerville",Georgia,serif}
-.m-loaf strong{font-family:Didot,"Bodoni 72",Georgia,serif;font-weight:400}
-.m-loaf em{font-style:italic;color:#b5532f;font-size:1.25em}
-.m-loaf u{background:#b5532f;color:#fff6e8;border-radius:4px}
-.m-reef .pg{background:#0e2a3b;color:#f4ead9;font-family:"Avenir Next",-apple-system,sans-serif}
-.m-reef strong,.m-reef .top b{font-family:"Avenir Next Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase}
-.m-reef strong{font-size:6.3em;line-height:.9;letter-spacing:0}
-.m-reef em{color:#ff8a3d;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.85em}
-.m-reef u{background:#ff8a3d;color:#0e2a3b;border-radius:99px}
-.m-still .pg{background:#dfe4da;color:#33433a;font-family:Optima,Candara,"Segoe UI",sans-serif}
-.m-still strong{font-weight:400;font-size:4.6em;line-height:1.08}
-.m-still .top b{font-weight:400;letter-spacing:.3em}
-.m-still u{font-weight:400;border-radius:99px;box-shadow:inset 0 0 0 1px #33433a}
-.m-volt .pg{background:#0b0b0b;color:#fff;font-family:Futura,"Century Gothic",sans-serif}
-.m-volt strong{font-style:italic;font-weight:800;text-transform:uppercase;font-size:6.6em;line-height:.9;color:#d7ff3a}
-.m-volt .top b{font-style:italic;font-weight:800;font-size:2em}
-.m-volt u{background:#d7ff3a;color:#0b0b0b;text-transform:uppercase;transform:skewX(-10deg)}
-.m-volt .ghost{position:absolute;right:-2%;bottom:-4%;font-size:19em;line-height:1;font-weight:800;font-style:italic;color:transparent;-webkit-text-stroke:1px #ffffff24}
-.m-hive .pg{background:#ffd23f;color:#17130a;font-family:"Arial Rounded MT Bold",Nunito,ui-rounded,sans-serif}
-.m-hive .top{border:.25em solid #17130a;border-radius:99px;background:#fff;padding:.3em 1.4em;top:4%}
-.m-hive .words{top:21%}
-.m-hive strong{font-size:5.6em;line-height:.98}
-.m-hive u{background:#fff;border:.22em solid #17130a;border-radius:.8em;box-shadow:.35em .35em 0 #17130a}
-.m-ember .pg{background:radial-gradient(circle at 72% 45%,#5a2442 0,#2a1226 45%,#170915 100%);color:#f3e3cf;font-family:Baskerville,"Libre Baskerville",Georgia,serif}
-.m-ember strong{font-weight:400;font-style:italic;font-size:5em;line-height:1.05}
-.m-ember em{color:#e7b45a;letter-spacing:.28em;text-transform:uppercase;font-size:.8em}
-.m-ember .top b{font-weight:400;font-style:italic;color:#e7b45a}
-.m-ember u{font-weight:400;color:#e7b45a;box-shadow:inset 0 0 0 1px #e7b45a}
-.m-ember .flame{animation:flick 1.9s ease-in-out infinite alternate}
-@keyframes flick{35%{transform:scale(.94,1.07) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-2deg)}}
-/* tall screens: size the big headlines to fit (after the themes, so these win) */
-@container (max-aspect-ratio:1/1){
-.m-reef strong{font-size:4.9em}.m-volt strong{font-size:5em}.m-hive strong{font-size:3.5em}.m-still strong{font-size:3.5em}.m-loaf strong{font-size:3.7em}.m-ember strong{font-size:3.7em}
-.m-volt .ghost{font-size:9em}.m-hive .art{height:41%}.m-reef .art{height:44%}}
-@media(max-width:760px){
-.works li{top:calc(70px + var(--i)*5px);padding:10px;border-radius:18px;width:min(100%,max(250px,calc((100vh - 215px)*.62 + 20px)));width:min(100%,max(250px,calc((100svh - 215px)*.62 + 20px)))}
-.works h3{font-size:1.08rem}.works p{font-size:.82rem}
-.screen{aspect-ratio:62/100}}
-@media(prefers-reduced-motion:reduce){.pg .art,.m-ember .flame{animation:none}}
-@media(max-height:620px){.works li{position:static}.works{gap:20px}}
-</style><section class="pad" id="work"><div class="wrap"><h2>Websites and brands.</h2><p class="lead">Sites we have built, then sample designs to show how different a brand can look.</p><ol class="works"><li style="--i:0"><div class="name"><div><h3>Plumb Africa</h3><p>Plumbing and construction. A flight from space down to the job.</p></div><span class="kind">Built by us</span></div><div class="screen"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website: Earth at night with the headline The future runs on pipes" loading="lazy" decoding="async"></picture></div></li><li style="--i:1"><div class="name"><div><h3>Mesty Olive Oil</h3><p>Imported food. A real tin that pours as the page opens.</p></div><span class="kind">Built by us</span></div><div class="screen"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty website: a tin of olive oil pouring into a bowl" loading="lazy" decoding="async"></picture></div></li><li style="--i:2"><div class="name"><div><h3>D-Infotech</h3><p>Cellphone shop. A living map with an online store.</p></div><span class="kind">Built by us</span></div><div class="screen"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website: an aerial map with the headline All your tech, one shop" loading="lazy" decoding="async"></picture></div></li><li style="--i:3"><div class="name"><div><h3>Bakery</h3><p>Warm and homemade</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-loaf" role="img" aria-label="Sample website design for Morning Loaf"><div class="pg" aria-hidden="true"><div class="top"><b>Morning Loaf</b><span><i>Bread</i><i>Order</i><i>Find us</i></span></div><div class="words"><em>Baked before sunrise</em><strong>Real bread,<br>slow made.</strong><p>Order today, collect warm tomorrow.</p><u>Order a loaf</u></div><svg class="art" viewBox="0 0 400 400"><circle cx="200" cy="210" r="172" fill="#e6d3b3"/><ellipse cx="200" cy="300" rx="150" ry="26" fill="#3a2418" opacity=".18"/>
-<defs><radialGradient id="ex-crust" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#eab465"/><stop offset=".55" stop-color="#b8712f"/><stop offset="1" stop-color="#6e3a14"/></radialGradient></defs>
-<path d="M62 244C62 158 124 112 200 112s138 46 138 132c0 42-62 62-138 62S62 286 62 244z" fill="url(#ex-crust)"/>
-<g fill="none" stroke="#f6deb0" stroke-width="13" stroke-linecap="round"><path d="M128 168q30 22 34 66"/><path d="M190 146q32 28 34 80"/><path d="M256 162q24 24 26 58"/></g>
-<g stroke="#a4762f" stroke-width="5" fill="#c99a45" stroke-linecap="round"><path d="M332 372 364 236" fill="none"/><ellipse cx="366" cy="224" rx="9" ry="20" transform="rotate(14 366 224)"/><ellipse cx="348" cy="258" rx="8" ry="18" transform="rotate(-24 348 258)"/><ellipse cx="374" cy="262" rx="8" ry="18" transform="rotate(46 374 262)"/><ellipse cx="340" cy="294" rx="8" ry="18" transform="rotate(-24 340 294)"/><ellipse cx="366" cy="298" rx="8" ry="18" transform="rotate(46 366 298)"/></g></svg></div></div></div></li><li style="--i:4"><div class="name"><div><h3>Coffee roaster</h3><p>Bold and energetic</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-reef" role="img" aria-label="Sample website design for REEF ROAST"><div class="pg" aria-hidden="true"><div class="top"><b>REEF ROAST</b><span><i>Beans</i><i>Subscribe</i><i>Visit</i></span></div><div class="words"><em>Roasted by the coast</em><strong>Wake up<br>properly.</strong><p>Fresh beans at your door every second week.</p><u>Shop beans</u></div><svg class="art" viewBox="0 0 400 400"><circle cx="200" cy="200" r="168" fill="#ff8a3d"/>
-<path d="M122 96h156l18 270q-96 20-192 0z" fill="#14201f"/><path d="M122 96h156l3 38H119z" fill="#223332"/><path d="M134 96V70h132v26" fill="#223332"/>
-<rect x="132" y="176" width="136" height="132" rx="8" fill="#f4ead9"/>
-<g fill="#0e2a3b" font-family="'Avenir Next Condensed','Arial Narrow',sans-serif" font-weight="800" text-anchor="middle"><text x="200" y="220" font-size="38">REEF</text><text x="200" y="256" font-size="38">ROAST</text><text x="200" y="290" font-size="15" letter-spacing="3">WHOLE BEAN</text></g>
-<path d="M148 328q26-20 52 0t52 0" fill="none" stroke="#ff8a3d" stroke-width="7" stroke-linecap="round"/><g transform="translate(70 330) rotate(30)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(112 356) rotate(-40)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(322 344) rotate(62)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(340 96) rotate(20)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(58 122) rotate(-25)"><ellipse rx="17" ry="24" fill="#5a3018"/><path d="M0-21c-9 12 9 28 0 42" fill="none" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g></svg></div></div></div></li><li style="--i:5"><div class="name"><div><h3>Skincare</h3><p>Calm and clean</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-still" role="img" aria-label="Sample website design for stillwater"><div class="pg" aria-hidden="true"><div class="top"><b>stillwater</b><span><i>Shop</i><i>Ritual</i><i>About</i></span></div><div class="words"><em>Small batches</em><strong>Quiet care<br>for your skin.</strong><p>Plant oils, short ingredient lists.</p><u>See the range</u></div><svg class="art" viewBox="0 0 400 400"><path d="M70 372V190a130 130 0 0 1 260 0v182z" fill="#c9d2c4"/>
-<ellipse cx="208" cy="356" rx="150" ry="18" fill="#33433a" opacity=".18"/>
-<path d="M58 352c0-30 34-46 76-46s74 18 74 46z" fill="#a9a79c"/>
-<g><rect x="168" y="150" width="104" height="204" rx="30" fill="#f7f6f0"/><rect x="178" y="160" width="22" height="182" rx="11" fill="#fff"/><rect x="196" y="120" width="48" height="34" rx="6" fill="#6f7f6f"/><path d="M206 120V78a14 14 0 0 1 28 0v42z" fill="#33433a"/>
-<g fill="#33433a" font-family="Optima,Candara,sans-serif" text-anchor="middle"><text x="220" y="244" font-size="17" letter-spacing="3">STILL</text><text x="220" y="268" font-size="17" letter-spacing="3">WATER</text><text x="220" y="300" font-size="11">face oil · 30 ml</text></g></g>
-<path d="M112 300c-40-40-42-96-16-130 30 30 40 86 16 130z" fill="#7d9478"/><path d="M112 298c-6-44-10-82-16-118" fill="none" stroke="#dfe4da" stroke-width="3"/></svg></div></div></div></li><li style="--i:6"><div class="name"><div><h3>Sportswear</h3><p>Loud and fast</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-volt" role="img" aria-label="Sample website design for VOLT"><div class="pg" aria-hidden="true"><div class="ghost">VOLT</div><div class="top"><b>VOLT</b><span><i>Men</i><i>Women</i><i>Drops</i></span></div><div class="words"><em>New season</em><strong>Run<br>louder.</strong><p>Light trainers built for early starts.</p><u>Shop the drop</u></div><svg class="art" viewBox="0 0 400 400"><g stroke="#d7ff3a" stroke-width="7" stroke-linecap="round"><path d="M14 186h76M2 218h58M30 250h44" opacity=".8"/></g>
-<g transform="rotate(-14 210 220)"><path d="M66 250c-6-46 6-96 34-104 22 26 56 32 88 14l26-18c30 46 82 68 128 78 30 7 42 24 40 44H72z" fill="#f4f4f0"/>
-<path d="M66 250c-6-46 6-96 34-104 10 34 24 76 66 108H68z" fill="#d7ff3a"/>
-<path d="M120 252c60-6 116-24 162-52l26 14c-48 34-98 50-150 50z" fill="#d7ff3a"/>
-<g stroke="#0b0b0b" stroke-width="8" stroke-linecap="round"><path d="M192 174l30 22M214 160l30 22M236 150l28 22"/></g>
-<path d="M62 262h322c4 30-18 44-52 44H96c-28 0-38-18-34-44z" fill="#fff"/><path d="M70 306h56l8 14H78zM164 306h56l8 14h-56zM258 306h56l8 14h-56z" fill="#d7ff3a"/></g></svg></div></div></div></li><li style="--i:7"><div class="name"><div><h3>Honey and food</h3><p>Bright and playful</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-hive" role="img" aria-label="Sample website design for hive nine"><div class="pg" aria-hidden="true"><div class="top"><b>hive nine</b><span><i>Honey</i><i>Gifts</i><i>Stockists</i></span></div><div class="words"><em>Straight from the hive</em><strong>Sticky.<br>Sunny.<br>Ours.</strong><p>Raw honey from local keepers.</p><u>Get a jar</u></div><svg class="art" viewBox="0 0 400 400"><path transform="translate(78 108)" d="M0 -42L37 -21.0V21.0L0 42L-37 21.0V-21.0z" fill="#fff" stroke="#17130a" stroke-width="6"/><path transform="translate(330 130)" d="M0 -34L30 -17.0V17.0L0 34L-30 17.0V-17.0z" fill="#ff9f1c" stroke="#17130a" stroke-width="6"/><path transform="translate(342 300)" d="M0 -46L40 -23.0V23.0L0 46L-40 23.0V-23.0z" fill="#fff" stroke="#17130a" stroke-width="6"/><path transform="translate(62 292)" d="M0 -28L24 -14.0V14.0L0 28L-24 14.0V-14.0z" fill="#ff9f1c" stroke="#17130a" stroke-width="6"/><rect x="128" y="86" width="144" height="42" rx="10" fill="#17130a"/><path d="M118 128h164c20 14 30 34 30 58v140a34 34 0 0 1-34 34H122a34 34 0 0 1-34-34V186c0-24 10-44 30-58z" fill="#ff9f1c" stroke="#17130a" stroke-width="8"/>
-<rect x="112" y="204" width="176" height="112" rx="12" fill="#fff" stroke="#17130a" stroke-width="6"/>
-<g fill="#17130a" font-family="'Arial Rounded MT Bold',Nunito,sans-serif" font-weight="800" text-anchor="middle"><text x="200" y="252" font-size="38">HIVE 9</text><text x="200" y="290" font-size="18">raw honey</text></g>
-<path d="M112 152q-8 14-8 34v96" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg></div></div></div></li><li style="--i:8"><div class="name"><div><h3>Home and gifts</h3><p>Rich and elegant</p></div><span class="kind sample">Sample design</span></div><div class="screen"><div class="mock m-ember" role="img" aria-label="Sample website design for Ember House"><div class="pg" aria-hidden="true"><div class="top"><b>Ember House</b><span><i>Candles</i><i>Gifting</i><i>Studio</i></span></div><div class="words"><em>Poured by hand</em><strong>Light the<br>evening.</strong><p>Soy candles made in small runs.</p><u>Explore candles</u></div><svg class="art" viewBox="0 0 400 400"><defs><linearGradient id="ex-wax" x1="0" x2="1"><stop offset="0" stop-color="#b89b86"/><stop offset=".35" stop-color="#f3e3cf"/><stop offset="1" stop-color="#8f7062"/></linearGradient>
-<radialGradient id="ex-glow"><stop offset="0" stop-color="#ffb84d" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="200" cy="360" rx="172" ry="16" fill="#e7b45a" opacity=".28"/><rect x="70" y="232" width="66" height="124" rx="10" fill="url(#ex-wax)"/><path d="M103.0 232v-14" stroke="#1c0b19" stroke-width="4"/><g class="flame" style="transform-origin:103.0px 222px"><circle cx="103.0" cy="194" r="46" fill="url(#ex-glow)"/><path d="M103.0 164c16 22 20 34 14 45a16 16 0 0 1-28 0c-6-11-2-23 14-45z" fill="#ffd27a"/><ellipse cx="103.0" cy="205" rx="6" ry="11" fill="#fff6e0"/></g><rect x="166" y="158" width="72" height="198" rx="10" fill="url(#ex-wax)"/><path d="M202.0 158v-14" stroke="#1c0b19" stroke-width="4"/><g class="flame" style="transform-origin:202.0px 148px"><circle cx="202.0" cy="120" r="46" fill="url(#ex-glow)"/><path d="M202.0 90c16 22 20 34 14 45a16 16 0 0 1-28 0c-6-11-2-23 14-45z" fill="#ffd27a"/><ellipse cx="202.0" cy="131" rx="6" ry="11" fill="#fff6e0"/></g><rect x="268" y="268" width="62" height="88" rx="10" fill="url(#ex-wax)"/><path d="M299.0 268v-14" stroke="#1c0b19" stroke-width="4"/><g class="flame" style="transform-origin:299.0px 258px"><circle cx="299.0" cy="230" r="46" fill="url(#ex-glow)"/><path d="M299.0 200c16 22 20 34 14 45a16 16 0 0 1-28 0c-6-11-2-23 14-45z" fill="#ffd27a"/><ellipse cx="299.0" cy="241" rx="6" ry="11" fill="#fff6e0"/></g><rect x="40" y="354" width="320" height="10" rx="5" fill="#e7b45a"/></svg></div></div></div></li></ol></div></section>
+<section class="pad" id="work"><div class="wrap"><h2>See the work.</h2><div class="peek"><a href="examples.html" aria-label="Plumb Africa in our examples"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website: Earth at night with the headline The future runs on pipes" loading="lazy" decoding="async"></picture></a><a href="examples.html" aria-label="Mesty Olive Oil in our examples"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty website: a tin of olive oil pouring into a bowl" loading="lazy" decoding="async"></picture></a><a href="examples.html" aria-label="D-Infotech in our examples"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website: an aerial map with the headline All your tech, one shop" loading="lazy" decoding="async"></picture></a></div><a class="btn travel" href="examples.html">Travel to the examples &#8594;</a></div></section>
 <section class="pad" id="how"><div class="wrap"><h2>Three steps.</h2>
 <ol class="steps">
 <li><h3>Tell us</h3><p>Send a WhatsApp or ask us to pop in.</p></li>
