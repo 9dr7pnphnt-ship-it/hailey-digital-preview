@@ -96,6 +96,15 @@ header:has(.wa.now) .brand svg{animation:jig-now 800ms}
 .cap.first{top:27%}
 .cap.mid{top:16%;opacity:0;visibility:hidden}
 .cap.last{top:15%;opacity:0;visibility:hidden}
+.fly{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;margin:22px auto 0;padding:7px 22px 7px 7px;border:0;border-radius:99px;background:var(--coral);color:#1a0904;font:700 1.08rem inherit;font-family:inherit;cursor:pointer;text-shadow:none;box-shadow:0 10px 34px #ff6b4a55;transition:transform 140ms var(--out)}
+.fly .shot{width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff9}
+.fly img{width:100%;height:100%;object-fit:cover}
+.fly svg{width:12px;height:12px;fill:currentColor}
+.fly:active{transform:scale(.97)}
+.go.small{margin-top:16px;gap:8px}.go.small .btn{padding:8px 15px;font-size:.84rem}
+#halt{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:5;padding:9px 18px;border-radius:99px;border:1px solid #eef3f266;background:#06111acc;color:var(--light);font:600 .85rem inherit;font-family:inherit;cursor:pointer}
+#halt[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.fly{display:none}}
 .cap h1{font-size:clamp(3.2rem,11vw,7.6rem);font-weight:800}
 .cap h1 i{font-style:normal;color:var(--coral)}
 .cap h2{margin:0}
@@ -159,12 +168,14 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <canvas id="desk" aria-label="Two people working on laptops with the Hailey Digital website on screen" role="img"></canvas>
 <div id="deskcap"><b>Then we build it with you.</b></div>
 <div id="flash" aria-hidden="true"></div>
+<button type="button" id="halt" hidden>Stop the flight</button>
 <p class="note">Illustration, not live tracking. Not to scale.</p>
 <div class="cap first">
 <h1>Hailey Digital<i>.</i></h1>
 <p class="line">Putting local businesses on the map.</p>
 <p class="small">Websites, brands and videos. Proudly South African.</p>
-<div class="go"><a class="btn" href="#contact">Get on the map</a><a class="btn ghost" href="#services">See what we do</a></div>
+<button class="fly" type="button" id="fly"><span class="shot"><img src="img/07.jpg" alt=""></span><span>Take the flight</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10.5 6 3 10.5z"/></svg></button>
+<div class="go small"><a class="btn ghost" href="#contact">Get on the map</a><a class="btn ghost" href="#services">See what we do</a></div>
 </div>
 <div class="cap mid"><h2>Stay connected.</h2><p class="line">Websites, online stores and bookings that reach your customers.</p></div>
 <div class="cap last"><h2>Your business, on the map.</h2><div class="go"><a class="btn" href="#contact">Get on the map</a></div></div>
@@ -203,6 +214,20 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <footer><div class="wrap">Hailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br><small>Space photos, Earth imagery and satellite models: NASA.</small></div></footer>
 <script>
 (()=>{
+// Take the flight: [seconds, how far through the flight]
+const fly=document.getElementById("fly"),halt=document.getElementById("halt"),run=document.querySelector(".flight");
+const beats=[[0,0],[13,.36],[18,.52],[21.5,.63],[27,.757],[32,.872],[38,1]],hands=["wheel","touchstart","keydown","pointerdown"];
+let flying=0;
+function land(){cancelAnimationFrame(flying);flying=0;halt.hidden=true;hands.forEach(e=>removeEventListener(e,land))}
+function takeOff(){land();const start=performance.now(),room=()=>run.offsetHeight-innerHeight,top=()=>run.getBoundingClientRect().top+scrollY;
+  halt.hidden=false;hands.forEach(e=>addEventListener(e,land,{passive:true}));
+  const step=now=>{const s=(now-start)/1000;let i=1;while(i<beats.length-1&&s>beats[i][0])i++;
+    const[t0,p0]=beats[i-1],[t1,p1]=beats[i],k=Math.min((s-t0)/(t1-t0),1);
+    scrollTo({top:top()+room()*(p0+(p1-p0)*k),behavior:"instant"});
+    if(s<beats[beats.length-1][0]+1)flying=requestAnimationFrame(step);
+    else{land();document.getElementById("services").scrollIntoView({behavior:"smooth"})}};
+  flying=requestAnimationFrame(step)}
+fly.addEventListener("click",takeOff);
 const pinBtn=document.getElementById("pin");
 window.hopWhatsApp=hopWhatsApp;
 function hopWhatsApp(){const b=document.querySelector("header .wa");b.classList.remove("now");void b.offsetWidth;b.classList.add("now");setTimeout(()=>b.classList.remove("now"),850)}
