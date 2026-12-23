@@ -216,7 +216,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 (()=>{
 // Take the flight: [seconds, how far through the flight]
 const fly=document.getElementById("fly"),halt=document.getElementById("halt"),run=document.querySelector(".flight");
-const beats=[[0,0],[4.5,.36],[6.2,.49],[8,.587],[9.6,.635],[14.9,.757],[19.9,.872],[25.9,1]],hands=["wheel","touchstart","keydown","pointerdown"];
+const beats=[[0,0],[2.6,.36],[3.7,.49],[4.8,.587],[6,.635],[11.3,.757],[16.3,.872],[22.3,1]],hands=["wheel","touchstart","keydown","pointerdown"];
 let flying=0;
 function land(){cancelAnimationFrame(flying);flying=0;halt.hidden=true;hands.forEach(e=>removeEventListener(e,land))}
 function takeOff(){land();const start=performance.now(),room=()=>run.offsetHeight-innerHeight,top=()=>run.getBoundingClientRect().top+scrollY;
