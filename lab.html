@@ -168,6 +168,13 @@ header nav .work{white-space:nowrap;display:inline-flex;align-items:center;gap:7
 .labbox{position:relative;text-align:center;border-radius:28px;padding:38px 20px;background:radial-gradient(600px 300px at 80% 0,#0f8b8d66,transparent 70%),radial-gradient(500px 300px at 0 100%,#ff6b4a40,transparent 70%),#10222e;box-shadow:inset 0 0 0 2px #ff6b4a80,0 0 50px #ff6b4a26;color:#eef3f2}.labbox h2{margin:0 0 8px}.labbox p{margin:0 0 20px;color:#b9ccd1}
 .labchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}.labchips a{text-decoration:none;color:#eef3f2;border-radius:99px;padding:10px 15px;box-shadow:inset 0 0 0 1.5px #7fe0e266;font-weight:700;font-size:.92rem}.labchips a:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.btn.labgo,header nav .work::before{animation:none}}
+.welcoming,.welcoming body{overflow:hidden}#welcome[hidden]{display:none}
+#welcome{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:24px 18px;color:#eef3f2;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#fff9,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#bfe9ff,transparent),radial-gradient(1px 1px at 35% 80%,#fff8,transparent),radial-gradient(700px 500px at 80% 0,#0f8b8d55,transparent 70%),radial-gradient(600px 400px at 0 100%,#ff6b4a38,transparent 70%),#061016}
+.wbox{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.wbrand{margin:0;font-weight:800;font-size:1.25rem}.wbrand i{font-style:normal;color:#ff6b4a}#welcome h2{margin:0 0 10px;font-size:2.4rem}
+.wgo{display:flex;flex-direction:column;gap:2px;text-align:left;text-decoration:none;border:0;cursor:pointer;font:inherit;color:#eef3f2;background:#10222e;border-radius:20px;padding:17px 20px;box-shadow:inset 0 0 0 1.5px #7fe0e255;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
+.wgo b{font-size:1.2rem}.wgo span{font-size:.92rem;color:#b9ccd1}.wgo.tour{background:#ff6b4a;color:#10222e;box-shadow:0 0 40px #ff6b4a40}.wgo.tour span{color:#10222e}.wgo:active{transform:scale(.97)}.wgo.busy{animation:blip 1s ease-in-out infinite}
+.wskip{background:none;border:0;color:#b9ccd1;font:inherit;text-decoration:underline;padding:12px;cursor:pointer}
 </style>
 </head>
 <body class="lab">
@@ -828,7 +835,14 @@ const ROWS=[
 ["Tap, spin and drag. Everything moves, and it's free to try.", "Tik, draai en sleep. Alles beweeg, en dis gratis om te probeer.", "Thepha, jikelezisa, udonse. Konke kuyanyakaza, futhi kumahhala ukuzama.", "Cofa, jikelezisa, utsale. Yonke into iyashukuma, kwaye kusimahla ukuzama.", "Kgotla, dikološa, goga. Tšohle di a sepela, gomme ke mahala go leka.", "Tobetsa, dikolosa, goga. Tsotlhe di a tsamaya, mme go leka ke mahala.", "Tobetsa, potolosa, hula. Tsohle di a tsamaya, mme ho leka ke mahala."],
 ["Open the Lab", "Maak die Lab oop", "Vula i-Lab", "Vula iLab", "Bula Lab", "Bula Lab", "Bula Lab"],
 ["Test your internet", "Toets jou internet", "Hlola i-inthanethi yakho", "Vavanya i-intanethi yakho", "Leka inthanete ya gago", "Leka inthanete ya gago", "Leka inthanete ya hao"],
-["Rate us", "Gradeer ons", "Sikale", "Sikale", "Re lekanyetše", "Re lekanyetse", "Re lekanye"]];
+["Rate us", "Gradeer ons", "Sikale", "Sikale", "Re lekanyetše", "Re lekanyetse", "Re lekanye"],
+["Where to?", "Waarheen?", "Uya kuphi?", "Uya phi?", "O ya kae?", "O ya kae?", "O ya kae?"],
+["Take the orbit tour", "Gaan op die wentelbaantoer", "Thatha uhambo lomkhathi", "Thatha uhambo lwasesibhakabhakeni", "Tšea leeto la sebakabaka", "Tsaya loeto lwa lefaufau", "Nka leeto la sepakapaka"],
+["Fly through space with us", "Vlieg saam met ons deur die ruimte", "Ndiza nathi emkhathini", "Bhabha nathi esibhakabhakeni", "Fofa le rena sebakabakeng", "Fofa le rona mo lefaufaung", "Fofa le rona sepakapakeng"],
+["Head to the Lab", "Gaan na die Lab", "Yana ku-Lab", "Yiya kwiLab", "Eya Lab", "Ya kwa Lab", "Eya Lab"],
+["Play with our tools", "Speel met ons gereedskap", "Dlala ngamathuluzi ethu", "Dlala ngezixhobo zethu", "Bapala ka dithulusi tša rena", "Tshameka ka didiriswa tsa rona", "Bapala ka disebediswa tsa rona"],
+["Chat to us right away", "Gesels dadelik met ons", "Xoxa nathi khona manje", "Thetha nathi ngoku", "Boledišana le rena gonabjale", "Bua le rona gone jaanong", "Bua le rona hona jwale"],
+["Just look around", "Kyk net rond", "Zibukele nje", "Jonga nje", "Lebelela fela", "Leba fela", "Sheba feela"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
