@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kwela sparkling: a sample site by Hailey Digital</title>
+<meta name="description" content="A made-up drinks brand: a sample 3D product website by Hailey Digital.">
+<style>
+:root{--a:#ff7a1a;--b:#8a2a00;--ink:#fff8ee;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--b);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background-color 700ms;overflow-x:hidden}
+#bg{position:fixed;inset:0;background:radial-gradient(circle at var(--x,50%) 48%,var(--a) 0,var(--b) 78%);transition:opacity 700ms}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
+#gl:active{cursor:grabbing}
+header{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{font:900 1.7rem/1 "Arial Rounded MT Bold",ui-rounded,sans-serif;letter-spacing:-.04em}
+.by{font-size:.78rem;font-weight:700;color:var(--ink);text-decoration:none;border-radius:99px;padding:8px 13px;background:#0005;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+main{position:relative;z-index:2;pointer-events:none}
+section{height:100vh;height:100svh;min-height:600px;position:relative;padding:0 24px}
+h1,h2{font-family:"Avenir Next Condensed","Arial Narrow",ui-rounded,sans-serif;font-weight:800;text-transform:uppercase;line-height:.9;margin:0;text-shadow:0 4px 30px #0004}
+.big{position:absolute;left:0;right:0;top:11svh;text-align:center;font-size:clamp(3.5rem,min(12vw,20svh),11rem)}
+.sub{position:absolute;left:24px;right:24px;bottom:136px;text-align:center;margin:0;font-weight:600;text-shadow:0 2px 14px #0007}
+.picks{position:absolute;left:0;right:0;bottom:64px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 12px}
+button,.btn{pointer-events:auto;font:700 .95rem inherit;font-family:inherit;border:0;border-radius:99px;padding:12px 18px;cursor:pointer;color:var(--ink);background:#0004;box-shadow:inset 0 0 0 1.5px #fff6;text-decoration:none;display:inline-block;transition:transform 140ms var(--out),background-color 200ms}
+button[aria-pressed=true]{background:var(--ink);color:#1b0d05}
+button:active,.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hint{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:.82rem;opacity:.85;margin:0}
+.copy{position:absolute;top:50%;transform:translateY(-50%);width:min(440px,42vw)}
+.copy h2{font-size:clamp(3rem,7vw,6rem)}
+.copy p{font-size:1.15rem;margin:18px 0 0;text-shadow:0 2px 14px #0007}
+.left{left:6vw}.right{right:6vw}
+.end{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:16px;padding-bottom:9svh}
+.end h2{font-size:clamp(2.6rem,8vw,5.5rem)}
+.end p{margin:0;max-width:34ch}
+.end .btn{background:#25d366;color:#fff;box-shadow:none;font-size:1.05rem;padding:15px 26px}
+.end small{opacity:.8;max-width:40ch}
+@media(max-width:760px){
+.big{top:12svh;font-size:15.5vw}
+.copy{top:auto;bottom:6svh;transform:none;left:22px;right:22px;width:auto;text-align:center}
+.copy h2{font-size:3.2rem}.copy p{font-size:1rem;margin-top:10px}}
+#nogl{display:none;position:fixed;inset:45% 20px auto;z-index:2;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl" role="img" aria-label="A Kwela drink can that turns when you drag it"></canvas>
+<header><span class="logo">kwela</span><a class="by" href="lab.html">&#8592; Sample design by Hailey Digital</a></header>
+<p id="nogl">This phone cannot show the 3D can.</p>
+<main>
+<section id="s1">
+<h1 class="big" id="name">Naartjie</h1>
+<p class="sub" id="line">Sunny, sharp and properly fizzy.</p>
+<div class="picks" role="group" aria-label="Choose a flavour"><button type="button" aria-pressed="true">Naartjie</button><button type="button" aria-pressed="false">Granadilla</button><button type="button" aria-pressed="false">Litchi</button></div>
+<p class="hint">Drag the can to spin it. Tap it to pop the fizz.</p>
+</section>
+<section><div class="copy left"><h2>Real fruit.<br>Real fizz.</h2><p>Pressed fruit and sparkling water. That is the whole idea.</p></div></section>
+<section><div class="copy right"><h2>Ice cold.<br>Any day.</h2><p>Made for the beach, the braai and the long drive home.</p></div></section>
+<section class="end">
+<h2>Your product<br>could do this.</h2>
+<p>Kwela is a made-up brand. We built it to show what your product page can feel like.</p>
+<a class="btn" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20a%203D%20product%20page%20like%20the%20Kwela%20sample.">WhatsApp Hailey Digital</a>
+</section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),cv=$("#gl"),gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false});
+if(!gl){$("#nogl").style.display="block";return}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FL=[
+ {name:"Naartjie",line:"Sunny, sharp and properly fizzy.",a:"#ff8a1f",b:"#8a2c02",can:["#ffb02e","#ef5a00"],fruit:"citrus"},
+ {name:"Granadilla",line:"Tangy, tropical and wide awake.",a:"#a0489f",b:"#2c0d3d",can:["#7b2a86","#2f0b45"],fruit:"passion"},
+ {name:"Litchi",line:"Soft, sweet and very cold.",a:"#f0607f",b:"#6d0f34",can:["#ff8fa8","#d22457"],fruit:"litchi"}];
+
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,"precision mediump float;"+fs]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
+ gl.bindAttribLocation(p,0,"p");gl.bindAttribLocation(p,1,"n");gl.bindAttribLocation(p,2,"uv");gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
+const PROJ="uniform vec2 F;vec4 proj(vec3 q){return vec4(q.x*F.x,q.y*F.y,-q.z*1.01-.2,-q.z);}";
+// the can: brushed aluminium with a printed label, lit like a studio with two soft boxes
+const canP=prog(PROJ+"attribute vec3 p,n;attribute vec2 uv;uniform mat4 M;varying vec3 N,P;varying vec2 U;void main(){U=uv;vec4 q=M*vec4(p,1.);P=q.xyz;N=mat3(M)*n;gl_Position=proj(q.xyz);}",
+`uniform sampler2D tex;uniform float metal;uniform vec3 tint;varying vec3 N,P;varying vec2 U;
+void main(){vec3 n=normalize(N),v=normalize(-P),r=reflect(-v,n);
+ vec3 base=mix(texture2D(tex,U).rgb,vec3(.72,.74,.77),metal);
+ float d=max(dot(n,normalize(vec3(-.35,.5,.8))),0.);
+ float box=smoothstep(.3,.0,abs(r.x+.55))*.9+smoothstep(.16,.0,abs(r.x-.72))*.55+smoothstep(.45,.95,r.y)*.35;
+ float rim=pow(1.-max(dot(n,v),0.),3.);
+ vec3 c=base*(.34+.72*d)+box*mix(.22,.62,metal)+rim*tint*.75;
+ gl_FragColor=vec4(c,1.);}`);
+// flat fruit cut-outs
+const flat=prog(PROJ+"attribute vec3 p;attribute vec2 uv;uniform mat4 M;varying vec2 U;void main(){U=uv;gl_Position=proj((M*vec4(p,1.)).xyz);}",
+"uniform sampler2D tex;uniform float a,soft;varying vec2 U;void main(){vec4 c=texture2D(tex,U,soft);if(c.a<.02)discard;gl_FragColor=vec4(c.rgb,c.a*a);}");
+const dots=prog(PROJ+"attribute vec3 p;attribute vec2 uv;uniform float H;varying float A;void main(){A=uv.y;gl_Position=proj(p);gl_PointSize=uv.x*H*F.y/max(-p.z,1.);}",
+"varying float A;void main(){float d=length(gl_PointCoord-.5)*2.;float ring=smoothstep(1.,.82,d)*(smoothstep(.45,.85,d)*.8+.1);float shine=smoothstep(.3,.0,length(gl_PointCoord-vec2(.34,.32)));gl_FragColor=vec4(1.,1.,1.,(ring+shine*.8)*A);}");
+
+const buf=(d,use)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,use||gl.STATIC_DRAW);return b};
+function texture(c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+const canvas=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return[c,c.getContext("2d")]};
+let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+function fruit(g,kind,x,y,r){
+ g.save();g.translate(x,y);
+ const disc=(R,c)=>{g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=c;g.fill()};
+ if(kind==="citrus"){disc(r,"#ff7a00");disc(r*.88,"#ffe9c2");for(let i=0;i<10;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,r*.78,i*.6283+.05,(i+1)*.6283-.05);g.closePath();g.fillStyle=i%2?"#ffa51f":"#ff9410";g.fill()}disc(r*.1,"#ffe9c2")}
+ else if(kind==="passion"){disc(r,"#4a1650");disc(r*.86,"#f6e3b4");disc(r*.68,"#ffb000");for(let i=0;i<22;i++){const a=i*2.4,d=Math.sqrt(i/22)*r*.56;g.beginPath();g.ellipse(Math.cos(a)*d,Math.sin(a)*d,r*.06,r*.09,a,0,7);g.fillStyle="#24100c";g.fill()}}
+ else{const q=g.createRadialGradient(-r*.3,-r*.35,r*.05,0,0,r);q.addColorStop(0,"#ff9aa8");q.addColorStop(1,"#b81440");disc(r,q);for(let i=0;i<70;i++){const a=i*2.4,d=Math.sqrt(i/70)*r*.9;g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,r*.055,0,7);g.fillStyle="#8f0d31aa";g.fill()}}
+ g.restore()}
+
+function label(f){
+ const[c,g]=canvas(2048,1024),q=g.createLinearGradient(0,0,0,1024);q.addColorStop(0,f.can[0]);q.addColorStop(1,f.can[1]);g.fillStyle=q;g.fillRect(0,0,2048,1024);
+ g.globalAlpha=.16;g.strokeStyle="#fff";g.lineWidth=34;for(let i=0;i<5;i++){g.beginPath();for(let x=0;x<=2048;x+=16)g[x?"lineTo":"moveTo"](x,150+i*190+Math.sin(x/2048*Math.PI*8+i)*42);g.stroke()}g.globalAlpha=1;
+ // front and back panels, half a turn apart
+ for(const cx of[512,1536]){
+  g.fillStyle="#fff8ee";g.textAlign="center";
+  g.font="900 236px 'Arial Rounded MT Bold',ui-rounded,sans-serif";g.fillText("kwela",cx,330);
+  fruit(g,f.fruit,cx,570,168);
+  g.fillStyle="#fff8ee";g.font="800 104px 'Avenir Next Condensed','Arial Narrow',sans-serif";g.fillText(f.name.toUpperCase(),cx,862);
+  g.font="600 44px -apple-system,sans-serif";g.fillText("sparkling fruit  ·  330 ml",cx,934)}
+ // cold drops
+ for(let i=0;i<520;i++){const x=rnd()*2048,y=rnd()*1024,r=2+rnd()*rnd()*13;
+  g.beginPath();g.ellipse(x+2,y+3,r,r*1.18,0,0,7);g.fillStyle="#0000002e";g.fill();
+  g.beginPath();g.ellipse(x,y,r*.92,r*1.08,0,0,7);g.fillStyle="#ffffff24";g.fill();
+  g.beginPath();g.arc(x-r*.3,y-r*.4,r*.26,0,7);g.fillStyle="#ffffffd0";g.fill()}
+ return texture(c)}
+const slice=f=>{const[c,g]=canvas(256,256);fruit(g,f.fruit,128,128,124);return texture(c)};
+const labels=FL.map(label),slices=FL.map(slice);
+
+// the can is a shape turned on a lathe: [radius, height, bare metal?]
+const PROF=[[0,-1.42],[.55,-1.5],[.64,-1.6],[.7,-1.57],[.8,-1.43],[.82,-1.36],[.82,1.22],[.79,1.33],[.68,1.5],[.66,1.56],[.69,1.6],[.66,1.62],[.62,1.55],[.56,1.53],[0,1.53]];
+const parts=[];
+{const N=96,build=(from,to,metal)=>{const o=[],norm=i=>{const a=PROF[Math.max(i-1,from)],b=PROF[Math.min(i+1,to)],x=b[1]-a[1],y=a[0]-b[0],l=Math.hypot(x,y)||1;return[x/l,y/l]};
+  const vert=(i,j)=>{const t=j/N*Math.PI*2,c=Math.cos(t),s=Math.sin(t),[r,y]=PROF[i],[nr,ny]=norm(i);o.push(r*s,y,r*c,nr*s,ny,nr*c,j/N+.25,(PROF[to][1]-y)/(PROF[to][1]-PROF[from][1]))};
+  for(let i=from;i<to;i++)for(let j=0;j<N;j++)for(const[a,b]of[[0,0],[0,1],[1,1],[0,0],[1,1],[1,0]])vert(i+a,j+b);
+  parts.push({b:buf(new Float32Array(o)),n:o.length/8,metal})};
+ build(0,5,1);build(5,6,0);build(6,14,1)}
+// the ring pull
+{const o=[],v=(x,z)=>o.push(x,1.545,z,0,1,0,0,0);for(let i=0;i<40;i++){const a=i/40*6.2832,b=(i+1)/40*6.2832,pt=(t,k)=>v(Math.cos(t)*.17*k,.2+Math.sin(t)*.25*k);pt(a,1);pt(b,1);pt(b,.55);pt(a,1);pt(b,.55);pt(a,.55)}parts.push({b:buf(new Float32Array(o)),n:o.length/8,metal:1})}
+const quad=buf(new Float32Array([-1,-1,0,0,1, 1,-1,0,1,1, 1,1,0,1,0, -1,-1,0,0,1, 1,1,0,1,0, -1,1,0,0,0]));
+
+const mul=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
+const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],S=x=>[x,0,0,0,0,x,0,0,0,0,x,0,0,0,0,1];
+const RX=a=>[1,0,0,0,0,Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1],RY=a=>[Math.cos(a),0,-Math.sin(a),0,0,1,0,0,Math.sin(a),0,Math.cos(a),0,0,0,0,1],RZ=a=>[Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1,0,0,0,0,1];
+const M=(...m)=>m.reduce(mul),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+
+// fruit around the can: [across, down, depth, size, spin]
+const FRUIT=[[-.78,.55,-9,.5,.4],[.74,.34,-10.5,.62,-.3],[-.62,-.5,-12,.6,.25],[.8,-.62,-8,.4,-.45],[.3,.82,-15,.55,.2],[-.3,.28,-19,.6,-.15]];
+const bubbles=Array.from({length:90},()=>({x:rnd()*2-1,y:rnd()*2-1,z:-6-rnd()*11,s:.05+rnd()*rnd()*.22,v:.03+rnd()*.09,k:rnd()*6}));
+const burst=[];const P=new Float32Array(400*5),pb=buf(P,gl.DYNAMIC_DRAW);
+
+// a spring: position, speed, target
+const spring=(x,k,d)=>({x,v:0,to:x,k,d,step(dt){this.v+=((this.to-this.x)*this.k-this.v*this.d)*dt;this.x+=this.v*dt;return this.x}});
+const posX=spring(0,70,15),posY=spring(0,70,15),roll=spring(0,60,13),tip=spring(.08,60,13),size=spring(1,90,12),spin=spring(0,26,9.5);
+let cur=0,pending=-1,drag=null,speed=0,tex=labels[0],F=[1,1],last=performance.now();
+const tan=Math.tan(20*Math.PI/180),DIST=11;
+
+function choose(i){
+ if(i===cur)return;cur=i;const f=FL[i];
+ $("#name").textContent=f.name;$("#line").textContent=f.line;
+ document.querySelectorAll(".picks button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+ document.documentElement.style.setProperty("--a",f.a);document.documentElement.style.setProperty("--b",f.b);
+ if(still){tex=labels[i];return}
+ // one full turn, with the new label arriving while its back is to us
+ pending=i;speed=0;spin.x%=Math.PI*2;spin.to=(spin.x>Math.PI?4:2)*Math.PI;spin.swapAt=(spin.x+spin.to)/2;
+ $("#name").animate([{opacity:0,transform:"translateY(30px)"},{opacity:1,transform:"none"}],{duration:500,easing:"cubic-bezier(.23,1,.32,1)"});pop()}
+document.querySelectorAll(".picks button").forEach((b,i)=>b.addEventListener("click",()=>choose(i)));
+function pop(){if(still)return;for(let i=0;i<46;i++){const a=rnd()*6.283;burst.push({x:posX.x+Math.sin(a)*.5,y:posY.x+1.2+rnd()*.3,z:-DIST+Math.cos(a)*.5,vx:Math.sin(a)*(.6+rnd()*2),vy:1.5+rnd()*3.6,s:.05+rnd()*.16,a:1})}if(burst.length>200)burst.splice(0,burst.length-200)}
+
+// drag: the can follows the finger, then carries on at the finger's speed
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};speed=0;pending>=0&&(tex=labels[pending],pending=-1);cv.setPointerCapture(e.pointerId);size.to*=.96});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now(),dx=(e.clientX-drag.x)*.011;spin.x+=dx;spin.to=spin.x;spin.v=0;speed=speed*.4+dx/Math.max((now-drag.t)/1000,.008)*.6;drag.x=e.clientX;drag.y=e.clientY;drag.t=now});
+function release(e){if(!drag)return;const tapped=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<8;if(performance.now()-drag.t>90||tapped)speed=0;drag=null;
+ if(tapped&&e.type==="pointerup"){const r=cv.getBoundingClientRect(),px=(e.clientX-r.width/2-posX.x/(DIST*tan*2)*r.height)/r.height,py=(r.height/2-e.clientY)/r.height-posY.x/(DIST*tan*2);if(Math.abs(px)<.14&&Math.abs(py)<.3){size.v+=2.4;pop()}}}
+cv.addEventListener("pointerup",release);cv.addEventListener("pointercancel",release);
+
+// where the can sits on each screenful: [across, up, lean, tip, size], in half-screens
+const WIDE=[[0,-.08,-.12,.1,1],[.46,0,.22,.16,1.08],[-.46,0,-.24,.3,1.08],[0,.4,0,.55,.72]];
+const TALL=[[0,-.04,-.1,.1,.92],[0,.28,.2,.16,.86],[0,.28,-.22,.34,.86],[0,.42,0,.55,.62]];
+function frame(now){
+ const dt=Math.min((now-last)/1000,.033);last=now;const t=now/1000;
+ const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const asp=w/h;F=[1/tan/asp,1/tan];const keys=asp<.85?TALL:WIDE,halfH=DIST*tan,halfW=halfH*asp;
+ const s=Math.min(Math.max(scrollY/innerHeight,0),3),i=Math.min(Math.floor(s),2),k0=s-i,k=k0*k0*(3-2*k0),at=j=>keys[i][j]+(keys[i+1][j]-keys[i][j])*k;
+ posX.to=at(0)*halfW;posY.to=at(1)*halfH;roll.to=at(2);tip.to=at(3);const fit=Math.min(1,asp*1.9);if(!drag)size.to=at(4)*fit;
+ for(const sp of[posX,posY,roll,tip,size])sp.step(dt);
+ if(!drag){if(pending>=0){spin.step(dt);if(spin.x>=spin.swapAt){tex=labels[pending]}if(Math.abs(spin.to-spin.x)<.02&&Math.abs(spin.v)<.1){pending=-1;spin.v=0}}
+  else{speed*=Math.pow(.12,dt);spin.x+=speed*dt;
+   // settle with the front facing you, swaying a little
+   if(Math.abs(speed)<.7){const home=Math.round(spin.x/Math.PI)*Math.PI+(still?0:Math.sin(t*.55)*.35);spin.x+=(home-spin.x)*Math.min(dt*2.2,1)}}}
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ const bob=still?0:Math.sin(t*1.1)*.07;
+ // the can
+ gl.useProgram(canP.p);gl.uniform2f(canP.u.F,...F);gl.uniformMatrix4fv(canP.u.M,false,M(T(posX.x,posY.x+bob,-DIST),RZ(roll.x),RX(tip.x),S(size.x),RY(spin.x)));
+ gl.uniform3f(canP.u.tint,...rgb(FL[cur].a));gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const p of parts){gl.bindBuffer(gl.ARRAY_BUFFER,p.b);for(const[l,n,o]of[[0,3,0],[1,3,12],[2,2,24]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o)}gl.uniform1f(canP.u.metal,p.metal);gl.drawArrays(gl.TRIANGLES,0,p.n)}
+ // fruit, far ones softer
+ gl.disableVertexAttribArray(1);gl.useProgram(flat.p);gl.uniform2f(flat.u.F,...F);gl.bindTexture(gl.TEXTURE_2D,slices[pending>=0&&spin.x<spin.swapAt?FL.findIndex((_,n)=>labels[n]===tex):cur]);
+ gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(2,2,gl.FLOAT,false,20,12);gl.depthMask(false);
+ FRUIT.slice().sort((a,b)=>a[2]-b[2]).forEach(([x,y,z,sz,v],n)=>{const hh=-z*tan,hw=hh*asp,yy=((y+s*.22*(14/-z)+1.3)%2.6+2.6)%2.6-1.3;
+  gl.uniformMatrix4fv(flat.u.M,false,M(T(x*hw*(asp<.85?1.05:1),yy*hh+(still?0:Math.sin(t*.7+n*2)*.18),z),RZ(still?n:t*v+n),RY(still?.3:Math.sin(t*v*1.7+n)*.8),S(sz*(asp<.85?.78:1))));
+  gl.uniform1f(flat.u.soft,z<-11?2.5:0);gl.uniform1f(flat.u.a,z<-14?.6:1);gl.drawArrays(gl.TRIANGLES,0,6)});
+ // fizz
+ let n=0;const put=(x,y,z,sz,a)=>{if(n<400){P.set([x,y,z,sz,a],n*5);n++}};
+ for(const b of bubbles){const hh=-b.z*tan;if(!still){b.y+=b.v*dt*2;if(b.y>1.1)b.y=-1.1}put(b.x*hh*asp+Math.sin(t+b.k)*.1,b.y*hh,b.z,b.s,.55)}
+ for(let j=burst.length-1;j>=0;j--){const b=burst[j];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy-=3*dt;b.a-=dt*.85;if(b.a<=0){burst.splice(j,1);continue}put(b.x,b.y,b.z,b.s,b.a)}
+ gl.useProgram(dots.p);gl.uniform2f(dots.u.F,...F);gl.uniform1f(dots.u.H,h/2);gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferSubData(gl.ARRAY_BUFFER,0,P);
+ gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(2,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.POINTS,0,n);gl.depthMask(true);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

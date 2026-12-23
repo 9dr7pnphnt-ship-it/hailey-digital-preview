@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lab: Hailey Digital</title>
+<meta name="description" content="Websites we have built and interactive tools we can put on yours.">
+<style>
+:root{--bg:#050b10;--deep:#0b1a23;--dark:#10222e;--teal:#0f8b8d;--coral:#ff6b4a;--light:#eef3f2;--soft:#9fb6bd;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:380ms var(--out) both leave}::view-transition-new(root){animation:520ms var(--out) both arrive}
+@keyframes leave{to{opacity:0;transform:scale(1.12)}}@keyframes arrive{from{opacity:0;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.peek{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.peek a{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid rgba(159,182,189,.2)}.peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+@media(max-width:760px){.peek a{aspect-ratio:62/100}.peek{gap:8px}}
+body{margin:0;background:var(--bg);color:var(--light);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.hh{position:relative;display:inline-block}.hh::after{content:"";position:absolute;width:.3em;height:.3em;right:-.1em;bottom:.04em;background:var(--coral);clip-path:polygon(0 0,100% 40%,62% 62%,40% 100%);filter:drop-shadow(0 0 2px #0008)}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:5;background:rgba(5,11,16,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-family:ui-rounded,sans-serif;white-space:nowrap}
+.brand svg{width:40px;height:40px}
+nav{display:flex;gap:22px;align-items:center;font-size:.95rem}
+nav a{text-decoration:none}
+.btn{display:inline-block;border:0;border-radius:99px;padding:13px 24px;background:var(--coral);color:#1a0904;font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform 140ms var(--out)}
+.btn.ghost{background:transparent;color:var(--light);box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.4)}
+.btn:active{transform:scale(.97)}
+header .btn{padding:8px 16px;font-size:.9rem}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:3px}
+.flight{height:1350vh}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:4;background:radial-gradient(circle at var(--x,50%) var(--y,60%),#fff 0,#ffd9a8 12%,#ff6b4acc 30%,#ff6b4a00 68%)}
+#desk{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;z-index:3;background:radial-gradient(ellipse at 50% 40%,#10233a 0,#070f1c 45%,#02050a 100%)}
+#deskcap{position:absolute;left:0;right:0;top:11.5%;text-shadow:0 2px 18px #000,0 0 6px #000;text-align:center;opacity:0;visibility:hidden;z-index:4;pointer-events:none;padding:0 20px}
+#deskcap b{display:block;font-size:clamp(1.8rem,4.6vw,3.2rem);letter-spacing:-.02em;line-height:1.1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+.wall{overflow:hidden;padding:32px 0 8px}
+.strip{display:flex;width:max-content;animation:slide 320s linear infinite}
+.wall img{display:block;flex:none;height:72px;width:108px;margin-right:4px;object-fit:cover;background:var(--deep);border-radius:4px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:760px){.wall img{height:54px;width:81px}.strip{animation-duration:260s}}
+@media(prefers-reduced-motion:reduce){.strip{animation:none}.wall{overflow-x:auto}}
+.tag,#pin{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+.tag{font:11px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--light);text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap;transition:opacity 200ms}
+.tag i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;background:linear-gradient(#8fe3e4,#8fe3e4) 0 0/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 0 0/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 100% 0/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 100% 0/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 0 100%/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 0 100%/1px 9px,linear-gradient(#8fe3e4,#8fe3e4) 100% 100%/9px 1px,linear-gradient(#8fe3e4,#8fe3e4) 100% 100%/1px 9px;background-repeat:no-repeat}
+.tag div{position:absolute;left:24px;top:-4px;border-left:1px solid #8fe3e4;padding-left:8px}
+.tag.flip div{left:auto;right:24px;border:0;border-right:1px solid #8fe3e4;padding:0 8px 0 0;text-align:right}
+.tag b,.tag span{display:block}.tag b{color:#8fe3e4}
+.tag.big i{left:-38px;top:-38px;width:76px;height:76px}.tag.big div{left:46px;top:14px}.tag.big.flip div{left:auto;right:46px}
+#pin{pointer-events:auto;visibility:hidden;border:0;padding:0;background:none;width:0;height:0;color:var(--light);cursor:pointer;z-index:2}
+#pin .bob{position:absolute;left:-26px;top:-66px;width:52px;height:66px;transform-origin:50% 100%;animation:bob 1.6s infinite}
+#pin svg{display:block;width:52px;height:66px;filter:drop-shadow(0 4px 8px #000a);transition:transform 220ms var(--out);transform-origin:50% 100%}
+#pin .shade{position:absolute;left:-14px;top:-4px;width:28px;height:9px;border-radius:50%;background:#000;animation:shade 1.6s infinite}
+#pin .ring,.wa::after{content:"";position:absolute;border:2px solid var(--coral);opacity:0;pointer-events:none}
+.wa::after{border-color:#25d366}
+#pin .ring{left:-26px;top:-11px;width:52px;height:22px;border-radius:50%;animation:ring 1.6s infinite}
+#pin .place{position:absolute;left:30px;top:-46px;padding:4px 10px;border-radius:99px;background:rgba(16,34,46,.92);font:700 12px/1.3 ui-rounded,sans-serif;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity 180ms,transform 220ms var(--out)}
+#pin:focus-visible .place,#pin.on .place{opacity:1;transform:none}
+#pin:active svg{transform:scale(.9)}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1.08,.9);animation-timing-function:cubic-bezier(.2,.7,.4,1)}12%{transform:translateY(-4px) scale(.98,1.03);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-22px) scale(1);animation-timing-function:cubic-bezier(.6,0,.8,.3)}88%{transform:translateY(-4px) scale(.98,1.04)}}
+@keyframes shade{0%,100%{transform:scale(1.1);opacity:.55}50%{transform:scale(.6);opacity:.25}}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(1.8);opacity:0}}
+.wa{position:relative;display:inline-flex;align-items:center;gap:7px;animation:hop 5s 1.5s infinite,green 5s 1.5s infinite}
+.wa::after{inset:0;border-radius:99px;animation:wave 5s 1.5s infinite}
+.wa .chat{width:19px;height:19px;fill:currentColor}
+.wa.now{animation:hop-now 800ms;background:#25d366;color:#fff}
+@keyframes green{0%,1%{background:var(--coral);color:#1a0904}3%,15%{background:#25d366;color:#fff}20%,100%{background:var(--coral);color:#1a0904}}
+/* the logo jiggles with the flash, and its signal keeps loading */
+.brand svg{transform-origin:50% 80%;animation:jig 5s 1.5s infinite}
+header:has(.wa.now) .brand svg{animation:jig-now 800ms}
+@keyframes jig{0%,3%,17%,100%{transform:none}5%{transform:rotate(-12deg) scale(1.1)}8%{transform:rotate(10deg) scale(1.1)}11%{transform:rotate(-6deg)}14%{transform:rotate(3deg)}}
+@keyframes jig-now{20%{transform:rotate(-13deg) scale(1.12)}45%{transform:rotate(10deg)}70%{transform:rotate(-5deg)}}
+.brand path[d^="M12 37"],#pin path[d^="M12 37"]{animation:loading 1.5s infinite}
+.brand path[d^="M3 44"],#pin path[d^="M3 44"]{animation:loading 1.5s .28s infinite}
+@keyframes loading{0%,100%{opacity:.15}30%,62%{opacity:1}}
+.tag.under i{display:block}.tag.under div,.tag.under.flip div{left:0;right:auto;border:0;padding:0;text-align:center}
+.star{position:absolute;pointer-events:none;font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--light);text-shadow:0 0 6px #000}
+.star i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff;animation:flash 7s infinite}
+.star span{position:absolute;left:12px;top:-5px;opacity:0;animation:name 7s infinite}
+.s1{left:6%;top:47%}.s2{left:89%;top:21%}.s2 span{left:auto;right:12px}.s2 i,.s2 span{animation-delay:3.5s}
+@keyframes flash{0%,28%,100%{transform:scale(1);box-shadow:0 0 4px 1px #9fd8ff66}6%{transform:scale(2);box-shadow:0 0 22px 8px #bfe6ffcc}}
+@keyframes name{0%,32%,100%{opacity:0}7%,24%{opacity:1}}
+@media(max-width:760px){.s1{left:7%;top:52%}.s2,#t-hubble{display:none}.cap h1{font-size:2.8rem}.cap .line{font-size:1.08rem}.cap.first .small{font-size:.92rem}.tag .more{display:none}}
+@keyframes hop{0%,16%,100%{transform:none}3%{transform:translateY(-6px) rotate(-3deg)}6%{transform:translateY(0) rotate(3deg)}9%{transform:translateY(-3px) rotate(-1.5deg)}12%{transform:none}}
+@keyframes hop-now{0%,100%{transform:none}20%{transform:translateY(-9px) rotate(-5deg) scale(1.08)}45%{transform:rotate(4deg) scale(.97)}70%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes wave{0%{transform:scale(1);opacity:.8}14%,100%{transform:scale(1.35,1.7);opacity:0}}
+.wa:active{animation:none;transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.wa:hover{animation:none;transform:translateY(-3px) scale(1.05)}.wa:hover .chat{animation:wiggle 600ms}#pin:hover svg{transform:scale(1.18)}#pin:hover .place{opacity:1;transform:none}}
+@keyframes wiggle{25%{transform:rotate(-14deg)}55%{transform:rotate(10deg)}80%{transform:rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){#pin .bob,#pin .shade,#pin .ring,.wa,.wa::after,.wa .chat,.brand svg,.brand path,#pin path,.star i,.star span{animation:none!important}}
+.note{position:absolute;right:12px;bottom:8px;margin:0;font-size:11px;color:var(--soft);text-shadow:0 0 6px #000}
+@media(max-width:760px){.tag{font-size:9.5px}.tag .more{display:none}}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:0;right:0;padding:0 20px;text-align:center;text-shadow:0 2px 24px var(--bg),0 0 8px var(--bg)}
+.cap.first{top:27%}
+.cap.mid{top:16%;opacity:0;visibility:hidden}
+.cap.last{top:15%;opacity:0;visibility:hidden}
+.fly{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;margin:22px auto 0;padding:7px 22px 7px 7px;border:0;border-radius:99px;background:var(--coral);color:#1a0904;font:700 1.08rem inherit;font-family:inherit;cursor:pointer;text-shadow:none;box-shadow:0 10px 34px #ff6b4a55;transition:transform 140ms var(--out)}
+.fly .shot{width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff9}
+.fly img{width:100%;height:100%;object-fit:cover}
+.fly svg{width:12px;height:12px;fill:currentColor}
+.fly:active{transform:scale(.97)}
+.go.small{margin-top:16px;gap:8px}.go.small .btn{padding:8px 15px;font-size:.84rem}
+#halt{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:5;padding:9px 18px;border-radius:99px;border:1px solid #eef3f266;background:#06111acc;color:var(--light);font:600 .85rem inherit;font-family:inherit;cursor:pointer}
+#halt[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.fly{display:none}}
+.cap h1{font-size:clamp(3.2rem,11vw,7.6rem);font-weight:800}
+.cap h1 i{font-style:normal;color:var(--coral)}
+.cap h2{margin:0}
+.line{font-size:clamp(1.2rem,3vw,1.9rem);margin:14px auto 8px;max-width:30ch}
+.small{color:var(--soft);margin:0 0 28px}
+.go{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.flight.flat,.flat .stage{height:100svh}
+@media(prefers-reduced-motion:reduce){.flight{height:auto}.stage{position:relative}}
+section.pad{padding:96px 0}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));padding:0;margin:0;list-style:none}
+.cards li{background:var(--deep);border:1px solid rgba(159,182,189,.16);border-radius:18px;padding:24px}
+.cards svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.cards h3{font-size:1.3rem;margin-bottom:6px}
+.cards p{margin:0;color:var(--soft)}
+.steps{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--teal);padding-top:16px}
+.steps li::before{content:counter(s);font:800 2.4rem ui-rounded,sans-serif;color:var(--coral)}
+.steps h3{margin:6px 0}
+.steps p{margin:0;color:var(--soft)}
+.local{background:var(--light);color:var(--dark)}
+.local .wrap{display:grid;gap:40px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.local svg{display:block;width:min(360px,100%);height:auto;margin:0 auto}
+.local p{font-size:1.2rem;max-width:34ch}
+form{display:grid;gap:18px;max-width:620px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend,.f{margin-bottom:8px;color:var(--soft)}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;border-radius:99px;padding:9px 16px;box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.3);cursor:pointer}
+.chip input:checked+span{background:var(--teal);box-shadow:none}
+.chip{border-radius:99px}
+input[type=text]{width:100%;background:var(--deep);border:1px solid rgba(159,182,189,.3);border-radius:12px;color:var(--light);padding:14px;font:inherit}
+.num{color:var(--soft);margin:0}
+footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(--soft);font-size:.95rem}
+@media(max-width:760px){nav{gap:10px}nav a:not(.btn):not(.work){display:none}.brand span{font-size:.9rem}header .wrap{gap:8px;padding:0 14px}header .btn{padding:7px 12px;font-size:.85rem}nav .work{font-weight:700;font-size:.85rem;padding:6px 11px;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.4)}}
+.lang{position:relative;display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:6px 11px;font-size:.85rem;font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.4);cursor:pointer}.lang::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px}.lang select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;cursor:pointer;color:#000}
+@media(max-width:1000px) and (min-width:761px){nav{gap:14px;font-size:.85rem}}
+@media(max-width:760px){header .wa span{display:none}header .btn.wa{padding:8px 10px}nav{gap:8px}}
+@media(max-width:350px){.brand span{display:none}}
+@media(hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-transparency:reduce){header{background:var(--bg);backdrop-filter:none}}
+</style>
+</head>
+<body class="lab">
+<header><div class="wrap">
+<a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.0 2.0 92.0 92.0"><path d="M27 18v58M27 54c0-10 7-16 16-16s15 6 15 16" fill="none" stroke="#eef3f2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 56 83 67 71.5 71.5 67 83z" fill="#ff6b4a" stroke="#ff6b4a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M12 37A12 12 0 0 1 12 19" fill="none" stroke="#0f8b8d" stroke-width="5" stroke-linecap="round"/>
+<path d="M3 44A23 23 0 0 1 3 12" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/></svg><span>hailey digital</span></a>
+<nav><a href="index.html#services">What we do</a><a class="work" href="lab.html" aria-current="page">The Lab</a><a href="index.html#how">How it works</a><a href="index.html#local">Local</a><a href="index.html#contact">Contact us</a><label class="lang"><b aria-hidden="true">EN</b><select id="lang" aria-label="Choose a language"></select></label><a class="btn wa" aria-label="WhatsApp" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20to%20know%20more."><svg class="chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479s1.065 2.875 1.213 3.074c.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413"/></svg><span>WhatsApp</span></a></nav>
+</div></header>
+<style>
+.lab{overflow-x:hidden}
+.hero{position:relative;text-align:center;padding:124px 20px 56px;overflow:hidden}
+.hero h1{font-size:clamp(4.2rem,20vw,12rem);font-weight:800;letter-spacing:-.04em}
+.hero h1 span{display:inline-block;animation:letter 700ms var(--out) backwards;animation-delay:calc(var(--i)*70ms)}
+.hero h1 i{font-style:normal;color:var(--coral)}
+@keyframes letter{from{opacity:0;transform:translateY(46px) rotate(9deg)}}
+.hero p{font-size:clamp(1.15rem,3vw,1.6rem);margin:12px auto 26px;max-width:26ch}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.5;width:46vw;height:46vw;max-width:520px;max-height:520px;animation:wander 11s ease-in-out infinite alternate}
+.blob.a{background:var(--teal);left:-8vw;top:40px}.blob.b{background:var(--coral);right:-10vw;top:150px;animation-delay:-5s;opacity:.35}
+@keyframes wander{to{transform:translate(6vw,4vw) scale(1.15)}}
+.jump{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ticker{overflow:hidden;border-block:1px solid rgba(159,182,189,.2);padding:12px 0;font:800 1.05rem ui-rounded,sans-serif;white-space:nowrap}
+.ticker div{display:inline-block;animation:run 26s linear infinite}
+.ticker span{padding:0 18px}.ticker b{color:var(--coral)}
+@keyframes run{to{transform:translateX(-50%)}}
+.lab section.pad{padding:80px 0}
+.lab h2{margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 28px;max-width:46ch}
+.sites{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.site{background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:12px;min-width:0}
+.screen{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 500ms var(--out)}
+.name{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 2px}
+.name em{font:700 .72rem ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#4fd0d2}
+.name h3{font-size:1.3rem}.name p{margin:2px 0 0;color:var(--soft);font-size:.92rem;line-height:1.35}
+.open{flex:none;background:var(--coral);color:#1a0904;font-weight:700;font-size:.88rem;text-decoration:none;border-radius:99px;padding:10px 15px;transition:transform 140ms var(--out)}
+.open:active{transform:scale(.96)}
+@media(hover:hover) and (pointer:fine){.site:hover .screen img{transform:scale(1.04)}}
+@media(max-width:760px){.screen{aspect-ratio:4/5}}
+.toy{background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.toy>.panel{padding:24px;display:flex;flex-direction:column;gap:18px}
+.panel h3{font-size:1.6rem}.panel p{margin:4px 0 0;color:var(--soft)}
+.stagebox{position:relative;min-height:460px;background:radial-gradient(ellipse at 50% 40%,#1d3c4d,#08131b)}
+#room{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.lbl{display:block;color:var(--soft);font-size:.85rem;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.piece,.pill,.slot{border:0;border-radius:99px;padding:10px 15px;font:700 .9rem inherit;font-family:inherit;color:var(--light);background:transparent;box-shadow:inset 0 0 0 1.5px rgba(238,243,242,.3);cursor:pointer;transition:transform 140ms var(--out),background-color 160ms}
+.piece[aria-pressed=true],.slot[aria-pressed=true],.pill[aria-pressed=true]{background:var(--teal);box-shadow:none}
+.piece:active,.pill:active,.slot:active,.swatch:active{transform:scale(.95)}
+.swatch{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1.5px #fff5;transition:transform 140ms var(--out)}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--deep),0 0 0 5px var(--light)}
+.till{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(159,182,189,.2);padding-top:16px}
+#total{display:block;font:800 1.9rem ui-rounded,sans-serif;font-variant-numeric:tabular-nums}
+.toy+.toy{margin-top:18px}
+.fill{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.yours{overflow:hidden;background:linear-gradient(#e8ddca 0 66%,#b08457 66%,#8d6540);touch-action:pan-y}
+#roombg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#thing{position:absolute;transform:translate(-50%,-50%);touch-action:none;cursor:move;filter:drop-shadow(0 14px 12px #0005);-webkit-user-drag:none;user-select:none}
+.pick{position:relative;text-align:center}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.panel input[type=range]{display:block;width:100%;accent-color:var(--coral);margin-top:6px}
+.small-note{font-size:.82rem}
+.toy.wide{display:block}
+.ba{--cut:50%;position:relative;aspect-ratio:16/8;container-type:size;overflow:hidden}
+.old,.new{position:absolute;inset:0}
+.old{background:#c0c0c0;color:#000;font-family:"Times New Roman",serif;text-align:center}
+.new{background:#f3f1e6;color:#173a2a;clip-path:inset(0 0 0 var(--cut))}
+.ba .inner{position:absolute;inset:0;font-size:1.7cqw;padding:2.5cqw}
+.old b{display:block;font:bold 2em "Comic Sans MS","Comic Sans",cursive;color:#c000c0;background:#ffff00;border:3px ridge #fff}
+.old nav{display:block;margin:.6em 0;color:#0000ee;font-size:1em}.old h4{margin:.4em 0;font-size:1.5em;color:#008000}.old p{margin:.3em 10%}
+.old .box{width:40%;margin:.6em auto;border:2px inset #888;padding:2.6em 0;background:#fff;color:#888}.old .blink{color:red;font-weight:bold;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.new .bar{display:flex;gap:2em;align-items:center}.new .bar b{font:800 1.8em ui-rounded,sans-serif;margin-right:auto}.new .bar i{font-style:normal;background:#173a2a;color:#fff;border-radius:99px;padding:.5em 1.2em}
+.new h4{font:800 6em/1 ui-rounded,"SF Pro Rounded",sans-serif;letter-spacing:-.03em;margin:.6em 0 .2em}.new p{font-size:1.4em;margin:0 0 1.2em}
+.new em{font-style:normal;font-weight:700;background:#e0673f;color:#fff;border-radius:99px;padding:.8em 1.6em;font-size:1.2em}
+.new svg{position:absolute;right:6%;bottom:4%;height:74%}
+.bar-line{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 10px #0008;pointer-events:none}
+.bar-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:700}
+#wipe{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.quote{background:#08131b}
+#mylist{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-height:120px;align-content:start}
+#mylist li{border-bottom:1px dashed rgba(159,182,189,.3);padding-bottom:7px;animation:bub 280ms var(--out) backwards}
+#mylist li.none{border:0;color:var(--soft)}
+.quote .btn{margin-top:auto;text-align:center}
+@media(max-width:760px){.ba{aspect-ratio:4/5}.ba .inner{font-size:3.4cqw;padding:4cqw}.new h4{font-size:3.6em}.new .bar span{display:none}.new svg{height:40%;right:4%}}
+@keyframes bub{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.end{text-align:center}.end .lead{margin-inline:auto}
+.pop{opacity:0;transform:translateY(34px);transition:opacity 500ms var(--out),transform 600ms var(--out)}
+.pop.in{opacity:1;transform:none}
+@media(max-width:820px){.toy{grid-template-columns:minmax(0,1fr)}.stagebox{min-height:380px}}
+@media(prefers-reduced-motion:reduce){.hero h1 span,.blob,.ticker div,.old .blink,#mylist li{animation:none}.pop{opacity:1;transform:none;transition:none}}
+</style>
+<main>
+<div class="hero"><div class="blob a"></div><div class="blob b"></div>
+<h1 aria-label="The Lab."><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">e</span> <span style="--i:3">L</span><span style="--i:4">a</span><span style="--i:5">b</span><i><span style="--i:6">.</span></i></h1>
+<p>Where we play. Poke around, everything moves.</p>
+<div class="jump"><a class="btn" href="#builds">Our builds</a><a class="btn ghost" href="#toys">Play with stuff</a></div>
+</div>
+<div class="ticker" aria-hidden="true"><div><span>Spin it</span><b>&#10022;</b><span>Try it</span><b>&#10022;</b><span>Slide it</span><b>&#10022;</b><span>Build it</span><b>&#10022;</b><span>Lekker websites</span><b>&#10022;</b><span>Proudly South African</span><b>&#10022;</b><span>Spin it</span><b>&#10022;</b><span>Try it</span><b>&#10022;</b><span>Slide it</span><b>&#10022;</b><span>Build it</span><b>&#10022;</b><span>Lekker websites</span><b>&#10022;</b><span>Proudly South African</span><b>&#10022;</b></div></div>
+
+<section class="pad" id="builds"><div class="wrap"><h2>Stuff we've built.</h2>
+<p class="lead">Real ones. Tap in and have a scroll. The last one's a sample to show off a bit.</p>
+<div class="sites"><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Plumb Africa</h3><p>Plumbers, but make it space age.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" aria-label="Open the Plumb Africa website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Mesty Olive Oil</h3><p>That tin really pours.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" aria-label="Open the Mesty Olive Oil website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>D-Infotech</h3><p>Whole shop, live map, sorted.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" aria-label="Open the D-Infotech website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="sample.html" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-kwela-m.jpg"><img src="img/ex-kwela.jpg" alt="The Kwela website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>Sample design</em><h3>Kwela</h3><p>A made-up cooldrink. Spin it, pop it, swap flavours.</p></div><a class="open" href="sample.html" target="_blank" rel="noopener" aria-label="Open the Kwela website">Try it &#8599;</a></div></article></div></div></section>
+
+<section class="pad" id="toys"><div class="wrap"><h2>Toys for your site.</h2>
+<p class="lead">Little tools that get people tapping. Have a go, we can put any of these on yours.</p>
+
+<div class="toy pop">
+<div class="stagebox"><canvas id="flask" class="fill" role="img" aria-label="A drinks flask you can spin and recolour"></canvas></div>
+<div class="panel"><div><h3>Spin it, colour it</h3><p>Your product in 3D. Give it a flick.</p></div>
+<div><span class="lbl">Bottle</span><div class="row"><button type="button" class="swatch" data-flask="body" data-colour="#0f8b8d" style="background:#0f8b8d" aria-label="Teal" aria-pressed="true"></button><button type="button" class="swatch" data-flask="body" data-colour="#ff6b4a" style="background:#ff6b4a" aria-label="Coral" aria-pressed="false"></button><button type="button" class="swatch" data-flask="body" data-colour="#d9a441" style="background:#d9a441" aria-label="Mustard" aria-pressed="false"></button><button type="button" class="swatch" data-flask="body" data-colour="#7b2a86" style="background:#7b2a86" aria-label="Plum" aria-pressed="false"></button><button type="button" class="swatch" data-flask="body" data-colour="#e9e4da" style="background:#e9e4da" aria-label="Cream" aria-pressed="false"></button><button type="button" class="swatch" data-flask="body" data-colour="#1c1f24" style="background:#1c1f24" aria-label="Black" aria-pressed="false"></button></div></div>
+<div><span class="lbl">Lid</span><div class="row"><button type="button" class="swatch" data-flask="cap" data-colour="#10222e" style="background:#10222e" aria-label="Navy" aria-pressed="true"></button><button type="button" class="swatch" data-flask="cap" data-colour="#e9e4da" style="background:#e9e4da" aria-label="Cream" aria-pressed="false"></button><button type="button" class="swatch" data-flask="cap" data-colour="#ff6b4a" style="background:#ff6b4a" aria-label="Coral" aria-pressed="false"></button><button type="button" class="swatch" data-flask="cap" data-colour="#8a8f98" style="background:#8a8f98" aria-label="Steel" aria-pressed="false"></button></div></div>
+<div><span class="lbl">Finish</span><div class="row"><button type="button" class="pill" data-gloss="0.9" aria-pressed="true">Shiny</button><button type="button" class="pill" data-gloss="0.05" aria-pressed="false">Matte</button></div></div></div></div>
+
+<div class="toy pop">
+<div class="stagebox yours" id="yours"><img id="roombg" alt="" hidden><img id="thing" alt="The piece you picked, drag it into place" draggable="false"></div>
+<div class="panel"><div><h3>See it in your room</h3><p>Snap your own space, then drag the piece where you want it.</p></div>
+<label class="btn pick">Use a photo of your room<input type="file" id="photo" accept="image/*"></label>
+<div class="row"><button type="button" class="piece" data-thing="couch" aria-pressed="true">Couch</button><button type="button" class="piece" data-thing="table" aria-pressed="false">Coffee table</button><button type="button" class="piece" data-thing="lamp" aria-pressed="false">Lamp</button><button type="button" class="piece" data-thing="plant" aria-pressed="false">Plant</button><button type="button" class="piece" data-thing="art" aria-pressed="false">Wall art</button></div>
+<div class="row"><button type="button" class="swatch" data-cloth="#2f6f73" style="background:#2f6f73" aria-label="Teal couch" aria-pressed="true"></button><button type="button" class="swatch" data-cloth="#d9a441" style="background:#d9a441" aria-label="Mustard couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#b85c4a" style="background:#b85c4a" aria-label="Brick couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#4a4e57" style="background:#4a4e57" aria-label="Charcoal couch" aria-pressed="false"></button></div>
+<label class="lbl">Size<input type="range" id="size" min="0.5" max="1.7" step="0.01" value="1"></label>
+<label class="lbl">Turn<input type="range" id="turn" min="-1.3" max="1.3" step="0.05" value="-0.35"></label>
+<p class="small-note">Your photo stays on your phone.</p></div></div>
+
+<div class="toy pop wide">
+<div class="ba" id="ba">
+<div class="old"><div class="inner"><b>~*~ WELCOME TO SUNNY NURSERY ~*~</b><nav><u>Home</u> | <u>About Us</u> | <u>Products</u> | <u>Guestbook</u> | <u>Links</u></nav><h4>Our Plants</h4><p>We have many plants for sale. Please phone us during office hours for a price list. This website is best viewed on a desktop computer.</p><div class="box">PHOTO COMING SOON</div><p class="blink">** NEW ** Click here!!!</p><small>You are visitor number 000347</small></div></div>
+<div class="new"><div class="inner"><div class="bar"><b>sunny&#9679;</b><span>Shop</span><span>Visit</span><i>WhatsApp</i></div><h4>Green up<br>your space.</h4><p>Happy plants, ready to take home today.</p><em>Shop plants</em><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="104" r="92" fill="#cfe3c4"/><g fill="#2f7d4f"><path d="M100 128C58 120 40 84 46 52c38 6 58 34 54 76z"/><path d="M100 128c6-50 30-80 62-84 4 42-18 76-62 84z"/><path d="M100 126C82 96 82 52 102 24c24 28 22 72-2 102z" fill="#3c9460"/></g><path d="M62 122h76l-10 58H72z" fill="#e0673f"/><rect x="56" y="112" width="88" height="16" rx="6" fill="#c9532f"/></svg></div></div>
+<div class="bar-line" aria-hidden="true"><span>&#8596;</span></div>
+<input type="range" id="wipe" min="0" max="100" value="50" aria-label="Slide between the old site and the new one">
+</div>
+<div class="panel row-panel"><div><h3>Old vs new</h3><p>Slide it. A made-up nursery, before and after a glow-up.</p></div></div></div>
+
+<div class="toy pop">
+<div class="panel"><div><h3>Build your site</h3><p>Tap what you need. We'll send you a proper quote.</p></div><div class="row"><button type="button" class="piece" data-need="a website" aria-pressed="false">Website</button><button type="button" class="piece" data-need="an online store" aria-pressed="false">Online store</button><button type="button" class="piece" data-need="bookings" aria-pressed="false">Bookings</button><button type="button" class="piece" data-need="a 3D product viewer" aria-pressed="false">3D product viewer</button><button type="button" class="piece" data-need="a see-it-in-your-room preview" aria-pressed="false">See it in your room</button><button type="button" class="piece" data-need="a new logo and colours" aria-pressed="false">New logo and colours</button><button type="button" class="piece" data-need="advertising videos" aria-pressed="false">Advertising videos</button><button type="button" class="piece" data-need="a live map" aria-pressed="false">Live map</button><button type="button" class="piece" data-need="more languages" aria-pressed="false">More languages</button><button type="button" class="piece" data-need="monthly care" aria-pressed="false">Monthly care</button></div></div>
+<div class="panel quote"><span class="lbl">Your list (<b id="count">0</b>)</span><ul id="mylist"></ul><a class="btn" id="quote" href="https://wa.me/27794473865">Send it for a quote</a></div></div>
+</div></section>
+
+<section class="pad" id="store"><div class="wrap"><h2>A home store, for example.</h2>
+<p class="lead">Let people try the whole lounge before they buy it.</p>
+<div class="toy pop">
+<div class="stagebox"><canvas id="room" role="img" aria-label="A small 3D living room you can turn and furnish"></canvas></div>
+<div class="panel">
+<div><h3>Kit out the room</h3><p>Chuck pieces in, change the colours, flip it to night. Drag to turn.</p></div>
+<div><span class="lbl">Chuck it in</span><div class="row">
+<button type="button" class="piece" data-item="couch" data-price="8999" aria-pressed="false">Couch</button>
+<button type="button" class="piece" data-item="table" data-price="1899" aria-pressed="false">Coffee table</button>
+<button type="button" class="piece" data-item="rug" data-price="1299" aria-pressed="false">Rug</button>
+<button type="button" class="piece" data-item="lamp" data-price="749" aria-pressed="false">Lamp</button>
+<button type="button" class="piece" data-item="plant" data-price="399" aria-pressed="false">Plant</button>
+<button type="button" class="piece" data-item="art" data-price="549" aria-pressed="false">Wall art</button></div></div>
+<div><span class="lbl">Couch colour</span><div class="row">
+<button type="button" class="swatch" data-for="couch" data-colour="#2f6f73" style="background:#2f6f73" aria-label="Teal couch" aria-pressed="true"></button>
+<button type="button" class="swatch" data-for="couch" data-colour="#d9a441" style="background:#d9a441" aria-label="Mustard couch" aria-pressed="false"></button>
+<button type="button" class="swatch" data-for="couch" data-colour="#b85c4a" style="background:#b85c4a" aria-label="Brick couch" aria-pressed="false"></button>
+<button type="button" class="swatch" data-for="couch" data-colour="#4a4e57" style="background:#4a4e57" aria-label="Charcoal couch" aria-pressed="false"></button></div></div>
+<div><span class="lbl">Walls</span><div class="row">
+<button type="button" class="swatch" data-for="wall" data-colour="#efe3cd" style="background:#efe3cd" aria-label="Cream walls" aria-pressed="true"></button>
+<button type="button" class="swatch" data-for="wall" data-colour="#a9c0a6" style="background:#a9c0a6" aria-label="Sage walls" aria-pressed="false"></button>
+<button type="button" class="swatch" data-for="wall" data-colour="#e8b7a0" style="background:#e8b7a0" aria-label="Peach walls" aria-pressed="false"></button>
+<button type="button" class="pill" id="night" aria-pressed="false">Night time</button></div></div>
+<div class="till"><div><span class="lbl" style="margin:0">Your basket (demo prices)</span><span id="total">R 0</span></div>
+<a class="btn" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27d%20like%20a%20room%20builder%20like%20the%20one%20in%20the%20Lab.">I want this</a></div>
+</div></div>
+
+</div></section>
+
+<section class="pad end"><div class="wrap"><h2>Got an idea? Let's cook.</h2>
+<p class="lead">Send us a voice note, a screenshot or a napkin sketch. We'll take it from there.</p>
+<a class="btn" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27ve%20been%20in%20the%20Lab%20and%20I%27ve%20got%20an%20idea.">WhatsApp us</a></div></section>
+</main>
+<script>
+// Language switch. English is the page itself; each row is [English, Afrikaans, isiZulu, isiXhosa, Sepedi, Setswana, Sesotho].
+// Written by hand for how people talk, not word for word. Have a first-language speaker check before relying on it.
+(()=>{
+const CODES=["en","af","zu","xh","nso","tn","st"],NAMES=["English","Afrikaans","isiZulu","isiXhosa","Sepedi","Setswana","Sesotho"];
+const ROWS=[
+["What we do","Wat ons doen","Esikwenzayo","Esikwenzayo","Seo re se dirago","Se re se dirang","Seo re se etsang"],
+["What we do.","Wat ons doen.","Esikwenzayo.","Esikwenzayo.","Seo re se dirago.","Se re se dirang.","Seo re se etsang."],
+["The Lab","Die Lab","ILab","ILab","Lab","Lab","Lab"],
+["How it works","Hoe dit werk","Kusebenza kanjani","Isebenza njani","Ka fao go šomago","Ka fa go dirang ka gone","Kamoo ho sebetsang"],
+["Local","Plaaslik","Ezasekhaya","Ezasekuhlaleni","Ga gaborena","Selegae","Lehae"],
+["Contact us","Kontak ons","Xhumana nathi","Qhagamshelana nathi","Ikgokaganye le rena","Ikgolaganye le rona","Ikopanye le rona"],
+["Then we build it with you.","Dan bou ons dit saam met jou.","Bese sikwakha nawe.","Emva koko siyakha kunye nawe.","Ke moka re e aga le wena.","Morago re e aga le wena.","Jwale re e haha le wena."],
+["Stop the flight","Stop die vlug","Misa indiza","Misa inqwelomoya","Emiša sefofane","Emisa sefofane","Emisa sefofane"],
+["Illustration, not live tracking. Not to scale.","Illustrasie, nie regstreekse nasporing nie. Nie volgens skaal nie.","Umdwebo, akulona ulandelelo olubukhoma. Awukho esikalini.","Ngumzobo, asilulo ulandelelo oluphilayo. Awulinganiswanga.","Ke seswantšho, ga se go latela thwii. Ga se ka sekala.","Ke setshwantsho, ga se go latedisa gone jaanong. Ga se ka sekale.","Ke setshwantsho, hase ho latela hona joale. Ha se ka sekala."],
+["Putting local businesses on the map.","Ons sit plaaslike besighede op die kaart.","Sibeka amabhizinisi endawo emephini.","Sibeka amashishini asekuhlaleni emephini.","Re bea dikgwebo tša ga gaborena mmapeng.","Re baya dikgwebo tsa selegae mo mmepeng.","Re beha dikgwebo tsa lehae mmapeng."],
+["Websites, brands and videos. Proudly South African.","Webwerwe, handelsmerke en video's. Trots Suid-Afrikaans.","Amawebhusayithi, amabrendi namavidiyo. Siyaziqhenya ngokuba ngabaseNingizimu Afrika.","Iiwebhusayithi, iibrendi neevidiyo. Sinebhongo ngokuba ngaboMzantsi Afrika.","Diwepesaete, dibrente le dibidio. Re ikgantšha ka go ba Maafrika Borwa.","Diwebosaete, diboranta le dibidio. Re motlotlo go bo re le Maaforika Borwa.","Diwebosaete, diboranta le divideo. Re motlotlo ka ho ba Maafrika Borwa."],
+["Take the flight","Vat die vlug","Ndiza nathi","Khwela nathi","Fofa le rena","Fofa le rona","Fofa le rona"],
+["Go to the Lab →","Gaan na die Lab →","Yiya eLab →","Yiya eLab →","Eya Lab →","Ya kwa Lab →","Eya Lab →"],
+["Stay connected.","Bly verbind.","Hlala uxhumekile.","Hlala uqhagamshelekile.","Dula o kgokagane.","Nna o golagane.","Dula o hokahane."],
+["Websites, online stores and bookings that reach your customers.","Webwerwe, aanlyn winkels en besprekings wat jou klante bereik.","Amawebhusayithi, izitolo eziku-inthanethi nokubhukha okufinyelela amakhasimende akho.","Iiwebhusayithi, iivenkile ze-intanethi neebhukhingi ezifikelela kubathengi bakho.","Diwepesaete, mabenkele a inthanete le dipeeletšo tše di fihlago go bareki ba gago.","Diwebosaete, mabenkele a inthanete le dipeeletso tse di fitlhang kwa bareking ba gago.","Diwebosaete, mabenkele a inthanete le dipeeletso tse fihlang ho bareki ba hao."],
+["Your business, on the map.","Jou besigheid, op die kaart.","Ibhizinisi lakho, emephini.","Ishishini lakho, emephini.","Kgwebo ya gago, mmapeng.","Kgwebo ya gago, mo mmepeng.","Kgwebo ya hao, mmapeng."],
+["Get on the map","Kom op die kaart","Ngena emephini","Ngena emephini","Tsena mmapeng","Tsena mo mmepeng","Kena mmapeng"],
+["Websites","Webwerwe","Amawebhusayithi","Iiwebhusayithi","Diwepesaete","Diwebosaete","Diwebosaete"],
+["Fresh build or a glow-up. Quick and sharp on a phone.","Splinternuut of 'n opknapping. Vinnig en netjies op 'n foon.","Entsha noma ukuyivuselela. Iyashesha futhi ibukeka kahle efonini.","Entsha okanye ukuyihlaziya. Ikhawuleza kwaye intle efowunini.","E mpsha goba go e mpshafatša. E akgofa e bile e botse mogaleng.","E ntšhwa kgotsa go e tsosolosa. E bonako e bile e ntle mo founong.","E ntjha kapa ho e ntjhafatsa. E potlakile ebile e ntle founong."],
+["Rebranding","Nuwe handelsbeeld","Ukubuyekeza ibrendi","Ukuhlaziya ibrendi","Go mpshafatša brente","Go ntšhwafatsa boranta","Ho ntjhafatsa boranta"],
+["A new logo, colours and a vibe people remember.","'n Nuwe logo, kleure en 'n vibe wat mense onthou.","Ilogo entsha, imibala nesitayela abantu abazosikhumbula.","Ilogo entsha, imibala nesimbo abantu abaza kusikhumbula.","Logo ye mpsha, mebala le moya woo batho ba tla o gopolago.","Logo e ntšhwa, mebala le moya o batho ba tla o gakologelwang.","Logo e ntjha, mebala le moya oo batho ba tla o hopola."],
+["Advertising videos","Advertensievideo's","Amavidiyo okukhangisa","Iividiyo zentengiso","Dibidio tša papatšo","Dibidio tsa papatso","Divideo tsa papatso"],
+["Short, punchy videos that stop the scroll.","Kort, kragtige video's wat mense laat stop.","Amavidiyo amafushane abambayo, enza umuntu ame abuke.","Iividiyo ezimfutshane ezibambayo, ezenza umntu eme abukele.","Dibidio tše kopana tše di swarago mahlo.","Dibidio tse dikhutshwane tse di ngokang matlho.","Divideo tse kgutshwane tse hohelang mahlo."],
+["Online stores","Aanlyn winkels","Izitolo eziku-inthanethi","Iivenkile ze-intanethi","Mabenkele a inthanete","Mabenkele a inthanete","Mabenkele a inthanete"],
+["Show your stuff. Take orders while you sleep.","Wys jou goed. Kry bestellings terwyl jy slaap.","Khombisa impahla yakho. Thola ama-oda ngisho ulele.","Bonisa izinto zakho. Fumana iiodolo nokuba ulele.","Bontšha dilo tša gago. Hwetša di-oda le ge o robetše.","Bontsha dilwana tsa gago. Amogela di-oda le fa o robetse.","Bontsha thepa ya hao. Fumana diodara leha o robetse."],
+["Bookings","Besprekings","Ukubhukha","Iibhukhingi","Dipeeletšo","Dipeeletso","Dipeeletso"],
+["They pick a time. It lands on your WhatsApp.","Hulle kies 'n tyd. Dit land op jou WhatsApp.","Bakhetha isikhathi. Kufika ku-WhatsApp yakho.","Bakhetha ixesha. Ifika ku-WhatsApp yakho.","Ba kgetha nako. E fihla go WhatsApp ya gago.","Ba tlhopha nako. E goroga mo WhatsApp ya gago.","Ba kgetha nako. E fihla ho WhatsApp ya hao."],
+["Monthly care","Maandelikse sorg","Ukunakekela kwanyanga zonke","Inkathalo yanyanga nganye","Tlhokomelo ya kgwedi le kgwedi","Tlhokomelo ya kgwedi le kgwedi","Tlhokomelo ya kgwedi le kgwedi"],
+["We keep it fresh. You get on with your thing.","Ons hou dit vars. Jy gaan aan met jou ding.","Siyigcina iyintsha. Wena qhubeka nomsebenzi wakho.","Siyigcina intsha. Wena qhubeka nomsebenzi wakho.","Re e boloka e le ye mpsha. Wena tšwela pele ka mošomo wa gago.","Re e boloka e le ntšhwa. Wena tswelela ka tiro ya gago.","Re e boloka e le ntjha. Wena tswela pele ka mosebetsi wa hao."],
+["Peep the Lab.","Loer in die Lab.","Ake ubheke iLab.","Khawujonge iLab.","Lebelela Lab.","Leba Lab.","Sheba Lab."],
+["Jump into the Lab →","Spring in die Lab in →","Ngena eLab →","Ngena eLab →","Tsena ka Lab →","Tsena mo Lab →","Kena ka Lab →"],
+["Easy as that.","So maklik soos dit.","Kulula kanjalo.","Ilula njalo.","Go bonolo bjalo.","Go bonolo jalo.","Ho bonolo jwalo."],
+["Hit us up","Laat weet ons","Sithinte","Sibethele","Re botše","Re bolelele","Re bolelle"],
+["Drop a WhatsApp or ask us to pop in.","Stuur 'n WhatsApp of vra ons om in te loer.","Sithumelele i-WhatsApp noma usicele sifike.","Sithumelele i-WhatsApp okanye usicele sifike.","Re romele WhatsApp goba o kgopele re etele.","Re romelele WhatsApp kgotsa o re kope re etele.","Re romelle WhatsApp kapa o re kope re etele."],
+["See it","Sien dit","Kubone","Yibone","E bone","E bone","E bone"],
+["You check the design before we build.","Jy kyk na die ontwerp voor ons bou.","Uyawubona umklamo ngaphambi kokuba sakhe.","Uyalubona uyilo phambi kokuba sakhe.","O lekola moakanyetšo pele re aga.","O tlhola thadiso pele re aga.","O hlahloba moralo pele re haha."],
+["Go live","Gaan regstreeks","Iqale ukusebenza","Iqale ukusebenza","E thome go šoma","E simolole go dira","E qale ho sebetsa"],
+["You say yes, we launch it and keep an eye on it.","Jy sê ja, ons loods dit en hou 'n oog daarop.","Uma uthi yebo, siyayethula futhi siyiqaphe.","Xa usithi ewe, siyayiphehlelela size siyigade.","Ge o re ee, re a e thakgola gomme re e leta.","Fa o re ee, re a e tlhoma mme re e tlhokomela.","Ha o re ee, re a e qala mme re e shebe."],
+["Proudly South African.","Trots Suid-Afrikaans.","Siyaziqhenya ngobuNingizimu Afrika.","Sinebhongo ngoMzantsi Afrika.","Re ikgantšha ka Afrika Borwa.","Re motlotlo ka Aforika Borwa.","Re motlotlo ka Afrika Borwa."],
+["Supporting local is part of who we are. Based in Hillcrest, and happy to work wherever you are.","Om plaaslik te ondersteun is deel van wie ons is. Ons sit in Hillcrest, en werk graag waar jy ook al is.","Ukweseka okwasekhaya kuyingxenye yalokho esiyikho. SiseHillcrest, futhi siyajabula ukusebenza noma ukuphi lapho ukhona.","Ukuxhasa ezasekuhlaleni yinxalenye yobuthina. SiseHillcrest, kwaye siyavuya ukusebenza naphi na apho ukhoyo.","Go thekga tša ga gaborena ke karolo ya seo re lego sona. Re Hillcrest, gomme re thabela go šoma kae le kae mo o lego gona.","Go tshegetsa tsa selegae ke karolo ya se re leng sone. Re kwa Hillcrest, mme re itumelela go dira gongwe le gongwe kwa o leng teng.","Ho tshehetsa tsa lehae ke karolo ya seo re leng sona. Re Hillcrest, mme re thabela ho sebetsa hohle moo o leng teng."],
+["Let's chat.","Kom ons gesels.","Asixoxe.","Masithethe.","A re boleleng.","A re bueng.","Ha re bueng."],
+["What do you need?","Wat het jy nodig?","Udingani?","Ufuna ntoni?","O nyaka eng?","O batla eng?","O hloka eng?"],
+["A website","'n Webwerf","Iwebhusayithi","Iwebhusayithi","Wepesaete","Webosaete","Webosaete"],
+["Videos","Video's","Amavidiyo","Iividiyo","Dibidio","Dibidio","Divideo"],
+["An online store","'n Aanlyn winkel","Isitolo esiku-inthanethi","Ivenkile ye-intanethi","Lebenkele la inthanete","Lebenkele la inthanete","Lebenkele la inthanete"],
+["Your name","Jou naam","Igama lakho","Igama lakho","Leina la gago","Leina la gago","Lebitso la hao"],
+["Your business","Jou besigheid","Ibhizinisi lakho","Ishishini lakho","Kgwebo ya gago","Kgwebo ya gago","Kgwebo ya hao"],
+["Send on WhatsApp","Stuur op WhatsApp","Thumela ku-WhatsApp","Thumela ku-WhatsApp","Romela ka WhatsApp","Romela ka WhatsApp","Romela ka WhatsApp"],
+["Or WhatsApp us on 079 447 3865.","Of WhatsApp ons op 079 447 3865.","Noma usithumelele ku-WhatsApp ku-079 447 3865.","Okanye usithumelele ku-WhatsApp ku-079 447 3865.","Goba re WhatsApp go 079 447 3865.","Kgotsa re WhatsApp mo go 079 447 3865.","Kapa re WhatsApp ho 079 447 3865."],
+["Where we play. Poke around, everything moves.","Waar ons speel. Krap rond, alles beweeg.","Lapho sidlala khona. Cinga nje, konke kuyanyakaza.","Apho sidlala khona. Phengulula, yonke into iyashukuma.","Fa ke moo re ralokago. Phuruphutša, tšohle di a sepela.","Fa ke kwa re tshamekang teng. Lebelela gotlhe, tsotlhe di a tsamaya.","Mona ke moo re bapalang. Phuruphutsa, tsohle di a sisinyeha."],
+["Our builds","Ons werk","Esikwakhile","Esikwakhileyo","Tšeo re di agilego","Tse re di agileng","Tseo re di hahileng"],
+["Play with stuff","Speel met goed","Dlala ngezinto","Dlala ngezinto","Raloka ka dilo","Tshameka ka dilo","Bapala ka dintho"],
+["Stuff we've built.","Goed wat ons gebou het.","Izinto esizakhile.","Izinto esizakhileyo.","Dilo tšeo re di agilego.","Dilo tse re di agileng.","Dintho tseo re di hahileng."],
+["Real ones. Tap in and have a scroll. The last one's a sample to show off a bit.","Regte werk. Tik en blaai 'n bietjie. Die laaste een is 'n voorbeeld om 'n bietjie te spog.","Ezangempela. Thepha ubuke. Eyokugcina yisampula nje yokuzigabisa kancane.","Ezokwenene. Cofa ujonge. Eyokugqibela ngumzekelo nje wokuzigwagwisa kancinci.","Ke tša nnete. Kgotla o lebelele. Ya mafelelo ke mohlala wa go ikgantšha gannyane.","Ke tsa mmatota. Tobetsa o lebe. Ya bofelo ke sekao sa go ikgantsha go le gonnye.","Ke tsa nnete. Tobetsa o shebe. Ya ho qetela ke mohlala wa ho ithorisa hanyane."],
+["We built this","Ons het dit gebou","Sakhe lokhu","Sayakha le","Re agile se","Re agile se","Re hahile sena"],
+["Plumbers, but make it space age.","Loodgieters, maar uit die ruimte-era.","Abalungisi bamapayipi, kodwa ngesitayela sasemkhathini.","Abalungisi bemibhobho, kodwa ngesimbo sasemajukujukwini.","Ba diphaepe, eupša ka setaele sa lefaufau.","Baitseanape ba diphaepe, mme ka setaele sa lefaufau.","Ba dipeipi, empa ka setaele sa sepakapaka."],
+["That tin really pours.","Daai blik gooi regtig.","Lelo thini liyathela ngempela.","Loo toti iyagalela ngenene.","Thini yeo e a tšholla ka nnete.","Thini eo e a tshela tota.","Thini eo e tshollela ka nnete."],
+["Whole shop, live map, sorted.","Hele winkel, lewendige kaart, uitgesorteer.","Isitolo sonke, imephu ephilayo, sekulungile.","Ivenkile iphela, imephu ephilayo, ilungile.","Lebenkele ka moka, mmapa wo o phelago, go lokile.","Lebenkele lotlhe, mmepe o o tshelang, go siame.","Lebenkele kaofela, mmapa o phelang, ho lokile."],
+["Open it ↗","Maak oop ↗","Kuvule ↗","Yivule ↗","E bule ↗","E bule ↗","E bule ↗"],
+["Sample design","Voorbeeldontwerp","Umklamo oyisampula","Uyilo olungumzekelo","Moakanyetšo wa mohlala","Thadiso ya sekao","Moralo wa mohlala"],
+["A made-up cooldrink. Spin it, pop it, swap flavours.","'n Versonne koeldrank. Draai dit, pop dit, ruil geure.","Isiphuzo esibandayo esingekho ngempela. Siphendukise, sishaye, shintsha ama-flavour.","Isiselo esibandayo esingekhoyo. Sijikelezise, sicofe, utshintshe incasa.","Senotšididi sa go itlhamela. Se dikološe, se thunye, fetola tatso.","Senotsididi sa go itlhamela. Se dikolose, se thunye, fetola tatso.","Seno se batang sa boiqapelo. Se potolose, se phunye, fetola tatso."],
+["Try it ↗","Probeer dit ↗","Kuzame ↗","Yizame ↗","E leke ↗","E leke ↗","E leke ↗"],
+["Toys for your site.","Speelgoed vir jou werf.","Amathoyizi ewebhusayithi yakho.","Izinto zokudlala zewebhusayithi yakho.","Dibapadišwa tša wepesaete ya gago.","Ditshamekisi tsa webosaete ya gago.","Dibapadiswa tsa webosaete ya hao."],
+["Little tools that get people tapping. Have a go, we can put any of these on yours.","Klein speelgoed wat mense laat tik. Probeer gerus, ons kan enige een op joune sit.","Amathuluzi amancane enza abantu bathephe. Zama, singawafaka noma yimaphi kweyakho.","Izixhobo ezincinci ezenza abantu bacofe. Zama, singazifaka nayiphi kwezi kweyakho.","Didirišwa tše nnyane tše di dirago gore batho ba kgotle. Leka, re ka bea efe goba efe go ya gago.","Didirisiwa tse dinnye tse di dirang gore batho ba tobetse. Leka, re ka baya sepe sa tseno mo go ya gago.","Disebediswa tse nyane tse etsang hore batho ba tobetse. Leka, re ka kenya efe kapa efe ho ya hao."],
+["Spin it, colour it","Draai dit, kleur dit","Kuphendukise, kufake umbala","Yijikelezise, yifake umbala","E dikološe, e taka","E dikolose, e taka","E potolose, e kenye mmala"],
+["Your product in 3D. Give it a flick.","Jou produk in 3D. Gee dit 'n swaai.","Umkhiqizo wakho ku-3D. Wuphendukise.","Imveliso yakho nge-3D. Yijikelezise.","Setšweletšwa sa gago ka 3D. Se phetole.","Kumo ya gago ka 3D. E phetsole.","Sehlahiswa sa hao ka 3D. Se phetle."],
+["Bottle","Bottel","Ibhodlela","Ibhotile","Lebotlelo","Lebotlolo","Botlolo"],
+["Lid","Deksel","Isivalo","Isiciko","Sekhurumelo","Sekhurumelo","Sekwahelo"],
+["Finish","Afwerking","Ukuphetha","Ukugqiba","Bofelelo","Bofelelo","Qetello"],
+["Shiny","Blink","Iyakhazimula","Iyabengezela","E a phadima","E a phatsima","E a benya"],
+["Matte","Mat","Ayikhazimuli","Ayibengezeli","Ga e phadime","Ga e phatsime","Ha e benye"],
+["See it in your room","Sien dit in jou kamer","Kubone egumbini lakho","Yibone egumbini lakho","E bone ka phapošing ya gago","E bone mo phaposing ya gago","E bone ka phaposing ya hao"],
+["Snap your own space, then drag the piece where you want it.","Neem 'n foto van jou plek, en sleep die stuk waar jy dit wil hê.","Thatha isithombe sendawo yakho, bese uhudulela into lapho uyifuna khona.","Thatha ifoto yendawo yakho, uze utsalele into apho uyifuna khona.","Tšea seswantšho sa lefelo la gago, o goge selo o se bee fao o se nyakago.","Tsaya setshwantsho sa lefelo la gago, o bo o gogela selo kwa o se batlang teng.","Nka setshwantsho sa sebaka sa hao, ebe o hulela ntho moo o e batlang."],
+["Use a photo of your room","Gebruik 'n foto van jou kamer","Sebenzisa isithombe segumbi lakho","Sebenzisa ifoto yegumbi lakho","Šomiša seswantšho sa phapoši ya gago","Dirisa setshwantsho sa phaposi ya gago","Sebedisa setshwantsho sa phaposi ya hao"],
+["Couch","Rusbank","Usofa","Isofa","Sofa","Sofa","Sofa"],
+["Coffee table","Koffietafel","Itafula lekhofi","Itafile yekofu","Tafola ya kofi","Tafole ya kofi","Tafole ya kofi"],
+["Lamp","Lamp","Isibani","Isibane","Lebone","Lobone","Lebone"],
+["Plant","Plant","Isitshalo","Isityalo","Sebjalo","Semela","Semela"],
+["Wall art","Muurkuns","Umdwebo wasodongeni","Umzobo wodonga","Bokgabo bja leboto","Botaki jwa lobota","Bonono ba lerako"],
+["Size","Grootte","Usayizi","Ubungakanani","Bogolo","Bogolo","Boholo"],
+["Turn","Draai","Phendula","Jika","Retolla","Retolola","Reteletsa"],
+["Your photo stays on your phone.","Jou foto bly op jou foon.","Isithombe sakho sihlala efonini yakho.","Ifoto yakho ihlala efowunini yakho.","Seswantšho sa gago se šala mogaleng wa gago.","Setshwantsho sa gago se sala mo founong ya gago.","Setshwantsho sa hao se sala founong ya hao."],
+["Old vs new","Oud teen nuut","Okudala nokusha","Endala nentsha","Ya kgale le ye mpsha","Ya bogologolo le e ntšhwa","Ya kgale le e ntjha"],
+["Slide it. A made-up nursery, before and after a glow-up.","Skuif dit. 'n Versonne kwekery, voor en na 'n opknapping.","Kuslayide. Inazari engekho ngempela, ngaphambi nangemva kokuvuselelwa.","Yityibilikise. Inazari engekhoyo, ngaphambi nasemva kokuhlaziywa.","E šutiše. Nasari ya go itlhamela, pele le morago ga go mpshafatšwa.","E sutise. Nasari ya go itlhamela, pele le morago ga go tsosolosiwa.","E sutumetse. Nasari ya boiqapelo, pele le kamora ho ntjhafatswa."],
+["Build your site","Bou jou werf","Yakha isayithi yakho","Yakha isayithi yakho","Aga wepesaete ya gago","Aga webosaete ya gago","Haha webosaete ya hao"],
+["Tap what you need. We'll send you a proper quote.","Tik wat jy nodig het. Ons stuur 'n behoorlike kwotasie.","Thepha okudingayo. Sizokuthumelela ikhotheshini ephelele.","Cofa okufunayo. Siza kukuthumelela ikhowuteshini efanelekileyo.","Kgotla seo o se nyakago. Re tla go romela khouteišene ya maleba.","Tobetsa se o se batlang. Re tla go romelela khoutheišene e e maleba.","Tobetsa seo o se hlokang. Re tla o romella khoutheishene e nepahetseng."],
+["Website","Webwerf","Iwebhusayithi","Iwebhusayithi","Wepesaete","Webosaete","Webosaete"],
+["Online store","Aanlyn winkel","Isitolo esiku-inthanethi","Ivenkile ye-intanethi","Lebenkele la inthanete","Lebenkele la inthanete","Lebenkele la inthanete"],
+["3D product viewer","3D-produkkyker","Isibukeli somkhiqizo se-3D","Isijongi semveliso se-3D","Sebogedi sa setšweletšwa sa 3D","Sebogedi sa kumo sa 3D","Sebohi sa sehlahiswa sa 3D"],
+["New logo and colours","Nuwe logo en kleure","Ilogo nemibala emisha","Ilogo nemibala emitsha","Logo le mebala ye mefsa","Logo le mebala e mešwa","Logo le mebala e metjha"],
+["Live map","Lewendige kaart","Imephu ephilayo","Imephu ephilayo","Mmapa wo o phelago","Mmepe o o tshelang","Mmapa o phelang"],
+["More languages","Meer tale","Izilimi eziningi","Iilwimi ezingakumbi","Maleme a mangwe","Dipuo tse dingwe","Dipuo tse ding"],
+["Your list (","Jou lys (","Uhlu lwakho (","Uluhlu lwakho (","Lenaneo la gago (","Lenaane la gago (","Lenane la hao ("],
+["Nothing yet. Tap what you need.","Nog niks nie. Tik wat jy nodig het.","Akukabi lutho. Thepha okudingayo.","Akukabikho nto. Cofa okufunayo.","Ga go selo ga bjale. Kgotla seo o se nyakago.","Ga go sepe ga jaana. Tobetsa se o se batlang.","Ha ho letho hajoale. Tobetsa seo o se hlokang."],
+["Send it for a quote","Stuur vir 'n kwotasie","Thumela ukuze uthole ikhotheshini","Thumela ukufumana ikhowuteshini","Romela go hwetša khouteišene","Romela go bona khoutheišene","Romela ho fumana khoutheishene"],
+["A home store, for example.","'n Huiswinkel, byvoorbeeld.","Isibonelo, isitolo sempahla yasekhaya.","Umzekelo, ivenkile yempahla yasekhaya.","Mohlala, lebenkele la dithoto tša ka gae.","Sekao, lebenkele la dithoto tsa ntlo.","Mohlala, lebenkele la thepa ya lapeng."],
+["Let people try the whole lounge before they buy it.","Laat mense die hele sitkamer probeer voor hulle dit koop.","Vumela abantu bazame lonke igumbi lokuphumula ngaphambi kokuthenga.","Vumela abantu bazame lonke igumbi lokuphumla ngaphambi kokuthenga.","Dumelela batho ba leke phapoši ya bodulo ka moka pele ba reka.","Letla batho ba leke phaposi ya boitapoloso yotlhe pele ba reka.","Dumella batho ba leke phaposi ya ho phomola kaofela pele ba reka."],
+["Kit out the room","Rig die kamer in","Hlobisa igumbi","Hombisa igumbi","Kgabiša phapoši","Kgabisa phaposi","Kgabisa phaposi"],
+["Chuck pieces in, change the colours, flip it to night. Drag to turn.","Gooi goed in, verander kleure, maak dit nag. Sleep om te draai.","Faka izinto, shintsha imibala, yenze kube ubusuku. Hudula ukuze uphendule.","Faka izinto, tshintsha imibala, yenze ibe busuku. Tsala ukuze ujike.","Tsenya dilo, fetola mebala, e dire bošego. Goga go retolla.","Tsenya dilo, fetola mebala, e dire bosigo. Goga go retolola.","Kenya dintho, fetola mebala, e etse bosiu. Hula ho reteletsa."],
+["Chuck it in","Gooi in","Kufake","Yifake","Tsenya","Tsenya","Kenya"],
+["Rug","Mat","Umata","Umatshi","Mmete","Mmata","Mmata"],
+["Couch colour","Rusbankkleur","Umbala kasofa","Umbala wesofa","Mmala wa sofa","Mmala wa sofa","Mmala wa sofa"],
+["Walls","Mure","Izindonga","Iindonga","Maboto","Dipota","Marako"],
+["Night time","Nagtyd","Ebusuku","Ebusuku","Bošego","Bosigo","Bosiu"],
+["Day time","Dagtyd","Emini","Emini","Mosegare","Motshegare","Motsheare"],
+["Your basket (demo prices)","Jou mandjie (demopryse)","Ubhasikidi wakho (amanani esibonelo)","Ibhaskithi yakho (amaxabiso omzekelo)","Seroto sa gago (ditheko tša mohlala)","Seroto sa gago (ditlhwatlhwa tsa sekao)","Basekete ya hao (ditheko tsa mohlala)"],
+["I want this","Ek soek dit","Ngiyakufuna lokhu","Ndiyayifuna le","Ke nyaka se","Ke batla se","Ke batla sena"],
+["Got an idea? Let's cook.","Het jy 'n idee? Kom ons kook.","Unombono? Asiwuphehle.","Unombono? Masiwupheke.","O na le kgopolo? A re e apeeng.","O na le kakanyo? A re e apayeng.","O na le mohopolo? Ha re o phehe."],
+["Send us a voice note, a screenshot or a napkin sketch. We'll take it from there.","Stuur 'n stemboodskap, skermskoot of 'n skets op 'n servet. Ons vat dit van daar af.","Sithumelele i-voice note, i-screenshot noma umdwebo ephepheni. Thina sizoqhubeka lapho.","Sithumelele i-voice note, i-screenshot okanye umzobo ephepheni. Siza kuqhuba apho.","Re romele molaetša wa lentšu, seswantšho sa sekirini goba sketšhe. Re tla tšwela pele go tloga fao.","Re romelele molaetsa wa lentswe, setshwantsho sa sekerini kgotsa setshwantsho se se thadilweng. Re tla tswelela go tswa foo.","Re romelle molaetsa wa lentswe, setshwantsho sa skrine kapa setshwantsho se takilweng. Re tla tswela pele ho tloha moo."],
+["WhatsApp us","WhatsApp ons","Sithumelele ku-WhatsApp","Sithumelele ku-WhatsApp","Re WhatsApp","Re WhatsApp","Re WhatsApp"]];
+const MAP=new Map(ROWS.map(r=>[r[0],r]));
+let now=0;
+window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
+// remember every piece of text in its English form, then swap it
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang",nodes=[];
+const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
+const select=document.getElementById("lang");
+function set(code){now=Math.max(0,CODES.indexOf(code));
+ for(const[n,raw,key]of nodes)n.nodeValue=now?raw.replace(key,MAP.get(key)[now]):raw;
+ document.documentElement.lang=CODES[now];if(select){select.value=CODES[now];select.previousElementSibling.textContent=CODES[now].toUpperCase()}
+ try{localStorage.setItem("lang",CODES[now])}catch(e){}
+ const nb=document.getElementById("night");if(nb)nb.textContent=window.tr(nb.getAttribute("aria-pressed")==="true"?"Day time":"Night time");
+ document.dispatchEvent(new Event("langchange"));dispatchEvent(new Event("resize"))}
+if(select){select.innerHTML=NAMES.map((n,i)=>`<option value="${CODES[i]}">${n}</option>`).join("");select.addEventListener("change",()=>set(select.value))}
+let saved="en";try{saved=localStorage.getItem("lang")||"en"}catch(e){}
+if(saved!=="en")set(saved);
+})();
+</script>
+<script>
+// "Set up the room": a small 3D home store. Drag to turn it, add pieces, change colours, switch to night.
+// Plain WebGL. Used by the Lab page; needs #room (canvas), .piece buttons, .swatch buttons, #night, #total.
+(()=>{
+const cv=document.getElementById("room");if(!cv)return;
+const gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false});
+if(!gl){cv.replaceWith(Object.assign(document.createElement("p"),{textContent:"This phone cannot show the 3D room."}));return}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,"precision mediump float;"+fs]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
+ gl.bindAttribLocation(p,0,"p");gl.bindAttribLocation(p,1,"n");gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
+const P=prog("attribute vec3 p,n;uniform mat4 M,V;uniform vec2 F;varying vec3 N,W;void main(){vec4 w=M*vec4(p,1.);W=w.xyz;N=mat3(M)*n;vec3 q=(V*w).xyz;gl_Position=vec4(q.x*F.x,q.y*F.y,-q.z*1.02-.4,-q.z);}",
+`uniform vec3 C;uniform float night,glow,alpha;varying vec3 N,W;
+void main(){vec3 n=normalize(N);
+ float sun=max(dot(n,normalize(vec3(.35,.8,.55))),0.),sky=n.y*.5+.5;
+ vec3 day=C*(.42+.16*sky+.5*sun);
+ vec3 lv=vec3(-2.1,2.55,-1.9)-W;float d=length(lv),lamp=max(dot(n,lv/d),0.)*5.2/(1.+d*d*.55);
+ vec3 dark=C*(vec3(.1,.13,.24)+.1*sun+vec3(1.,.68,.36)*lamp);
+ vec3 c=mix(day,dark,night);c=mix(c,C*1.15,glow);
+ gl_FragColor=vec4(c,alpha);}`);
+// shapes: a box with rounded edges, and a turned (lathe) shape
+const make=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,n:a.length/6}};
+const cache={};
+function box(w,h,d,r){const key=[w,h,d,r].join();if(cache[key])return cache[key];
+ const o=[],half=[w/2,h/2,d/2];r=Math.min(r,...half);const inner=half.map(v=>v-r);
+ const steps=(i)=>{const a=[-half[i]],S=4;for(let k=1;k<=S;k++)a.push(-half[i]+r*k/S);for(let k=0;k<=S;k++)a.push(inner[i]+r*k/S);return[...new Set(a)]};
+ const vert=p=>{const c=p.map((v,i)=>Math.max(-inner[i],Math.min(inner[i],v)));let n=p.map((v,i)=>v-c[i]);const l=Math.hypot(...n)||1;n=n.map(v=>v/l);o.push(c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r,...n)};
+ for(let ax=0;ax<3;ax++)for(const side of[-1,1]){const u=(ax+1)%3,v=(ax+2)%3,A=steps(u),B=steps(v),pt=(i,j)=>{const p=[0,0,0];p[ax]=side*half[ax];p[u]=A[i];p[v]=B[j];return p};
+  for(let i=0;i<A.length-1;i++)for(let j=0;j<B.length-1;j++)for(const[a,b]of[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]])vert(pt(i+a,j+b))}
+ return cache[key]=make(o)}
+function lathe(prof){const o=[],N=40,last=prof.length-1;
+ const norm=i=>{const a=prof[Math.max(i-1,0)],b=prof[Math.min(i+1,last)],x=b[1]-a[1],y=a[0]-b[0],l=Math.hypot(x,y)||1;return[x/l,y/l]};
+ for(let i=0;i<last;i++)for(let j=0;j<N;j++)for(const[a,b]of[[0,0],[0,1],[1,1],[0,0],[1,1],[1,0]]){const t=(j+b)/N*6.2832,[r,y]=prof[i+a],[nr,ny]=norm(i+a),s=Math.sin(t),c=Math.cos(t);o.push(r*s,y,r*c,nr*s,ny,nr*c)}
+ return make(o)}
+const mul=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
+const T=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],S=(x,y,z)=>[x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1];
+const RX=a=>[1,0,0,0,0,Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1],RY=a=>[Math.cos(a),0,-Math.sin(a),0,0,1,0,0,Math.sin(a),0,Math.cos(a),0,0,0,0,1],RZ=a=>[Math.cos(a),Math.sin(a),0,0,-Math.sin(a),Math.cos(a),0,0,0,0,1,0,0,0,0,1];
+const M=(...m)=>m.reduce(mul),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+
+const leg=lathe([[0,0],[.06,0],[.1,.4],[0,.4]]);
+const pot=lathe([[0,0],[.28,0],[.4,.62],[.34,.62],[0,.56]]);
+const leafBall=lathe([[0,-.5],[.25,-.43],[.43,-.25],[.5,0],[.43,.25],[.25,.43],[0,.5]]);
+const shade=lathe([[.52,0],[.3,.55],[0,.55]]);
+const vase=lathe([[0,0],[.14,0],[.23,.14],[.19,.34],[.08,.48],[.11,.56],[0,.55]]);
+const disc=lathe([[1,0],[0,.001]]);
+const WOOD="#a97448",METAL="#2b2f33";
+// every piece: where it stands, its footprint shadow, and its parts [shape, colour, matrix, glow]
+const ITEMS={
+ rug:{at:[.25,0,.35],parts:c=>[[box(3.8,.06,2.9,.03),"#e9dcc4",T(0,.04,0)],[box(3.3,.062,2.4,.03),c.rug,T(0,.045,0)]]},
+ couch:{at:[.35,0,-1.85],shadow:[1.75,.75],parts:c=>[[box(3.1,.45,1.2,.16),c.couch,T(0,.45,0)],[box(3.1,.95,.4,.18),c.couch,T(0,.95,-.45)],
+   [box(.4,.75,1.2,.18),c.couch,T(-1.55,.62,0)],[box(.4,.75,1.2,.18),c.couch,T(1.55,.62,0)],
+   [box(1.3,.3,.86,.14),c.couch,T(-.67,.76,.1)],[box(1.3,.3,.86,.14),c.couch,T(.67,.76,.1)],
+   [box(.68,.55,.24,.12),"#f2e6cf",M(T(-.85,1.14,-.1),RX(-.22),RZ(.1))],[box(.68,.55,.24,.12),"#e0673f",M(T(.9,1.14,-.1),RX(-.22),RZ(-.12))],
+   ...[[-1.55,-.45],[1.55,-.45],[-1.55,.45],[1.55,.45]].map(([x,z])=>[leg,WOOD,T(x,0,z)])]},
+ table:{at:[.35,0,.15],shadow:[.95,.62],parts:()=>[[box(1.7,.12,1,.06),WOOD,T(0,.55,0)],...[[-.68,-.34],[.68,-.34],[-.68,.34],[.68,.34]].map(([x,z])=>[leg,METAL,M(T(x,0,z),S(1,1.25,1))]),
+   [vase,"#3f7f86",T(-.4,.61,0)],[box(.52,.07,.36,.02),"#f2e6cf",M(T(.3,.645,.05),RY(.3))],[box(.44,.07,.3,.02),"#e0673f",M(T(.32,.715,.05),RY(.05))]]},
+ lamp:{at:[-2.1,0,-1.9],shadow:[.5,.5],parts:(c,n)=>[[box(.62,.07,.62,.03),METAL,T(0,.04,0)],[box(.07,2.3,.07,.02),METAL,T(0,1.2,0)],[shade,"#ffe3ae",T(0,2.25,0),n*.95]]},
+ plant:{at:[2.35,0,-2.2],shadow:[.55,.55],parts:()=>[[pot,"#d9825b",T(0,0,0)],...[[0,1.25,0,.85],[-.3,.98,.1,.6],[.32,1.02,-.05,.64],[.08,1.68,.05,.55],[-.18,1.45,-.15,.5]].map(([x,y,z,s],i)=>[leafBall,i%2?"#2f7d4f":"#3c9460",M(T(x,y,z),S(s,s*1.15,s))])]},
+ art:{at:[-2.92,0,.45],parts:()=>[[box(.08,1.35,1.75,.02),WOOD,T(0,2.35,0)],[box(.09,1.19,1.59,.01),"#f2e6cf",T(.01,2.35,0)],[leafBall,"#e0673f",M(T(.07,2.55,-.25),S(.06,.6,.6))],[box(.02,.4,1.59,.005),"#3f7f86",T(.07,1.96,0)]]}};
+const state={couch:"#2f6f73",rug:"#c96f4a",wall:"#efe3cd"};
+const have={};for(const k in ITEMS)have[k]={on:false,x:0,v:0};
+let night=0,nightTo=0,yaw=0,yawTo=0,drag=null,F=[1,1],seen=false,raf=0,last=0,moved=false;
+const tan=Math.tan(17*Math.PI/180);
+
+const buttons=[...document.querySelectorAll(".piece[data-item]")],total=document.getElementById("total");
+let shown=0,sum=0;
+function count(){sum=buttons.reduce((s,b)=>s+(have[b.dataset.item].on?+b.dataset.price:0),0);wake()}
+function set(name,on){have[name].on=on;buttons.find(b=>b.dataset.item===name)?.setAttribute("aria-pressed",on);count()}
+buttons.forEach(b=>b.addEventListener("click",()=>{moved=true;set(b.dataset.item,!have[b.dataset.item].on)}));
+document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.for]=b.dataset.colour;
+ document.querySelectorAll(`.swatch[data-for="${b.dataset.for}"]`).forEach(o=>o.setAttribute("aria-pressed",o===b));
+ if(b.dataset.for==="couch"){if(!have.couch.on)set("couch",true);else have.couch.v+=3.5}wake()}));
+const nb=document.getElementById("night");
+nb.addEventListener("click",()=>{nightTo=nightTo?0:1;nb.setAttribute("aria-pressed",!!nightTo);nb.textContent=(window.tr||String)(nightTo?"Day time":"Night time");if(nightTo&&!have.lamp.on)set("lamp",true);wake()});
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;yawTo=Math.max(-.6,Math.min(.6,yawTo+(e.clientX-drag.x)*.007));drag.x=e.clientX;wake()});
+for(const n of["pointerup","pointercancel"])cv.addEventListener(n,()=>drag=null);
+
+function draw(shape,colour,m,glow=0,alpha=1){gl.bindBuffer(gl.ARRAY_BUFFER,shape.b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+ gl.uniformMatrix4fv(P.u.M,false,m);gl.uniform3f(P.u.C,...rgb(colour));gl.uniform1f(P.u.glow,glow);gl.uniform1f(P.u.alpha,alpha);gl.drawArrays(gl.TRIANGLES,0,shape.n)}
+function frame(now){raf=0;const dt=Math.min((now-last)/1000||.016,.033);last=now;
+ const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const asp=w/h,dist=Math.max(4.7/(tan*asp),3.7/tan);F=[1/tan/asp,1/tan];
+ night+=(nightTo-night)*Math.min(dt*6,1);yaw+=(yawTo-yaw)*Math.min(dt*10,1);
+ shown+=(sum-shown)*Math.min(dt*9,1);total.textContent="R "+Math.round(shown).toLocaleString("en-ZA");
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(P.p);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.uniform2f(P.u.F,...F);gl.uniform1f(P.u.night,night);
+ const sway=still||moved||drag?0:Math.sin(now/2600)*.09;
+ gl.uniformMatrix4fv(P.u.V,false,M(T(0,0,-dist),RX(.5),T(0,-1.15,0),RY(-.785+yaw+sway)));
+ // the shell of the room
+ draw(box(6.2,.3,6.2,.06),"#c9a06c",T(0,-.15,0));
+ for(let i=0;i<9;i++)draw(box(.02,.01,6,.004),"#a57f4f",T(-2.7+i*.675,.004,0));
+ draw(box(.22,3.9,6.2,.05),state.wall,T(-3.1,1.65,0));draw(box(6.2,3.9,.22,.05),state.wall,T(0,1.65,-3.1));
+ draw(box(1.5,1.5,.05,.01),"#8fd0ea",T(1.1,2.45,-2.97),.75*(1-night));draw(box(1.5,.07,.08,.02),"#ffffff",T(1.1,2.45,-2.95));draw(box(.07,1.5,.08,.02),"#ffffff",T(1.1,2.45,-2.95));
+ let busy=Math.abs(sum-shown)>.5||Math.abs(night-nightTo)>.01||Math.abs(yaw-yawTo)>.002;
+ for(const[name,item]of Object.entries(ITEMS)){const s=have[name];s.v+=(((s.on?1:0)-s.x)*130-s.v*(s.on?13:24))*dt;s.x+=s.v*dt;if(still){s.x=s.on?1:0;s.v=0}
+  if(Math.abs(s.v)>.01||Math.abs(s.x-(s.on?1:0))>.004)busy=true;
+  if(s.x<.02)continue;const k=Math.min(s.x,1),[x,y,z]=item.at;
+  // drops in from above and settles with a little squash
+  const base=M(T(x,y+(1-k)*2.2,z),S(k*(1+Math.max(0,s.x-1)*.5),k*(1-Math.max(0,s.x-1)*.8),k*(1+Math.max(0,s.x-1)*.5)));
+  if(item.shadow){gl.depthMask(false);draw(disc,"#000000",M(T(x,.07,z),S(item.shadow[0]*k,1,item.shadow[1]*k)),0,.22*k);gl.depthMask(true)}
+  for(const[shape,colour,m,glow]of item.parts(state,night))draw(shape,colour,mul(base,m),glow||0)}
+ if(seen&&(busy||(!still&&!moved)))wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+// one piece on its own, on a clear background, for "see it in your room"
+const SHOT={couch:[.75,2.05],table:[.45,1.15],lamp:[1.35,1.6],plant:[1.05,1.25],art:[2.35,1.05]};
+window.snapPiece=(name,couch,turn)=>{const[cy,r]=SHOT[name],item=ITEMS[name];cv.width=cv.height=720;
+ gl.viewport(0,0,720,720);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(P.p);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.uniform2f(P.u.F,1/tan,1/tan);gl.uniform1f(P.u.night,0);
+ gl.uniformMatrix4fv(P.u.V,false,M(T(0,0,-r/tan),RX(.2),T(0,-cy,0),RY(turn+(name==="art"?-1.5708:0))));
+ for(const[shape,colour,m,glow]of item.parts({...state,couch},0))draw(shape,colour,m,glow||0);
+ const url=cv.toDataURL();wake();return url};
+// pieces arrive one after another the first time the room scrolls into view
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen){wake();if(!cv.dataset.begun){cv.dataset.begun=1;["rug","couch","table","lamp"].forEach((n,i)=>setTimeout(()=>set(n,true),250+i*260))}}},{threshold:.25}).observe(cv);
+addEventListener("resize",wake);
+})();
+</script>
+<script>
+// The Lab's four tools: spin and recolour, see it in your room, old vs new, build your site.
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=s=>window.tr?window.tr(s):s;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pressOne=(list,b)=>list.forEach(o=>o.setAttribute("aria-pressed",o===b));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+$$(".pop").forEach(el=>io.observe(el));
+
+// 1. spin and recolour: a drinks flask turned on a lathe
+(()=>{
+const cv=$("#flask"),gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false});if(!gl)return;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec3 p,n;uniform mat4 M;uniform vec2 F;varying vec3 N,P;varying float Y,A;void main(){Y=p.y;A=atan(p.x,p.z);vec4 q=M*vec4(p,1.);P=q.xyz;N=mat3(M)*n;gl_Position=vec4(q.x*F.x,q.y*F.y,-q.z*1.02-.4,-q.z);}"));
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 C;uniform float gloss,band;varying vec3 N,P;varying float Y,A;
+void main(){vec3 n=normalize(N),v=normalize(-P),r=reflect(-v,n);vec3 c=C;
+ if(band>.5){float a=atan(sin(A),cos(A));
+  // the little h mark, printed on the front
+  float m=step(abs(a+.22),.045)*step(abs(Y+.05),.34)+step(abs(a-.16),.045)*step(abs(Y+.16),.23)+step(abs(a+.03),.2)*step(abs(Y-.05),.045);
+  c=mix(c,vec3(.96),clamp(m,0.,1.));
+  float u=(a-.2)/.16,w=(-.2-Y)/.19;c=mix(c,vec3(1.,.42,.29),step(0.,u)*step(0.,w)*step(u+w*.6,1.)*step(w+u*.6,1.));}
+ float d=max(dot(n,normalize(vec3(-.4,.5,.75))),0.),box=smoothstep(.26,0.,abs(r.x+.55))+smoothstep(.12,0.,abs(r.x-.7))*.6+smoothstep(.5,.95,r.y)*.3,rim=pow(1.-max(dot(n,v),0.),3.);
+ gl_FragColor=vec4(c*(.3+.78*d)+box*mix(.07,.55,gloss)+rim*.28,1.);}`));
+gl.bindAttribLocation(p,0,"p");gl.bindAttribLocation(p,1,"n");gl.linkProgram(p);gl.useProgram(p);
+const U=n=>gl.getUniformLocation(p,n),uM=U("M"),uF=U("F"),uC=U("C"),uG=U("gloss"),uB=U("band");
+function lathe(prof){const o=[],N=96,last=prof.length-1,norm=i=>{const a=prof[Math.max(i-1,0)],b=prof[Math.min(i+1,last)],x=b[1]-a[1],y=a[0]-b[0],l=Math.hypot(x,y)||1;return[x/l,y/l]};
+ for(let i=0;i<last;i++)for(let j=0;j<N;j++)for(const[a,b]of[[0,0],[0,1],[1,1],[0,0],[1,1],[1,0]]){const t=(j+b)/N*6.2832,[r,y]=prof[i+a],[nr,ny]=norm(i+a),s=Math.sin(t),c=Math.cos(t);o.push(r*s,y,r*c,nr*s,ny,nr*c)}
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o),gl.STATIC_DRAW);return{buf,n:o.length/6}}
+const body=lathe([[0,-1.5],[.55,-1.5],[.64,-1.46],[.68,-1.36],[.68,.62],[.66,.78],[.56,.98],[.42,1.1],[.4,1.22],[0,1.22]]);
+const collar=lathe([[.4,1.2],[.44,1.22],[.44,1.3],[.4,1.32]]);
+const cap=lathe([[0,1.3],[.45,1.3],[.47,1.34],[.47,1.66],[.43,1.72],[0,1.72]]);
+const loop=lathe([[0,1.7],[.19,1.72],[.2,1.86],[.12,1.92],[0,1.92]]);
+const col={body:"#0f8b8d",cap:"#10222e"};let gloss=.9,glossTo=.9,yaw=-.2,speed=.6,drag=null,seen=false,raf=0,last=0,squash=0;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),shown={body:rgb(col.body),cap:rgb(col.cap)};
+function part(m,c,g,band){gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);gl.uniform3fv(uC,c);gl.uniform1f(uG,g);gl.uniform1f(uB,band);gl.drawArrays(gl.TRIANGLES,0,m.n)}
+function frame(now){raf=0;const dt=Math.min((now-last)/1000||.016,.033);last=now;
+ const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ if(!drag){speed+=((still?0:.6)-speed)*Math.min(dt*1.6,1);yaw+=speed*dt}
+ gloss+=(glossTo-gloss)*Math.min(dt*8,1);squash*=Math.pow(.004,dt);for(const k in shown){const to=rgb(col[k]);shown[k]=shown[k].map((v,i)=>v+(to[i]-v)*Math.min(dt*10,1))}
+ const t=Math.tan(17*Math.PI/180),asp=w/h,dist=Math.max(2.15/t,1.05/(t*asp)),s=1+Math.sin(squash*9)*squash*.12,c=Math.cos(yaw),n=Math.sin(yaw),tc=Math.cos(.16),ts=Math.sin(.16);
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);
+ gl.uniform2f(uF,1/t/asp,1/t);
+ // turn, then lean the top towards us a touch
+ gl.uniformMatrix4fv(uM,false,[c*s,n*ts*s,-n*tc*s,0, 0,tc/s,ts/s,0, n*s,-c*ts*s,c*tc*s,0, 0,-.1,-dist,1]);
+ part(body,shown.body,gloss,1);part(collar,[.75,.77,.8],1,0);part(cap,shown.cap,gloss*.7,0);part(loop,shown.cap,gloss*.7,0);
+ if(seen)go()}
+function go(){if(!raf)raf=requestAnimationFrame(frame)}
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)go()}).observe(cv);
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,t:performance.now()};speed=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now(),dx=(e.clientX-drag.x)*.012;yaw+=dx;speed=dx/Math.max((now-drag.t)/1000,.008);drag={x:e.clientX,t:now}});
+for(const n of["pointerup","pointercancel"])cv.addEventListener(n,()=>{if(drag&&performance.now()-drag.t>90)speed=0;speed=Math.max(-9,Math.min(9,speed));drag=null});
+$$("[data-flask]").forEach(b=>b.addEventListener("click",()=>{col[b.dataset.flask]=b.dataset.colour;squash=1;pressOne($$(`[data-flask="${b.dataset.flask}"]`),b)}));
+$$("[data-gloss]").forEach(b=>b.addEventListener("click",()=>{glossTo=+b.dataset.gloss;pressOne($$("[data-gloss]"),b)}));
+})();
+
+// 2. see it in your room: a 3D piece over a photo from the visitor's own phone (the photo never leaves it)
+(()=>{
+const stage=$("#yours"),img=$("#thing"),size=$("#size"),turn=$("#turn");if(!stage||!window.snapPiece)return;
+let name="couch",colour="#2f6f73",x=.5,y=.72,grab=null;
+const WIDTH={couch:.62,table:.4,lamp:.5,plant:.4,art:.34};
+const place=()=>{img.style.width=WIDTH[name]*size.value*100+"%";img.style.left=x*100+"%";img.style.top=y*100+"%"};
+const paint=()=>{img.src=window.snapPiece(name,colour,+turn.value);place()};
+$$("[data-thing]").forEach(b=>b.addEventListener("click",()=>{name=b.dataset.thing;y=name==="art"?.34:.72;pressOne($$("[data-thing]"),b);paint();if(!still)img.animate([{opacity:0,translate:"0 -30px"},{opacity:1,translate:"0 0"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"})}));
+$$("[data-cloth]").forEach(b=>b.addEventListener("click",()=>{colour=b.dataset.cloth;pressOne($$("[data-cloth]"),b);if(name!=="couch")$('[data-thing="couch"]').click();else paint()}));
+size.addEventListener("input",place);turn.addEventListener("input",paint);
+img.addEventListener("pointerdown",e=>{const r=stage.getBoundingClientRect();grab={dx:e.clientX-r.left-x*r.width,dy:e.clientY-r.top-y*r.height};img.setPointerCapture(e.pointerId);e.preventDefault()});
+img.addEventListener("pointermove",e=>{if(!grab)return;const r=stage.getBoundingClientRect();x=Math.max(0,Math.min(1,(e.clientX-r.left-grab.dx)/r.width));y=Math.max(0,Math.min(1,(e.clientY-r.top-grab.dy)/r.height));place()});
+for(const n of["pointerup","pointercancel"])img.addEventListener(n,()=>grab=null);
+$("#photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const bg=$("#roombg");URL.revokeObjectURL(bg.src);bg.src=URL.createObjectURL(f);bg.hidden=false});
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){paint();o.disconnect()}},{rootMargin:"200px"}).observe(stage);
+})();
+
+// 3. old site vs new
+(()=>{const box=$("#ba"),r=$("#wipe");if(!box)return;const set=v=>box.style.setProperty("--cut",v+"%");r.addEventListener("input",()=>set(r.value));
+if(!still)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=now=>{const k=Math.min((now-t0)/1500,1),v=50+Math.sin(k*Math.PI*2)*28*(1-k*.3)*(k<1?1:0);r.value=v;set(v);if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.6}).observe(box)})();
+
+// 4. build your site: tick what you need, send the list
+(()=>{const boxes=$$("[data-need]"),list=$("#mylist"),send=$("#quote");if(!list)return;
+function draw(){const picked=boxes.filter(b=>b.getAttribute("aria-pressed")==="true");
+ list.innerHTML="";for(const b of picked)list.appendChild(Object.assign(document.createElement("li"),{textContent:b.textContent}));
+ if(!picked.length)list.appendChild(Object.assign(document.createElement("li"),{className:"none",textContent:T("Nothing yet. Tap what you need.")}));
+ // the message to us stays in English
+ send.href="https://wa.me/27794473865?text="+encodeURIComponent("Hi Hailey Digital, can I get a quote for: "+(picked.map(b=>b.dataset.need).join(", ")||"a website")+".");
+ $("#count").textContent=picked.length}
+boxes.forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");draw()}));
+document.addEventListener("langchange",draw);draw()})();
+})();
+</script>
+
+<footer><div class="wrap"><span class="hh">H</span>ailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br><small>Space photos, Earth imagery and satellite models: NASA.</small></div></footer>
+</body>
+</html>
