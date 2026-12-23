@@ -1353,6 +1353,29 @@ for(const s of[now,count,goal])s.addEventListener("input",need);need()})();
 })();
 </script>
 
+<a class="cooked" href="index.html" hidden>I was cooking. <b>Take me home</b></a>
+<div class="cook" aria-live="polite" hidden><svg viewBox="0 0 120 110" width="150" aria-hidden="true"><path class="st" d="M42 34q-10-10 0-20M60 30q-10-12 0-24M78 34q-10-10 0-20" fill="none" stroke="#EEF3F2" stroke-width="5" stroke-linecap="round"/><path d="M22 50h70l-6 42q-1 8-10 8H38q-9 0-10-8z" fill="#0F8B8D"/><rect x="16" y="44" width="82" height="11" rx="5.5" fill="#FF6B4A"/><path d="M93 62q20 0 14 14t-18 10" fill="none" stroke="#0F8B8D" stroke-width="7" stroke-linecap="round"/></svg><p>Let them cook.</p><p class="sh">Shish!</p></div>
+<style>
+.cooked{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;white-space:nowrap;padding:12px 18px;border-radius:99px;background:rgba(16,34,46,.82);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#EEF3F2;font-size:14px;text-decoration:none;opacity:1;transition:opacity .25s,transform .25s cubic-bezier(.23,1,.32,1)}
+.cooked b{color:#FF6B4A}
+.cooked.off{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+.cooked:active{transform:translateX(-50%) scale(.97)}
+.cook{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(7,13,20,.95);color:#EEF3F2;animation:cin .2s ease-out}
+.cook[hidden]{display:none}
+.cook p{margin:8px 0 0;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.cook .sh{color:#FF6B4A;font-style:italic;animation:pop .45s .3s cubic-bezier(.23,1,.32,1) both}
+.cook .st{animation:steam .9s ease-in-out infinite alternate}
+@keyframes cin{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes steam{from{transform:translateY(4px);opacity:.4}to{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cook .sh,.cook .st{animation:none}}
+</style>
+<script>
+(function(){var b=document.querySelector('.cooked');b.hidden=false;
+function f(){b.classList.toggle('off',scrollY<innerHeight*.8)}addEventListener('scroll',f,{passive:true});f();
+var c=document.querySelector('.cook');
+b.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();c.hidden=false;setTimeout(function(){location.href=b.href},1400)});
+addEventListener('pageshow',function(){c.hidden=true})})();
+</script>
+
 <footer><div class="wrap"><span class="hh">H</span>ailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br><small>Space photos, Earth imagery and satellite models: NASA.</small></div></footer>
 </body>
 </html>
