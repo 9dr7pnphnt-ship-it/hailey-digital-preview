@@ -126,6 +126,9 @@ section.pad{padding:96px 0}
 .cards svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .cards h3{font-size:1.3rem;margin-bottom:6px}
 .cards p{margin:0;color:var(--soft)}
+.cards li{position:relative;transition:transform 180ms var(--out),border-color 180ms}.cards li:active{transform:scale(.98)}
+.cards a.more{display:inline-block;margin-top:14px;color:#4fd0d2;font-weight:700;text-decoration:none}.cards a.more::after{content:"";position:absolute;inset:0;border-radius:18px}
+@media(hover:hover) and (pointer:fine){.cards li:hover{transform:translateY(-3px);border-color:#4fd0d2}}
 .steps{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;border-top:2px solid var(--teal);padding-top:16px}
 .steps li::before{content:counter(s);font:800 2.4rem ui-rounded,sans-serif;color:var(--coral)}
@@ -195,14 +198,14 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 
 <section class="pad" id="services"><div class="wrap"><h2>What we do.</h2>
 <ul class="cards">
-<li><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M3 12h26M8 9h.1M12 9h.1"/></svg><h3>Websites</h3><p>Fresh build or a glow-up. Quick and sharp on a phone.</p></li>
-<li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 4v24M4 16h24M8 8l16 16"/></svg><h3>Rebranding</h3><p>A new logo, colours and a vibe people remember.</p></li>
-<li><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="5"/><path d="M13 12l8 4-8 4z"/></svg><h3>Advertising videos</h3><p>Short, punchy videos that stop the scroll.</p></li>
-<li><svg viewBox="0 0 32 32"><path d="M6 11h20l-2 17H8zM11 11V9a5 5 0 0 1 10 0v2"/></svg><h3>Online stores</h3><p>Show your stuff. Take orders while you sleep.</p></li>
-<li><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6M22 3v6M11 20l4 4 7-7"/></svg><h3>Bookings</h3><p>They pick a time. It lands on your WhatsApp.</p></li>
-<li><svg viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7M24 3v7h-7"/></svg><h3>Monthly care</h3><p>We keep it fresh. You get on with your thing.</p></li>
+<li><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M3 12h26M8 9h.1M12 9h.1"/></svg><h3>Websites</h3><p>Fresh build or a glow-up. Quick and sharp on a phone.</p><a class="more" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener">See one we built <span aria-hidden="true">&#8594;</span></a></li>
+<li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 4v24M4 16h24M8 8l16 16"/></svg><h3>Rebranding</h3><p>A new logo, colours and a vibe people remember.</p><a class="more" href="lab.html#brand">Try your brand <span aria-hidden="true">&#8594;</span></a></li>
+<li><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="5"/><path d="M13 12l8 4-8 4z"/></svg><h3>Advertising videos</h3><p>Short, punchy videos that stop the scroll.</p><a class="more" href="lab.html#video">Watch one <span aria-hidden="true">&#8594;</span></a></li>
+<li><svg viewBox="0 0 32 32"><path d="M6 11h20l-2 17H8zM11 11V9a5 5 0 0 1 10 0v2"/></svg><h3>Online stores</h3><p>Show your stuff. Take orders while you sleep.</p><a class="more" href="lab.html#shop">Try the shop <span aria-hidden="true">&#8594;</span></a></li>
+<li><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4"/><path d="M4 13h24M10 3v6M22 3v6M11 20l4 4 7-7"/></svg><h3>Bookings</h3><p>They pick a time. It lands on your WhatsApp.</p><a class="more" href="lab.html#book">Pick a time <span aria-hidden="true">&#8594;</span></a></li>
+<li><svg viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7M24 3v7h-7"/></svg><h3>Monthly care</h3><p>We keep it fresh. You get on with your thing.</p><a class="more" href="lab.html#care">See the packages <span aria-hidden="true">&#8594;</span></a></li>
 </ul></div></section>
-<section class="pad" id="work"><div class="wrap"><h2>Peep the Lab.</h2><div class="peek"><a href="lab.html" aria-label="Plumb Africa in the Lab"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="Plumb Africa website" loading="lazy" decoding="async"></picture></a><a href="lab.html" aria-label="Mesty Olive Oil in the Lab"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><a href="lab.html" aria-label="D-Infotech in the Lab"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="D-Infotech website" loading="lazy" decoding="async"></picture></a></div><a class="btn" href="lab.html">Jump into the Lab &#8594;</a></div></section>
+<section class="pad" id="work"><div class="wrap"><h2>Projects we've done.</h2><div class="peek"><a href="lab.html" aria-label="Plumb Africa in the Lab"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="Plumb Africa website" loading="lazy" decoding="async"></picture></a><a href="lab.html" aria-label="Mesty Olive Oil in the Lab"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><a href="lab.html" aria-label="D-Infotech in the Lab"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="D-Infotech website" loading="lazy" decoding="async"></picture></a></div><a class="btn" href="lab.html">Jump into the Lab &#8594;</a></div></section>
 <section class="pad" id="how"><div class="wrap"><h2>Easy as that.</h2>
 <ol class="steps">
 <li><h3>Hit us up</h3><p>Drop a WhatsApp or ask us to pop in.</p></li>
@@ -844,12 +847,86 @@ const ROWS=[
 ["I want this","Ek soek dit","Ngiyakufuna lokhu","Ndiyayifuna le","Ke nyaka se","Ke batla se","Ke batla sena"],
 ["Got an idea? Let's cook.","Het jy 'n idee? Kom ons kook.","Unombono? Asiwuphehle.","Unombono? Masiwupheke.","O na le kgopolo? A re e apeeng.","O na le kakanyo? A re e apayeng.","O na le mohopolo? Ha re o phehe."],
 ["Send us a voice note, a screenshot or a napkin sketch. We'll take it from there.","Stuur 'n stemboodskap, skermskoot of 'n skets op 'n servet. Ons vat dit van daar af.","Sithumelele i-voice note, i-screenshot noma umdwebo ephepheni. Thina sizoqhubeka lapho.","Sithumelele i-voice note, i-screenshot okanye umzobo ephepheni. Siza kuqhuba apho.","Re romele molaetša wa lentšu, seswantšho sa sekirini goba sketšhe. Re tla tšwela pele go tloga fao.","Re romelele molaetsa wa lentswe, setshwantsho sa sekerini kgotsa setshwantsho se se thadilweng. Re tla tswelela go tswa foo.","Re romelle molaetsa wa lentswe, setshwantsho sa skrine kapa setshwantsho se takilweng. Re tla tswela pele ho tloha moo."],
-["WhatsApp us","WhatsApp ons","Sithumelele ku-WhatsApp","Sithumelele ku-WhatsApp","Re WhatsApp","Re WhatsApp","Re WhatsApp"]];
+["WhatsApp us","WhatsApp ons","Sithumelele ku-WhatsApp","Sithumelele ku-WhatsApp","Re WhatsApp","Re WhatsApp","Re WhatsApp"],
+["Projects we've done.", "Projekte wat ons gedoen het.", "Imisebenzi esiyenzile.", "Imisebenzi esiyenzileyo.", "Diprojeke tšeo re di dirilego.", "Diporojeke tse re di dirileng.", "Merero eo re e entseng."],
+["Real ones. Tap in and have a scroll.", "Regte werk. Tik en blaai 'n bietjie.", "Ezangempela. Thepha ubuke.", "Ezokwenene. Cofa ujonge.", "Ke tša nnete. Kgotla o lebelele.", "Ke tsa mmatota. Tobetsa o lebe.", "Ke tsa nnete. Tobetsa o shebe."],
+["For home and interior shops.", "Vir huis- en binneversieringswinkels.", "Ezitolo zempahla yasekhaya nezomhlobiso.", "Ezeevenkile zempahla yasekhaya nezohombiso.", "Ya mabenkele a tša ka gae le mekgabišo.", "Ya mabenkele a tsa ntlo le mekgabiso.", "Bakeng sa mabenkele a thepa ya lapeng le mekgabiso."],
+["Your customer snaps their room and drops your furniture in. We can put this on your site.", "Jou kliënt neem 'n foto van hul kamer en sit jou meubels daarin. Ons kan dit op jou werf sit.", "Ikhasimende lithatha isithombe segumbi lalo bese lifaka ifenisha yakho. Singakufaka lokhu kuwebhusayithi yakho.", "Umthengi uthatha ifoto yegumbi lakhe aze afake ifenitshala yakho. Singayifaka le nto kwiwebhusayithi yakho.", "Moreki o tšea seswantšho sa phapoši ya gagwe gomme a tsenya fenitšha ya gago. Re ka bea se wepesaeteng ya gago.", "Moreki o tsaya setshwantsho sa phaposi ya gagwe mme a tsenya fenitšhara ya gago. Re ka baya seno mo webosaeteng ya gago.", "Moreki o nka setshwantsho sa phaposi ya hae ebe o kenya fenitjhara ya hao. Re ka kenya sena webosaeteng ya hao."],
+["Then we look after you.", "Dan sorg ons vir jou.", "Bese siyakunakekela.", "Emva koko siyakunyamekela.", "Ke moka re a go hlokomela.", "Morago re a go tlhokomela.", "Jwale re a o hlokomela."],
+["This could be your brand.", "Dit kan jou handelsmerk wees.", "Le ingaba ibrendi yakho.", "Le inokuba yibrendi yakho.", "Se e ka ba brente ya gago.", "E e ka nna boranta ya gago.", "Ena e ka ba boranta ya hao."],
+["Type your business name, pick a vibe and watch it dress up.", "Tik jou besigheid se naam, kies 'n styl en kyk hoe dit aantrek.", "Bhala igama lebhizinisi lakho, khetha isitayela ubone liguquka.", "Chwetheza igama leshishini lakho, khetha isimbo ubone litshintsha.", "Ngwala leina la kgwebo ya gago, kgetha setaele o bone se apara.", "Kwala leina la kgwebo ya gago, tlhopha setaele o bone se apara.", "Ngola lebitso la kgwebo ya hao, kgetha setaele o bone se apara."],
+["Your business name", "Jou besigheid se naam", "Igama lebhizinisi lakho", "Igama leshishini lakho", "Leina la kgwebo ya gago", "Leina la kgwebo ya gago", "Lebitso la kgwebo ya hao"],
+["Fresh", "Vars", "Kusha", "Ntsha", "Bofsa", "Bošwa", "Botjha"],
+["Bold", "Waaghalsig", "Kunesibindi", "Kunesibindi", "Sebete", "Bopelokgale", "Sebete"],
+["Classic", "Klassiek", "Kwakudala", "Yakudala", "Ya kgale", "Ya bogologolo", "Ya kgale"],
+["Playful", "Speels", "Kuyadlala", "Iyadlala", "Ya go raloka", "Ya go tshameka", "Ya ho bapala"],
+["Make it mine", "Maak dit myne", "Kwenze kube ngokwami", "Yenze ibe yeyam", "E dire ya ka", "E dire ya me", "E etse ya ka"],
+["Videos that stop the scroll.", "Video's wat mense laat stop.", "Amavidiyo enza umuntu ame abuke.", "Iividiyo ezenza umntu eme abukele.", "Dibidio tše di swarago mahlo.", "Dibidio tse di ngokang matlho.", "Divideo tse hohelang mahlo."],
+["A quick puppy ad we drew for a made-up dog food, captions and all.", "'n Vinnige hondjie-advertensie wat ons vir versonne hondekos geteken het, met onderskrifte.", "Isikhangiso esifushane sombundlu esisidwebele ukudla kwezinja okungekho, sinamagama.", "Intengiso emfutshane yenjana esiyizobele ukutya kwezinja okungekhoyo, inamagama.", "Papatšo ye kopana ya mpšanyana yeo re e thadilego ya dijo tša dimpša tša go itlhamela, e na le mantšu.", "Papatso e khutshwane ya ntšwanyana e re e thadileng ya dijo tsa dintšwa tsa go itlhamela, e na le mafoko.", "Papatso e kgutshwane ya ntjanyana eo re e takileng ya dijo tsa dintja tsa boiqapelo, e na le mantswe."],
+["I want a video", "Ek wil 'n video hê", "Ngifuna ividiyo", "Ndifuna ividiyo", "Ke nyaka bidio", "Ke batla bidio", "Ke batla video"],
+["Your online store.", "Jou aanlyn winkel.", "Isitolo sakho esiku-inthanethi.", "Ivenkile yakho ye-intanethi.", "Lebenkele la gago la inthanete.", "Lebenkele la gago la inthanete.", "Lebenkele la hao la inthanete."],
+["Add a few things and check out. It's a demo, so nothing gets sold.", "Voeg 'n paar goed by en betaal. Dis net 'n demo, so niks word verkoop nie.", "Faka izinto ezimbalwa bese ukhokha. Yidemo nje, akukho okudayiswayo.", "Faka izinto ezimbalwa uze uhlawule. Yidemo nje, akukho nto ithengiswayo.", "Tsenya dilo tše sego kae o lefe. Ke pontšho fela, ga go se rekišwago.", "Tsenya dilo di se kae o duele. Ke pontsho fela, ga go sepe se se rekisiwang.", "Kenya dintho tse seng kae o lefe. Ke pontsho feela, ha ho letho le rekiswang."],
+["Mug", "Beker", "Inkomishi", "Imagi", "Komiki", "Kopi", "Komoki"],
+["Candle", "Kers", "Ikhandlela", "Ikhandlela", "Kerese", "Kerese", "Kerese"],
+["Cushion", "Kussing", "Ikhushini", "Ikhushini", "Mosamelo", "Mosamo", "Mosamo"],
+["Pot plant", "Potplant", "Isitshalo sasembizeni", "Isityalo esisembizeni", "Sebjalo sa ka pitšeng", "Semela sa mo pitseng", "Semela sa pitsa"],
+["Add to cart", "Sit in mandjie", "Faka enqoleni", "Faka enqwelweni", "Tsenya ka koloing", "Tsenya mo koloing", "Kenya koloing"],
+["Your cart (", "Jou mandjie (", "Inqola yakho (", "Inqwelo yakho (", "Koloi ya gago (", "Koloi ya gago (", "Koloi ya hao ("],
+["Your cart is empty.", "Jou mandjie is leeg.", "Inqola yakho ayinalutho.", "Inqwelo yakho ayinanto.", "Koloi ya gago ga e na selo.", "Koloi ya gago ga e na sepe.", "Koloi ya hao ha e na letho."],
+["Check out", "Betaal", "Khokha", "Hlawula", "Lefa", "Duela", "Lefa"],
+["Sorted! In a real shop the order lands on your WhatsApp and the money in your account.", "Klaar! In 'n regte winkel land die bestelling op jou WhatsApp en die geld in jou rekening.", "Kulungile! Esitolo sangempela i-oda lifika ku-WhatsApp yakho nemali ingene ku-akhawunti yakho.", "Kulungile! Kwivenkile yokwenene iodolo ifika ku-WhatsApp yakho nemali ingene kwiakhawunti yakho.", "Go lokile! Lebenkeleng la nnete oda e fihla go WhatsApp ya gago gomme tšhelete ya tsena akhaontong ya gago.", "Go siame! Mo lebenkeleng la mmatota oda e goroga mo WhatsApp ya gago mme madi a tsena mo akhaontong ya gago.", "Ho lokile! Lebenkeleng la nnete oda e fihla ho WhatsApp ya hao mme tjhelete e kene akhaonteng ya hao."],
+["Room maker.", "Kamerbeplanner.", "Umklami wegumbi.", "Umyili wegumbi.", "Modiri wa phapoši.", "Modiri wa phaposi.", "Moetsi wa phaposi."],
+["A simple planner for interior designers. Size the room, drag the furniture, send the layout.", "'n Eenvoudige beplanner vir binneversierders. Stel die kamer se grootte, sleep die meubels, stuur die uitleg.", "Ithuluzi elilula labaklami bangaphakathi. Lungisa usayizi wegumbi, hudula ifenisha, uthumele uhlelo.", "Isixhobo esilula sabayili bangaphakathi. Lungisa ubungakanani begumbi, tsala ifenitshala, uthumele uyilo.", "Sedirišwa se bonolo sa baakanyetši ba ka gare. Beakanya bogolo bja phapoši, goga fenitšha, romela peakanyo.", "Sediriswa se se motlhofo sa badiri ba ka fa teng. Baakanya bogolo jwa phaposi, goga fenitšhara, romela thulaganyo.", "Sesebediswa se bonolo sa baqapi ba ka hare. Lokisa boholo ba phaposi, hula fenitjhara, romela moralo."],
+["Width", "Breedte", "Ububanzi", "Ububanzi", "Bophara", "Bophara", "Bophara"],
+["Length", "Lengte", "Ubude", "Ubude", "Botelele", "Boleele", "Bolelele"],
+["Add", "Voeg by", "Faka", "Yongeza", "Oketša", "Oketsa", "Eketsa"],
+["Bed", "Bed", "Umbhede", "Ibhedi", "Mpete", "Bolao", "Bethe"],
+["Table", "Tafel", "Itafula", "Itafile", "Tafola", "Tafole", "Tafole"],
+["Chair", "Stoel", "Isihlalo", "Isitulo", "Setulo", "Setilo", "Setulo"],
+["Cupboard", "Kas", "Ikhabethe", "Ikhabhathi", "Khabote", "Khabote", "Khaboto"],
+["Floor", "Vloer", "Phansi", "Umgangatho", "Lebato", "Bodilo", "Mokato"],
+["Turn piece", "Draai stuk", "Phendula into", "Jika into", "Retolla selo", "Retolola selo", "Reteletsa ntho"],
+["Remove piece", "Haal stuk uit", "Susa into", "Susa into", "Tloša selo", "Tlosa selo", "Tlosa ntho"],
+["Send my layout", "Stuur my uitleg", "Thumela uhlelo lwami", "Thumela uyilo lwam", "Romela peakanyo ya ka", "Romela thulaganyo ya me", "Romela moralo wa ka"],
+["We look after you.", "Ons sorg vir jou.", "Siyakunakekela.", "Siyakunyamekela.", "Re a go hlokomela.", "Re a go tlhokomela.", "Re a o hlokomela."],
+["Pick how much you want us to do. Month to month, stop any time.", "Kies hoeveel ons moet doen. Maand tot maand, stop enige tyd.", "Khetha ukuthi sifuna senze okungakanani. Inyanga ngenyanga, yeka noma nini.", "Khetha ukuba senze kangakanani. Inyanga ngenyanga, yeka nanini.", "Kgetha gore re dire go le kae. Kgwedi ka kgwedi, emiša nako efe goba efe.", "Tlhopha gore re dire go le kae. Kgwedi ka kgwedi, emisa nako nngwe le nngwe.", "Kgetha hore re etse hakae. Kgwedi le kgwedi, emisa neng kapa neng."],
+["Basic", "Basies", "Isiyisekelo", "Esisiseko", "Ya motheo", "Ya motheo", "Ya motheo"],
+["Mid", "Middel", "Esiphakathi", "Esiphakathi", "Ya magareng", "Ya magareng", "Ya mahareng"],
+["Elite", "Elite", "Esiphezulu", "Esiphezulu", "Ya godimo", "Ya maemo", "Ya maemo"],
+["Keeps the lights on.", "Hou die ligte aan.", "Sigcina izibani zikhanya.", "Sigcina izibane zikhanya.", "E boloka mabone a tuka.", "E boloka mabone a tuka.", "E boloka mabone a tuka."],
+["For a business that keeps moving.", "Vir 'n besigheid wat aanhou beweeg.", "Sebhizinisi eliqhubekayo.", "Seshishini eliqhubekayo.", "Ya kgwebo yeo e tšwelago pele.", "Ya kgwebo e e tswelelang.", "Bakeng sa kgwebo e tswelang pele."],
+["We're basically your team.", "Ons is eintlik jou span.", "Sesiyithimba lakho.", "Siliqela lakho ngokwenene.", "Re bjalo ka sehlopha sa gago.", "Re jaaka setlhopha sa gago.", "Re jwalo ka sehlopha sa hao."],
+["a month", "per maand", "ngenyanga", "ngenyanga", "ka kgwedi", "ka kgwedi", "ka kgwedi"],
+["Updates and security checks", "Opdaterings en sekuriteitstoetse", "Izibuyekezo nokuhlola ukuphepha", "Uhlaziyo nokuhlolwa kokhuseleko", "Dimpshafatšo le ditlhahlobo tša tšhireletšo", "Dintšhwafatso le ditlhatlhobo tsa polokesego", "Dintjhafatso le ditlhahlobo tsa tshireletso"],
+["Weekly backups", "Weeklikse rugsteun", "Amakhophi ayisipele amasonto onke", "Iikopi zogcino zeveki nganye", "Dikhophi tša beke ye nngwe le ye nngwe", "Dikhopi tsa beke le beke", "Dikhopi tsa beke le beke"],
+["Contact form checks", "Kontakvorm getoets", "Ukuhlola ifomu lokuxhumana", "Ukuhlolwa kwefomu yoqhagamshelwano", "Tlhahlobo ya foromo ya kgokagano", "Tlhatlhobo ya foromo ya kgolagano", "Tlhahlobo ya foromo ya puisano"],
+["1 hour of changes a month", "1 uur se veranderinge per maand", "Ihora 1 lezinguquko ngenyanga", "Iyure e-1 yeenguqu ngenyanga", "Iri e 1 ya diphetogo ka kgwedi", "Ura e le 1 ya diphetogo ka kgwedi", "Hora e le 1 ya diphetoho ka kgwedi"],
+["Everything in Basic", "Alles in Basies", "Konke okukuSiyisekelo", "Yonke into ekwiSiseko", "Tšohle tša Motheo", "Tsotlhe tsa Motheo", "Tsohle tsa Motheo"],
+["3 hours of changes a month", "3 ure se veranderinge per maand", "Amahora 3 ezinguquko ngenyanga", "Iiyure ezi-3 zeenguqu ngenyanga", "Diiri tše 3 tša diphetogo ka kgwedi", "Diura di le 3 tsa diphetogo ka kgwedi", "Dihora tse 3 tsa diphetoho ka kgwedi"],
+["Monthly visitor report", "Maandelikse besoekersverslag", "Umbiko wezivakashi wanyanga zonke", "Ingxelo yabatyeleli yanyanga nganye", "Pego ya baeti ya kgwedi le kgwedi", "Pego ya baeti ya kgwedi le kgwedi", "Tlaleho ya baeti ya kgwedi le kgwedi"],
+["Google listing kept fresh", "Google-inskrywing op datum gehou", "Uhlu lwakho lwe-Google lugcinwa lulusha", "Uluhlu lwakho lwe-Google lugcinwa lutsha", "Lenaneo la Google le bolokwa le le leswa", "Lenaane la Google le bolokwa le le šwa", "Lenane la Google le bolokwa le le letjha"],
+["Everything in Mid", "Alles in Middel", "Konke okukuSiphakathi", "Yonke into ekwiSiphakathi", "Tšohle tša Magareng", "Tsotlhe tsa Magareng", "Tsohle tsa Mahareng"],
+["8 hours of changes a month", "8 ure se veranderinge per maand", "Amahora 8 ezinguquko ngenyanga", "Iiyure ezi-8 zeenguqu ngenyanga", "Diiri tše 8 tša diphetogo ka kgwedi", "Diura di le 8 tsa diphetogo ka kgwedi", "Dihora tse 8 tsa diphetoho ka kgwedi"],
+["2 short social videos a month", "2 kort sosiale video's per maand", "Amavidiyo amafushane ezinkundla amabili ngenyanga", "Iividiyo ezimfutshane zeentlalo ezimbini ngenyanga", "Dibidio tše pedi tše kopana tša setšhaba ka kgwedi", "Dibidio di le pedi tse dikhutshwane tsa setšhaba ka kgwedi", "Divideo tse pedi tse kgutshwane tsa setjhaba ka kgwedi"],
+["Same day help, monthly sit-down", "Hulp dieselfde dag, maandelikse kuier", "Usizo ngalona lolo suku, nomhlangano wanyanga zonke", "Uncedo ngaloo mini, nentlanganiso yanyanga nganye", "Thušo ka letšatši leo, kopano ya kgwedi le kgwedi", "Thuso ka letsatsi leo, kopano ya kgwedi le kgwedi", "Thuso ka letsatsi leo, kopano ya kgwedi le kgwedi"],
+["Book now", "Bespreek nou", "Bhukha manje", "Bhukisha ngoku", "Beeletša bjale", "Beeletsa jaanong", "Beheletsa jwale"],
+["WhatsApp now", "WhatsApp nou", "Thumela i-WhatsApp manje", "Thumela i-WhatsApp ngoku", "WhatsApp bjale", "WhatsApp jaanong", "WhatsApp jwale"],
+["Let's sit down.", "Kom ons gaan sit.", "Asihlale phansi.", "Masihlale phantsi.", "A re duleng fase.", "A re nneng fa fatshe.", "Ha re duleng fatshe."],
+["Pick a day and a time that suits you. We'll confirm on WhatsApp.", "Kies 'n dag en tyd wat jou pas. Ons bevestig op WhatsApp.", "Khetha usuku nesikhathi esikufanelayo. Sizoqinisekisa ku-WhatsApp.", "Khetha umhla nexesha elikufaneleyo. Siza kuqinisekisa ku-WhatsApp.", "Kgetha letšatši le nako tše di go swanetšego. Re tla tiišetša ka WhatsApp.", "Tlhopha letsatsi le nako e e go siametseng. Re tla netefatsa mo WhatsApp.", "Kgetha letsatsi le nako e o loketseng. Re tla netefatsa ho WhatsApp."],
+["Times", "Tye", "Izikhathi", "Amaxesha", "Dinako", "Dinako", "Dinako"],
+["Pick a day and a time.", "Kies 'n dag en tyd.", "Khetha usuku nesikhathi.", "Khetha umhla nexesha.", "Kgetha letšatši le nako.", "Tlhopha letsatsi le nako.", "Kgetha letsatsi le nako."],
+["Book it on WhatsApp", "Bespreek op WhatsApp", "Bhukha ku-WhatsApp", "Bhukisha ku-WhatsApp", "Beeletša ka WhatsApp", "Beeletsa ka WhatsApp", "Beheletsa ka WhatsApp"],
+["See one we built", "Sien een wat ons gebou het", "Bona eyodwa esiyakhile", "Bona enye esiyakhileyo", "Bona ye nngwe ye re e agilego", "Bona e nngwe e re e agileng", "Bona e nngwe eo re e hahileng"],
+["Try your brand", "Probeer jou handelsmerk", "Zama ibrendi yakho", "Zama ibrendi yakho", "Leka brente ya gago", "Leka boranta ya gago", "Leka boranta ya hao"],
+["Watch one", "Kyk een", "Bukela eyodwa", "Bukela enye", "Bogela ye nngwe", "Lebelela e nngwe", "Shebella e nngwe"],
+["Try the shop", "Probeer die winkel", "Zama isitolo", "Zama ivenkile", "Leka lebenkele", "Leka lebenkele", "Leka lebenkele"],
+["Pick a time", "Kies 'n tyd", "Khetha isikhathi", "Khetha ixesha", "Kgetha nako", "Tlhopha nako", "Kgetha nako"],
+["See the packages", "Sien die pakkette", "Bona amaphakheji", "Bona iipakethe", "Bona diphuthelwana", "Bona diphuthelwana", "Bona diphutheloana"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
 // remember every piece of text in its English form, then swap it
-const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang",nodes=[];
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox",nodes=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
 const select=document.getElementById("lang");

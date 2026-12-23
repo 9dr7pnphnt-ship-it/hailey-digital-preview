@@ -124,6 +124,9 @@ section.pad{padding:96px 0}
 .cards svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .cards h3{font-size:1.3rem;margin-bottom:6px}
 .cards p{margin:0;color:var(--soft)}
+.cards li{position:relative;transition:transform 180ms var(--out),border-color 180ms}.cards li:active{transform:scale(.98)}
+.cards a.more{display:inline-block;margin-top:14px;color:#4fd0d2;font-weight:700;text-decoration:none}.cards a.more::after{content:"";position:absolute;inset:0;border-radius:18px}
+@media(hover:hover) and (pointer:fine){.cards li:hover{transform:translateY(-3px);border-color:#4fd0d2}}
 .steps{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;border-top:2px solid var(--teal);padding-top:16px}
 .steps li::before{content:counter(s);font:800 2.4rem ui-rounded,sans-serif;color:var(--coral)}
@@ -237,6 +240,50 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .quote .btn{margin-top:auto;text-align:center}
 @media(max-width:760px){.ba{aspect-ratio:4/5}.ba .inner{font-size:3.4cqw;padding:4cqw}.new h4{font-size:3.6em}.new .bar span{display:none}.new svg{height:40%;right:4%}}
 @keyframes bub{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.toy.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.toy.one.center{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
+.panel input[type=text]{margin-top:6px}
+#brandbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;background:var(--bg-v);color:var(--fg);font-family:var(--font);transition:background-color 250ms}
+#brandbox[data-vibe=fresh]{--bg-v:#e7f3ea;--fg:#123c2c;--ac:#2f9e6b;--on:#fff;--font:ui-rounded,"SF Pro Rounded",sans-serif;--r:18px}
+#brandbox[data-vibe=bold]{--bg-v:#111;--fg:#fff;--ac:#d7ff3a;--on:#111;--font:Futura,"Century Gothic",sans-serif;--r:2px}
+#brandbox[data-vibe=classic]{--bg-v:#f4eddf;--fg:#2a1f17;--ac:#8c2f39;--on:#fff6e8;--font:Didot,Baskerville,Georgia,serif;--r:4px}
+#brandbox[data-vibe=playful]{--bg-v:#ffd9e8;--fg:#3b1352;--ac:#7b3ff2;--on:#fff;--font:"Arial Rounded MT Bold",ui-rounded,sans-serif;--r:30px}
+#brandbox>div{border-radius:var(--r);padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;overflow:hidden;box-shadow:0 8px 22px #0002}
+#brandbox b{font-size:1.3rem;line-height:1.1;overflow-wrap:anywhere}#brandbox small{opacity:.75;font-size:.75rem}
+.bi{width:54px;height:54px;border-radius:var(--r);background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:1.8rem;font-weight:800;font-style:normal}
+.m-card{background:#fff;color:#1b1b1b}.m-sign{background:var(--ac);color:var(--on)}.m-app{background:#0000000d}.m-bag{background:#c9a57b;color:#2a1a0a;position:relative}
+.m-bag i{width:44px;height:26px;border:4px solid #2a1a0a;border-bottom:0;border-radius:30px 30px 0 0}
+.phone{position:relative;width:min(320px,100%);aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#000;border:8px solid #05090c;box-shadow:0 20px 50px #0008}
+#ad{display:block;width:100%;height:100%}
+#adplay{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+#adplay.paused::after{content:"\25B6";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#000a;color:#fff;font-size:28px;display:grid;place-items:center}
+.adline{position:absolute;left:10px;right:10px;bottom:8px;height:3px;background:#fff5;border-radius:3px;overflow:hidden}.adline i{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.side{position:absolute;right:8px;bottom:90px;display:flex;flex-direction:column;gap:14px;text-align:center;font-size:1.6rem;color:#fff;text-shadow:0 1px 6px #0008;pointer-events:none}.side small{display:block;font-size:.65rem}
+.handle{position:absolute;left:14px;right:60px;bottom:18px;color:#fff;font-size:.78rem;text-shadow:0 1px 6px #000a;pointer-events:none}.handle b{display:block}
+.phone[data-app=insta] .side{bottom:70px}.phone[data-app=insta] .handle b::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);vertical-align:-4px;margin-right:6px}
+.phone[data-app=face]{aspect-ratio:9/16}.phone[data-app=face] .side{right:auto;left:14px;bottom:62px;flex-direction:row;font-size:1.1rem;gap:18px}.phone[data-app=face] .side small{display:inline;margin-left:4px}
+.goods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goods article{background:var(--bg);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.goods svg{width:80px;height:80px}.goods h4{margin:0;font-size:1rem}.goods span{color:var(--soft);font-size:.9rem}
+#cart{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-height:120px;align-content:start}
+#cart li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed rgba(159,182,189,.3);padding-bottom:7px}
+#cart li.none{color:var(--soft);border:0}#cart button{border:0;border-radius:50%;width:30px;height:30px;background:#ffffff1f;color:var(--light);cursor:pointer;font-size:1.1rem}
+.sum{font:800 1.7rem ui-rounded,sans-serif}.btn:disabled,.btn.off{opacity:.45;cursor:default}
+#thanks{margin:0;color:#7ee0a8}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.plan{background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.plan.best{border:2px solid var(--coral)}.plan h3{font-size:1.5rem}.plan p{margin:0;color:var(--soft)}
+.plan strong{font:800 2.4rem ui-rounded,sans-serif}.plan strong small{font-size:.9rem;font-weight:600;color:var(--soft)}
+.plan ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px;flex:1;align-content:start}.plan li{padding-left:22px;position:relative}.plan li::before{content:"\2713";position:absolute;left:0;color:#4fd0d2;font-weight:800}
+.plan .btn{text-align:center}
+.planbox{display:grid;place-items:center;padding:14px;min-height:380px}#plan{width:100%;max-height:520px;touch-action:none;font-family:inherit}#plan .item{cursor:move}#plan .item.sel rect,#plan .item.sel circle{stroke:#ff6b4a;stroke-width:.07}
+.calhead{display:flex;justify-content:space-between;align-items:center}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
+#cal button{aspect-ratio:1;border:0;border-radius:12px;background:#ffffff0f;color:var(--light);font:700 .95rem inherit;font-family:inherit;cursor:pointer;min-width:0;padding:0}
+#cal button:disabled{background:none;color:#ffffff3a;cursor:default}#cal button[aria-pressed=true]{background:var(--coral);color:#1a0904}
+#picked{margin:0;font-weight:700;font-size:1.15rem}
+@media(max-width:820px){.toy.one{grid-template-columns:minmax(0,1fr)}}
 .end{text-align:center}.end .lead{margin-inline:auto}
 .pop{opacity:0;transform:translateY(34px);transition:opacity 500ms var(--out),transform 600ms var(--out)}
 .pop.in{opacity:1;transform:none}
@@ -251,9 +298,9 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 </div>
 <div class="ticker" aria-hidden="true"><div><span>Spin it</span><b>&#10022;</b><span>Try it</span><b>&#10022;</b><span>Slide it</span><b>&#10022;</b><span>Build it</span><b>&#10022;</b><span>Lekker websites</span><b>&#10022;</b><span>Proudly South African</span><b>&#10022;</b><span>Spin it</span><b>&#10022;</b><span>Try it</span><b>&#10022;</b><span>Slide it</span><b>&#10022;</b><span>Build it</span><b>&#10022;</b><span>Lekker websites</span><b>&#10022;</b><span>Proudly South African</span><b>&#10022;</b></div></div>
 
-<section class="pad" id="builds"><div class="wrap"><h2>Stuff we've built.</h2>
-<p class="lead">Real ones. Tap in and have a scroll. The last one's a sample to show off a bit.</p>
-<div class="sites"><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Plumb Africa</h3><p>Plumbers, but make it space age.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" aria-label="Open the Plumb Africa website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Mesty Olive Oil</h3><p>That tin really pours.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" aria-label="Open the Mesty Olive Oil website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>D-Infotech</h3><p>Whole shop, live map, sorted.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" aria-label="Open the D-Infotech website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="sample.html" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-kwela-m.jpg"><img src="img/ex-kwela.jpg" alt="The Kwela website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>Sample design</em><h3>Kwela</h3><p>A made-up cooldrink. Spin it, pop it, swap flavours.</p></div><a class="open" href="sample.html" target="_blank" rel="noopener" aria-label="Open the Kwela website">Try it &#8599;</a></div></article></div></div></section>
+<section class="pad" id="builds"><div class="wrap"><h2>Projects we've done.</h2>
+<p class="lead">Real ones. Tap in and have a scroll.</p>
+<div class="sites"><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Plumb Africa</h3><p>Plumbers, but make it space age.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" aria-label="Open the Plumb Africa website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Mesty Olive Oil</h3><p>That tin really pours.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" aria-label="Open the Mesty Olive Oil website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>D-Infotech</h3><p>Whole shop, live map, sorted.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" aria-label="Open the D-Infotech website">Open it &#8599;</a></div></article></div></div></section>
 
 <section class="pad" id="toys"><div class="wrap"><h2>Toys for your site.</h2>
 <p class="lead">Little tools that get people tapping. Have a go, we can put any of these on yours.</p>
@@ -267,7 +314,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 
 <div class="toy pop">
 <div class="stagebox yours" id="yours"><img id="roombg" alt="" hidden><img id="thing" alt="The piece you picked, drag it into place" draggable="false"></div>
-<div class="panel"><div><h3>See it in your room</h3><p>Snap your own space, then drag the piece where you want it.</p></div>
+<div class="panel"><div><h3>See it in your room</h3><p>Your customer snaps their room and drops your furniture in. We can put this on your site.</p></div>
 <label class="btn pick">Use a photo of your room<input type="file" id="photo" accept="image/*"></label>
 <div class="row"><button type="button" class="piece" data-thing="couch" aria-pressed="true">Couch</button><button type="button" class="piece" data-thing="table" aria-pressed="false">Coffee table</button><button type="button" class="piece" data-thing="lamp" aria-pressed="false">Lamp</button><button type="button" class="piece" data-thing="plant" aria-pressed="false">Plant</button><button type="button" class="piece" data-thing="art" aria-pressed="false">Wall art</button></div>
 <div class="row"><button type="button" class="swatch" data-cloth="#2f6f73" style="background:#2f6f73" aria-label="Teal couch" aria-pressed="true"></button><button type="button" class="swatch" data-cloth="#d9a441" style="background:#d9a441" aria-label="Mustard couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#b85c4a" style="background:#b85c4a" aria-label="Brick couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#4a4e57" style="background:#4a4e57" aria-label="Charcoal couch" aria-pressed="false"></button></div>
@@ -289,7 +336,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div class="panel quote"><span class="lbl">Your list (<b id="count">0</b>)</span><ul id="mylist"></ul><a class="btn" id="quote" href="https://wa.me/27794473865">Send it for a quote</a></div></div>
 </div></section>
 
-<section class="pad" id="store"><div class="wrap"><h2>A home store, for example.</h2>
+<section class="pad" id="store"><div class="wrap"><h2>For home and interior shops.</h2>
 <p class="lead">Let people try the whole lounge before they buy it.</p>
 <div class="toy pop">
 <div class="stagebox"><canvas id="room" role="img" aria-label="A small 3D living room you can turn and furnish"></canvas></div>
@@ -317,6 +364,54 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 </div></div>
 
 </div></section>
+
+<section class="pad" id="brand"><div class="wrap"><h2>This could be your brand.</h2>
+<p class="lead">Type your business name, pick a vibe and watch it dress up.</p>
+<div class="toy pop one">
+<div class="panel"><label class="lbl">Your business name<input type="text" id="bname" maxlength="18" placeholder="Your Brand" autocomplete="off"></label>
+<div class="row"><button type="button" class="pill" data-vibe-pick="fresh" aria-pressed="true">Fresh</button><button type="button" class="pill" data-vibe-pick="bold" aria-pressed="false">Bold</button><button type="button" class="pill" data-vibe-pick="classic" aria-pressed="false">Classic</button><button type="button" class="pill" data-vibe-pick="playful" aria-pressed="false">Playful</button></div>
+<a class="btn" id="brandsend" href="https://wa.me/27794473865?text=">Make it mine</a></div>
+<div id="brandbox" data-vibe="fresh"><div class="m-card"><span class="bi"></span><b class="bn"></b><small>Hillcrest · 079 000 0000</small></div>
+<div class="m-sign"><b class="bn"></b><small>open for business</small></div>
+<div class="m-app"><span class="bi"></span><small class="bn"></small></div>
+<div class="m-bag"><i></i><b class="bn"></b></div></div></div></div></section>
+
+<section class="pad" id="video"><div class="wrap"><h2>Videos that stop the scroll.</h2>
+<p class="lead">A quick puppy ad we drew for a made-up dog food, captions and all.</p>
+<div class="toy pop one center">
+<div class="phone" id="phone" data-app="tiktok"><canvas id="ad" role="img" aria-label="A short cartoon advert: a puppy gets its breakfast and finishes it"></canvas>
+<button type="button" id="adplay" aria-label="Pause the video"></button><div class="adline"><i id="adbar"></i></div>
+<div class="side" aria-hidden="true"><span>&#9829;<small>24.1k</small></span><span>&#128172;<small>312</small></span><span>&#10150;<small>Share</small></span></div>
+<div class="handle" aria-hidden="true"><b>@happypup</b><span>Breakfast, sorted. #puppytok #local</span></div></div>
+<div class="row"><button type="button" class="pill" data-app="tiktok" aria-pressed="true">TikTok</button><button type="button" class="pill" data-app="insta" aria-pressed="false">Instagram</button><button type="button" class="pill" data-app="face" aria-pressed="false">Facebook</button></div>
+<a class="btn" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%20would%20like%20a%20short%20advert%20video%20like%20the%20puppy%20one.">I want a video</a></div></div></section>
+
+<section class="pad" id="maker"><div class="wrap"><h2>Room maker.</h2>
+<p class="lead">A simple planner for interior designers. Size the room, drag the furniture, send the layout.</p>
+<div class="toy pop">
+<div class="stagebox planbox"><svg id="plan" role="img" aria-label="Floor plan of your room, seen from above"></svg></div>
+<div class="panel"><label class="lbl">Width <b id="wv"></b><input type="range" id="rw" min="2.5" max="7" step="0.1" value="4.5"></label>
+<label class="lbl">Length <b id="lv"></b><input type="range" id="rl" min="2.5" max="7" step="0.1" value="3.6"></label>
+<div><span class="lbl">Add</span><div class="row"><button type="button" class="pill" data-add="Couch">Couch</button><button type="button" class="pill" data-add="Bed">Bed</button><button type="button" class="pill" data-add="Table">Table</button><button type="button" class="pill" data-add="Chair">Chair</button><button type="button" class="pill" data-add="Cupboard">Cupboard</button><button type="button" class="pill" data-add="Rug">Rug</button><button type="button" class="pill" data-add="Plant">Plant</button></div></div>
+<div><span class="lbl">Floor</span><div class="row"><button type="button" class="swatch" data-floor="#c79a6b" style="background:#c79a6b" aria-label="Oak floor" aria-pressed="true"></button><button type="button" class="swatch" data-floor="#7a5336" style="background:#7a5336" aria-label="Walnut floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#c9c6c0" style="background:#c9c6c0" aria-label="Concrete floor" aria-pressed="false"></button><button type="button" class="swatch" data-floor="#e9e4da" style="background:#e9e4da" aria-label="Cream tile floor" aria-pressed="false"></button></div></div>
+<div class="row"><button type="button" class="pill" id="spinit">Turn piece</button><button type="button" class="pill" id="binit">Remove piece</button></div>
+<a class="btn" id="plansend" href="https://wa.me/27794473865">Send my layout</a></div></div></div></section>
+
+<section class="pad" id="shop"><div class="wrap"><h2>Your online store.</h2>
+<p class="lead">Add a few things and check out. It's a demo, so nothing gets sold.</p>
+<div class="toy pop">
+<div class="panel"><div class="goods"><article><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="24" width="36" height="40" rx="8" fill="#ff6b4a"/><path d="M54 32h6a10 10 0 0 1 0 22h-6" fill="none" stroke="#ff6b4a" stroke-width="6"/></svg><h4>Mug</h4><span>R 120</span><button type="button" class="pill" data-buy="Mug" data-price="120">Add to cart</button></article><article><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="24" y="34" width="32" height="34" rx="6" fill="#e9dcc4"/><path d="M40 12c10 12 8 20 0 20s-10-8 0-20z" fill="#ffc34a"/></svg><h4>Candle</h4><span>R 95</span><button type="button" class="pill" data-buy="Candle" data-price="95">Add to cart</button></article><article><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="16" width="56" height="52" rx="18" fill="#2f6f73"/><path d="M22 28l36 30M58 28L22 58" stroke="#fff3" stroke-width="4"/></svg><h4>Cushion</h4><span>R 260</span><button type="button" class="pill" data-buy="Cushion" data-price="260">Add to cart</button></article><article><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M24 46h32l-6 26H30z" fill="#d9825b"/><circle cx="40" cy="30" r="17" fill="#3c9460"/><circle cx="27" cy="38" r="10" fill="#2f7d4f"/><circle cx="54" cy="37" r="11" fill="#2f7d4f"/></svg><h4>Pot plant</h4><span>R 150</span><button type="button" class="pill" data-buy="Pot plant" data-price="150">Add to cart</button></article></div></div>
+<div class="panel quote"><span class="lbl">Your cart (<b id="cartn">0</b>)</span><ul id="cart"></ul><div class="till"><span id="cartsum" class="sum">R 0</span><button type="button" class="btn" id="checkout" disabled>Check out</button></div><p id="thanks" hidden>Sorted! In a real shop the order lands on your WhatsApp and the money in your account.</p></div></div></div></section>
+
+<section class="pad" id="care"><div class="wrap"><h2>We look after you.</h2>
+<p class="lead">Pick how much you want us to do. Month to month, stop any time.</p>
+<div class="plans"><article class="plan"><h3>Basic</h3><p>Keeps the lights on.</p><strong>R 499<small> a month</small></strong><ul><li>Updates and security checks</li><li>Weekly backups</li><li>Contact form checks</li><li>1 hour of changes a month</li></ul><a class="btn" href="#book" data-plan="Basic">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Basic%20care%20package%20%28R499%20a%20month%29.">WhatsApp now</a></article><article class="plan best"><h3>Mid</h3><p>For a business that keeps moving.</p><strong>R 999<small> a month</small></strong><ul><li>Everything in Basic</li><li>3 hours of changes a month</li><li>Monthly visitor report</li><li>Google listing kept fresh</li></ul><a class="btn" href="#book" data-plan="Mid">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Mid%20care%20package%20%28R999%20a%20month%29.">WhatsApp now</a></article><article class="plan"><h3>Elite</h3><p>We're basically your team.</p><strong>R 2 499<small> a month</small></strong><ul><li>Everything in Mid</li><li>8 hours of changes a month</li><li>2 short social videos a month</li><li>Same day help, monthly sit-down</li></ul><a class="btn" href="#book" data-plan="Elite">Book now</a><a class="btn ghost" href="https://wa.me/27794473865?text=Hi%20Hailey%20Digital%2C%20I%27m%20keen%20on%20the%20Elite%20care%20package%20%28R2%20499%20a%20month%29.">WhatsApp now</a></article></div></div></section>
+
+<section class="pad" id="book"><div class="wrap"><h2>Let's sit down.</h2>
+<p class="lead">Pick a day and a time that suits you. We'll confirm on WhatsApp.</p>
+<div class="toy pop">
+<div class="panel"><div class="calhead"><button type="button" class="pill" id="prev" aria-label="Month before">&#8249;</button><b id="month"></b><button type="button" class="pill" id="next" aria-label="Next month">&#8250;</button></div><div id="cal"></div></div>
+<div class="panel quote"><span class="lbl">Times</span><div class="row" id="times"></div><p id="picked" aria-live="polite"></p><a class="btn" id="booksend" href="https://wa.me/27794473865?text=">Book it on WhatsApp</a></div></div></div></section>
 
 <section class="pad end"><div class="wrap"><h2>Got an idea? Let's cook.</h2>
 <p class="lead">Send us a voice note, a screenshot or a napkin sketch. We'll take it from there.</p>
@@ -437,12 +532,86 @@ const ROWS=[
 ["I want this","Ek soek dit","Ngiyakufuna lokhu","Ndiyayifuna le","Ke nyaka se","Ke batla se","Ke batla sena"],
 ["Got an idea? Let's cook.","Het jy 'n idee? Kom ons kook.","Unombono? Asiwuphehle.","Unombono? Masiwupheke.","O na le kgopolo? A re e apeeng.","O na le kakanyo? A re e apayeng.","O na le mohopolo? Ha re o phehe."],
 ["Send us a voice note, a screenshot or a napkin sketch. We'll take it from there.","Stuur 'n stemboodskap, skermskoot of 'n skets op 'n servet. Ons vat dit van daar af.","Sithumelele i-voice note, i-screenshot noma umdwebo ephepheni. Thina sizoqhubeka lapho.","Sithumelele i-voice note, i-screenshot okanye umzobo ephepheni. Siza kuqhuba apho.","Re romele molaetša wa lentšu, seswantšho sa sekirini goba sketšhe. Re tla tšwela pele go tloga fao.","Re romelele molaetsa wa lentswe, setshwantsho sa sekerini kgotsa setshwantsho se se thadilweng. Re tla tswelela go tswa foo.","Re romelle molaetsa wa lentswe, setshwantsho sa skrine kapa setshwantsho se takilweng. Re tla tswela pele ho tloha moo."],
-["WhatsApp us","WhatsApp ons","Sithumelele ku-WhatsApp","Sithumelele ku-WhatsApp","Re WhatsApp","Re WhatsApp","Re WhatsApp"]];
+["WhatsApp us","WhatsApp ons","Sithumelele ku-WhatsApp","Sithumelele ku-WhatsApp","Re WhatsApp","Re WhatsApp","Re WhatsApp"],
+["Projects we've done.", "Projekte wat ons gedoen het.", "Imisebenzi esiyenzile.", "Imisebenzi esiyenzileyo.", "Diprojeke tšeo re di dirilego.", "Diporojeke tse re di dirileng.", "Merero eo re e entseng."],
+["Real ones. Tap in and have a scroll.", "Regte werk. Tik en blaai 'n bietjie.", "Ezangempela. Thepha ubuke.", "Ezokwenene. Cofa ujonge.", "Ke tša nnete. Kgotla o lebelele.", "Ke tsa mmatota. Tobetsa o lebe.", "Ke tsa nnete. Tobetsa o shebe."],
+["For home and interior shops.", "Vir huis- en binneversieringswinkels.", "Ezitolo zempahla yasekhaya nezomhlobiso.", "Ezeevenkile zempahla yasekhaya nezohombiso.", "Ya mabenkele a tša ka gae le mekgabišo.", "Ya mabenkele a tsa ntlo le mekgabiso.", "Bakeng sa mabenkele a thepa ya lapeng le mekgabiso."],
+["Your customer snaps their room and drops your furniture in. We can put this on your site.", "Jou kliënt neem 'n foto van hul kamer en sit jou meubels daarin. Ons kan dit op jou werf sit.", "Ikhasimende lithatha isithombe segumbi lalo bese lifaka ifenisha yakho. Singakufaka lokhu kuwebhusayithi yakho.", "Umthengi uthatha ifoto yegumbi lakhe aze afake ifenitshala yakho. Singayifaka le nto kwiwebhusayithi yakho.", "Moreki o tšea seswantšho sa phapoši ya gagwe gomme a tsenya fenitšha ya gago. Re ka bea se wepesaeteng ya gago.", "Moreki o tsaya setshwantsho sa phaposi ya gagwe mme a tsenya fenitšhara ya gago. Re ka baya seno mo webosaeteng ya gago.", "Moreki o nka setshwantsho sa phaposi ya hae ebe o kenya fenitjhara ya hao. Re ka kenya sena webosaeteng ya hao."],
+["Then we look after you.", "Dan sorg ons vir jou.", "Bese siyakunakekela.", "Emva koko siyakunyamekela.", "Ke moka re a go hlokomela.", "Morago re a go tlhokomela.", "Jwale re a o hlokomela."],
+["This could be your brand.", "Dit kan jou handelsmerk wees.", "Le ingaba ibrendi yakho.", "Le inokuba yibrendi yakho.", "Se e ka ba brente ya gago.", "E e ka nna boranta ya gago.", "Ena e ka ba boranta ya hao."],
+["Type your business name, pick a vibe and watch it dress up.", "Tik jou besigheid se naam, kies 'n styl en kyk hoe dit aantrek.", "Bhala igama lebhizinisi lakho, khetha isitayela ubone liguquka.", "Chwetheza igama leshishini lakho, khetha isimbo ubone litshintsha.", "Ngwala leina la kgwebo ya gago, kgetha setaele o bone se apara.", "Kwala leina la kgwebo ya gago, tlhopha setaele o bone se apara.", "Ngola lebitso la kgwebo ya hao, kgetha setaele o bone se apara."],
+["Your business name", "Jou besigheid se naam", "Igama lebhizinisi lakho", "Igama leshishini lakho", "Leina la kgwebo ya gago", "Leina la kgwebo ya gago", "Lebitso la kgwebo ya hao"],
+["Fresh", "Vars", "Kusha", "Ntsha", "Bofsa", "Bošwa", "Botjha"],
+["Bold", "Waaghalsig", "Kunesibindi", "Kunesibindi", "Sebete", "Bopelokgale", "Sebete"],
+["Classic", "Klassiek", "Kwakudala", "Yakudala", "Ya kgale", "Ya bogologolo", "Ya kgale"],
+["Playful", "Speels", "Kuyadlala", "Iyadlala", "Ya go raloka", "Ya go tshameka", "Ya ho bapala"],
+["Make it mine", "Maak dit myne", "Kwenze kube ngokwami", "Yenze ibe yeyam", "E dire ya ka", "E dire ya me", "E etse ya ka"],
+["Videos that stop the scroll.", "Video's wat mense laat stop.", "Amavidiyo enza umuntu ame abuke.", "Iividiyo ezenza umntu eme abukele.", "Dibidio tše di swarago mahlo.", "Dibidio tse di ngokang matlho.", "Divideo tse hohelang mahlo."],
+["A quick puppy ad we drew for a made-up dog food, captions and all.", "'n Vinnige hondjie-advertensie wat ons vir versonne hondekos geteken het, met onderskrifte.", "Isikhangiso esifushane sombundlu esisidwebele ukudla kwezinja okungekho, sinamagama.", "Intengiso emfutshane yenjana esiyizobele ukutya kwezinja okungekhoyo, inamagama.", "Papatšo ye kopana ya mpšanyana yeo re e thadilego ya dijo tša dimpša tša go itlhamela, e na le mantšu.", "Papatso e khutshwane ya ntšwanyana e re e thadileng ya dijo tsa dintšwa tsa go itlhamela, e na le mafoko.", "Papatso e kgutshwane ya ntjanyana eo re e takileng ya dijo tsa dintja tsa boiqapelo, e na le mantswe."],
+["I want a video", "Ek wil 'n video hê", "Ngifuna ividiyo", "Ndifuna ividiyo", "Ke nyaka bidio", "Ke batla bidio", "Ke batla video"],
+["Your online store.", "Jou aanlyn winkel.", "Isitolo sakho esiku-inthanethi.", "Ivenkile yakho ye-intanethi.", "Lebenkele la gago la inthanete.", "Lebenkele la gago la inthanete.", "Lebenkele la hao la inthanete."],
+["Add a few things and check out. It's a demo, so nothing gets sold.", "Voeg 'n paar goed by en betaal. Dis net 'n demo, so niks word verkoop nie.", "Faka izinto ezimbalwa bese ukhokha. Yidemo nje, akukho okudayiswayo.", "Faka izinto ezimbalwa uze uhlawule. Yidemo nje, akukho nto ithengiswayo.", "Tsenya dilo tše sego kae o lefe. Ke pontšho fela, ga go se rekišwago.", "Tsenya dilo di se kae o duele. Ke pontsho fela, ga go sepe se se rekisiwang.", "Kenya dintho tse seng kae o lefe. Ke pontsho feela, ha ho letho le rekiswang."],
+["Mug", "Beker", "Inkomishi", "Imagi", "Komiki", "Kopi", "Komoki"],
+["Candle", "Kers", "Ikhandlela", "Ikhandlela", "Kerese", "Kerese", "Kerese"],
+["Cushion", "Kussing", "Ikhushini", "Ikhushini", "Mosamelo", "Mosamo", "Mosamo"],
+["Pot plant", "Potplant", "Isitshalo sasembizeni", "Isityalo esisembizeni", "Sebjalo sa ka pitšeng", "Semela sa mo pitseng", "Semela sa pitsa"],
+["Add to cart", "Sit in mandjie", "Faka enqoleni", "Faka enqwelweni", "Tsenya ka koloing", "Tsenya mo koloing", "Kenya koloing"],
+["Your cart (", "Jou mandjie (", "Inqola yakho (", "Inqwelo yakho (", "Koloi ya gago (", "Koloi ya gago (", "Koloi ya hao ("],
+["Your cart is empty.", "Jou mandjie is leeg.", "Inqola yakho ayinalutho.", "Inqwelo yakho ayinanto.", "Koloi ya gago ga e na selo.", "Koloi ya gago ga e na sepe.", "Koloi ya hao ha e na letho."],
+["Check out", "Betaal", "Khokha", "Hlawula", "Lefa", "Duela", "Lefa"],
+["Sorted! In a real shop the order lands on your WhatsApp and the money in your account.", "Klaar! In 'n regte winkel land die bestelling op jou WhatsApp en die geld in jou rekening.", "Kulungile! Esitolo sangempela i-oda lifika ku-WhatsApp yakho nemali ingene ku-akhawunti yakho.", "Kulungile! Kwivenkile yokwenene iodolo ifika ku-WhatsApp yakho nemali ingene kwiakhawunti yakho.", "Go lokile! Lebenkeleng la nnete oda e fihla go WhatsApp ya gago gomme tšhelete ya tsena akhaontong ya gago.", "Go siame! Mo lebenkeleng la mmatota oda e goroga mo WhatsApp ya gago mme madi a tsena mo akhaontong ya gago.", "Ho lokile! Lebenkeleng la nnete oda e fihla ho WhatsApp ya hao mme tjhelete e kene akhaonteng ya hao."],
+["Room maker.", "Kamerbeplanner.", "Umklami wegumbi.", "Umyili wegumbi.", "Modiri wa phapoši.", "Modiri wa phaposi.", "Moetsi wa phaposi."],
+["A simple planner for interior designers. Size the room, drag the furniture, send the layout.", "'n Eenvoudige beplanner vir binneversierders. Stel die kamer se grootte, sleep die meubels, stuur die uitleg.", "Ithuluzi elilula labaklami bangaphakathi. Lungisa usayizi wegumbi, hudula ifenisha, uthumele uhlelo.", "Isixhobo esilula sabayili bangaphakathi. Lungisa ubungakanani begumbi, tsala ifenitshala, uthumele uyilo.", "Sedirišwa se bonolo sa baakanyetši ba ka gare. Beakanya bogolo bja phapoši, goga fenitšha, romela peakanyo.", "Sediriswa se se motlhofo sa badiri ba ka fa teng. Baakanya bogolo jwa phaposi, goga fenitšhara, romela thulaganyo.", "Sesebediswa se bonolo sa baqapi ba ka hare. Lokisa boholo ba phaposi, hula fenitjhara, romela moralo."],
+["Width", "Breedte", "Ububanzi", "Ububanzi", "Bophara", "Bophara", "Bophara"],
+["Length", "Lengte", "Ubude", "Ubude", "Botelele", "Boleele", "Bolelele"],
+["Add", "Voeg by", "Faka", "Yongeza", "Oketša", "Oketsa", "Eketsa"],
+["Bed", "Bed", "Umbhede", "Ibhedi", "Mpete", "Bolao", "Bethe"],
+["Table", "Tafel", "Itafula", "Itafile", "Tafola", "Tafole", "Tafole"],
+["Chair", "Stoel", "Isihlalo", "Isitulo", "Setulo", "Setilo", "Setulo"],
+["Cupboard", "Kas", "Ikhabethe", "Ikhabhathi", "Khabote", "Khabote", "Khaboto"],
+["Floor", "Vloer", "Phansi", "Umgangatho", "Lebato", "Bodilo", "Mokato"],
+["Turn piece", "Draai stuk", "Phendula into", "Jika into", "Retolla selo", "Retolola selo", "Reteletsa ntho"],
+["Remove piece", "Haal stuk uit", "Susa into", "Susa into", "Tloša selo", "Tlosa selo", "Tlosa ntho"],
+["Send my layout", "Stuur my uitleg", "Thumela uhlelo lwami", "Thumela uyilo lwam", "Romela peakanyo ya ka", "Romela thulaganyo ya me", "Romela moralo wa ka"],
+["We look after you.", "Ons sorg vir jou.", "Siyakunakekela.", "Siyakunyamekela.", "Re a go hlokomela.", "Re a go tlhokomela.", "Re a o hlokomela."],
+["Pick how much you want us to do. Month to month, stop any time.", "Kies hoeveel ons moet doen. Maand tot maand, stop enige tyd.", "Khetha ukuthi sifuna senze okungakanani. Inyanga ngenyanga, yeka noma nini.", "Khetha ukuba senze kangakanani. Inyanga ngenyanga, yeka nanini.", "Kgetha gore re dire go le kae. Kgwedi ka kgwedi, emiša nako efe goba efe.", "Tlhopha gore re dire go le kae. Kgwedi ka kgwedi, emisa nako nngwe le nngwe.", "Kgetha hore re etse hakae. Kgwedi le kgwedi, emisa neng kapa neng."],
+["Basic", "Basies", "Isiyisekelo", "Esisiseko", "Ya motheo", "Ya motheo", "Ya motheo"],
+["Mid", "Middel", "Esiphakathi", "Esiphakathi", "Ya magareng", "Ya magareng", "Ya mahareng"],
+["Elite", "Elite", "Esiphezulu", "Esiphezulu", "Ya godimo", "Ya maemo", "Ya maemo"],
+["Keeps the lights on.", "Hou die ligte aan.", "Sigcina izibani zikhanya.", "Sigcina izibane zikhanya.", "E boloka mabone a tuka.", "E boloka mabone a tuka.", "E boloka mabone a tuka."],
+["For a business that keeps moving.", "Vir 'n besigheid wat aanhou beweeg.", "Sebhizinisi eliqhubekayo.", "Seshishini eliqhubekayo.", "Ya kgwebo yeo e tšwelago pele.", "Ya kgwebo e e tswelelang.", "Bakeng sa kgwebo e tswelang pele."],
+["We're basically your team.", "Ons is eintlik jou span.", "Sesiyithimba lakho.", "Siliqela lakho ngokwenene.", "Re bjalo ka sehlopha sa gago.", "Re jaaka setlhopha sa gago.", "Re jwalo ka sehlopha sa hao."],
+["a month", "per maand", "ngenyanga", "ngenyanga", "ka kgwedi", "ka kgwedi", "ka kgwedi"],
+["Updates and security checks", "Opdaterings en sekuriteitstoetse", "Izibuyekezo nokuhlola ukuphepha", "Uhlaziyo nokuhlolwa kokhuseleko", "Dimpshafatšo le ditlhahlobo tša tšhireletšo", "Dintšhwafatso le ditlhatlhobo tsa polokesego", "Dintjhafatso le ditlhahlobo tsa tshireletso"],
+["Weekly backups", "Weeklikse rugsteun", "Amakhophi ayisipele amasonto onke", "Iikopi zogcino zeveki nganye", "Dikhophi tša beke ye nngwe le ye nngwe", "Dikhopi tsa beke le beke", "Dikhopi tsa beke le beke"],
+["Contact form checks", "Kontakvorm getoets", "Ukuhlola ifomu lokuxhumana", "Ukuhlolwa kwefomu yoqhagamshelwano", "Tlhahlobo ya foromo ya kgokagano", "Tlhatlhobo ya foromo ya kgolagano", "Tlhahlobo ya foromo ya puisano"],
+["1 hour of changes a month", "1 uur se veranderinge per maand", "Ihora 1 lezinguquko ngenyanga", "Iyure e-1 yeenguqu ngenyanga", "Iri e 1 ya diphetogo ka kgwedi", "Ura e le 1 ya diphetogo ka kgwedi", "Hora e le 1 ya diphetoho ka kgwedi"],
+["Everything in Basic", "Alles in Basies", "Konke okukuSiyisekelo", "Yonke into ekwiSiseko", "Tšohle tša Motheo", "Tsotlhe tsa Motheo", "Tsohle tsa Motheo"],
+["3 hours of changes a month", "3 ure se veranderinge per maand", "Amahora 3 ezinguquko ngenyanga", "Iiyure ezi-3 zeenguqu ngenyanga", "Diiri tše 3 tša diphetogo ka kgwedi", "Diura di le 3 tsa diphetogo ka kgwedi", "Dihora tse 3 tsa diphetoho ka kgwedi"],
+["Monthly visitor report", "Maandelikse besoekersverslag", "Umbiko wezivakashi wanyanga zonke", "Ingxelo yabatyeleli yanyanga nganye", "Pego ya baeti ya kgwedi le kgwedi", "Pego ya baeti ya kgwedi le kgwedi", "Tlaleho ya baeti ya kgwedi le kgwedi"],
+["Google listing kept fresh", "Google-inskrywing op datum gehou", "Uhlu lwakho lwe-Google lugcinwa lulusha", "Uluhlu lwakho lwe-Google lugcinwa lutsha", "Lenaneo la Google le bolokwa le le leswa", "Lenaane la Google le bolokwa le le šwa", "Lenane la Google le bolokwa le le letjha"],
+["Everything in Mid", "Alles in Middel", "Konke okukuSiphakathi", "Yonke into ekwiSiphakathi", "Tšohle tša Magareng", "Tsotlhe tsa Magareng", "Tsohle tsa Mahareng"],
+["8 hours of changes a month", "8 ure se veranderinge per maand", "Amahora 8 ezinguquko ngenyanga", "Iiyure ezi-8 zeenguqu ngenyanga", "Diiri tše 8 tša diphetogo ka kgwedi", "Diura di le 8 tsa diphetogo ka kgwedi", "Dihora tse 8 tsa diphetoho ka kgwedi"],
+["2 short social videos a month", "2 kort sosiale video's per maand", "Amavidiyo amafushane ezinkundla amabili ngenyanga", "Iividiyo ezimfutshane zeentlalo ezimbini ngenyanga", "Dibidio tše pedi tše kopana tša setšhaba ka kgwedi", "Dibidio di le pedi tse dikhutshwane tsa setšhaba ka kgwedi", "Divideo tse pedi tse kgutshwane tsa setjhaba ka kgwedi"],
+["Same day help, monthly sit-down", "Hulp dieselfde dag, maandelikse kuier", "Usizo ngalona lolo suku, nomhlangano wanyanga zonke", "Uncedo ngaloo mini, nentlanganiso yanyanga nganye", "Thušo ka letšatši leo, kopano ya kgwedi le kgwedi", "Thuso ka letsatsi leo, kopano ya kgwedi le kgwedi", "Thuso ka letsatsi leo, kopano ya kgwedi le kgwedi"],
+["Book now", "Bespreek nou", "Bhukha manje", "Bhukisha ngoku", "Beeletša bjale", "Beeletsa jaanong", "Beheletsa jwale"],
+["WhatsApp now", "WhatsApp nou", "Thumela i-WhatsApp manje", "Thumela i-WhatsApp ngoku", "WhatsApp bjale", "WhatsApp jaanong", "WhatsApp jwale"],
+["Let's sit down.", "Kom ons gaan sit.", "Asihlale phansi.", "Masihlale phantsi.", "A re duleng fase.", "A re nneng fa fatshe.", "Ha re duleng fatshe."],
+["Pick a day and a time that suits you. We'll confirm on WhatsApp.", "Kies 'n dag en tyd wat jou pas. Ons bevestig op WhatsApp.", "Khetha usuku nesikhathi esikufanelayo. Sizoqinisekisa ku-WhatsApp.", "Khetha umhla nexesha elikufaneleyo. Siza kuqinisekisa ku-WhatsApp.", "Kgetha letšatši le nako tše di go swanetšego. Re tla tiišetša ka WhatsApp.", "Tlhopha letsatsi le nako e e go siametseng. Re tla netefatsa mo WhatsApp.", "Kgetha letsatsi le nako e o loketseng. Re tla netefatsa ho WhatsApp."],
+["Times", "Tye", "Izikhathi", "Amaxesha", "Dinako", "Dinako", "Dinako"],
+["Pick a day and a time.", "Kies 'n dag en tyd.", "Khetha usuku nesikhathi.", "Khetha umhla nexesha.", "Kgetha letšatši le nako.", "Tlhopha letsatsi le nako.", "Kgetha letsatsi le nako."],
+["Book it on WhatsApp", "Bespreek op WhatsApp", "Bhukha ku-WhatsApp", "Bhukisha ku-WhatsApp", "Beeletša ka WhatsApp", "Beeletsa ka WhatsApp", "Beheletsa ka WhatsApp"],
+["See one we built", "Sien een wat ons gebou het", "Bona eyodwa esiyakhile", "Bona enye esiyakhileyo", "Bona ye nngwe ye re e agilego", "Bona e nngwe e re e agileng", "Bona e nngwe eo re e hahileng"],
+["Try your brand", "Probeer jou handelsmerk", "Zama ibrendi yakho", "Zama ibrendi yakho", "Leka brente ya gago", "Leka boranta ya gago", "Leka boranta ya hao"],
+["Watch one", "Kyk een", "Bukela eyodwa", "Bukela enye", "Bogela ye nngwe", "Lebelela e nngwe", "Shebella e nngwe"],
+["Try the shop", "Probeer die winkel", "Zama isitolo", "Zama ivenkile", "Leka lebenkele", "Leka lebenkele", "Leka lebenkele"],
+["Pick a time", "Kies 'n tyd", "Khetha isikhathi", "Khetha ixesha", "Kgetha nako", "Tlhopha nako", "Kgetha nako"],
+["See the packages", "Sien die pakkette", "Bona amaphakheji", "Bona iipakethe", "Bona diphuthelwana", "Bona diphuthelwana", "Bona diphutheloana"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
 // remember every piece of text in its English form, then swap it
-const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang",nodes=[];
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox",nodes=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
 const select=document.getElementById("lang");
@@ -658,6 +827,146 @@ function draw(){const picked=boxes.filter(b=>b.getAttribute("aria-pressed")==="t
  send.href="https://wa.me/27794473865?text="+encodeURIComponent("Hi Hailey Digital, can I get a quote for: "+(picked.map(b=>b.dataset.need).join(", ")||"a website")+".");
  $("#count").textContent=picked.length}
 boxes.forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");draw()}));
+document.addEventListener("langchange",draw);draw()})();
+})();
+</script>
+<script>
+// Behind the six "What we do" cards: this could be your brand, the puppy advert, the online store,
+// the booking calendar and the care packages.
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=s=>window.tr?window.tr(s):s;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const press=(list,b)=>list.forEach(o=>o.setAttribute("aria-pressed",o===b));
+const WA="https://wa.me/27794473865?text=";
+
+// ---- this could be your brand: type a name, pick a vibe ----
+(()=>{const box=$("#brandbox"),name=$("#bname");if(!box)return;
+function draw(){const n=name.value.trim()||"Your Brand";$$(".bn").forEach(e=>e.textContent=n);$$(".bi").forEach(e=>e.textContent=n[0].toUpperCase());
+ $("#brandsend").href=WA+encodeURIComponent("Hi Hailey Digital, I tried the brand tool. My business is "+n+" and I like the "+box.dataset.vibe+" look.")}
+name.addEventListener("input",draw);
+$$("[data-vibe-pick]").forEach(b=>b.addEventListener("click",()=>{box.dataset.vibe=b.dataset.vibePick;press($$("[data-vibe-pick]"),b);
+ if(!still)$$("#brandbox>div").forEach((m,i)=>m.animate([{opacity:0,transform:"translateY(16px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:i*60,easing:"cubic-bezier(.23,1,.32,1)",fill:"backwards"}));draw()}));
+draw()})();
+
+// ---- the puppy advert: drawn and animated here, 12 seconds, with captions ----
+(()=>{const cv=$("#ad");if(!cv)return;const g=cv.getContext("2d"),W=540,H=960,DUR=12;cv.width=W;cv.height=H;
+const clamp=(k)=>Math.max(0,Math.min(1,k)),ease=k=>{k=clamp(k);return 1-Math.pow(1-k,3)};
+const pop=k=>{k=clamp(k);return 1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2)};
+const el=(x,y,rx,ry,c,a=0)=>{g.beginPath();g.ellipse(x,y,rx,ry,a,0,7);g.fillStyle=c;g.fill()};
+const rr=(x,y,w,h,r,c)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fillStyle=c;g.fill()};
+const FUR="#d99a55",PALE="#f7e3c4",EAR="#9a5f2c",INK="#2b1a10";
+// the puppy, about 300 wide, standing on (0,0)
+function puppy(x,y,s,t,o){g.save();g.translate(x,y);g.scale(s,s);
+ el(0,6,150,24,"#0002");
+ g.save();g.translate(112,-78);g.rotate(-.7+Math.sin(t*(o.wag||9))*.45);rr(-6,-20,104,34,17,FUR);el(92,-3,17,17,PALE);g.restore();
+ el(0,-92,128,96,FUR);el(0,-72,72,68,PALE);
+ for(const k of[-1,1]){el(k*56,-18,38,26,FUR);el(k*56,-10,30,17,PALE)}
+ g.translate(0,-232+(o.chew?Math.abs(Math.sin(t*13))*8:0));g.rotate(o.tilt||0);
+ for(const k of[-1,1]){g.save();g.translate(k*88,-44);g.rotate(k*(-.34-(o.ear||0)*Math.abs(Math.sin(t*7))*.4));el(k*16,50,42,82,EAR);g.restore()}
+ el(0,0,112,100,FUR);el(0,32,66,52,PALE);el(-2,-66,20,44,PALE);
+ const blink=(t%3.1)<.13;
+ for(const k of[-1,1]){if(blink||o.happy){g.beginPath();g.arc(k*44,o.happy?-6:-14,17,o.happy?3.5:.3,o.happy?5.9:2.8);g.strokeStyle=INK;g.lineWidth=8;g.lineCap="round";g.stroke()}else{el(k*44,-12,17,20,INK);el(k*44+6,-19,6,7,"#fff")}}
+ el(0,18,22,16,INK);el(-6,13,7,4,"#fff6");
+ g.strokeStyle=INK;g.lineWidth=5;g.lineCap="round";g.beginPath();g.moveTo(0,32);g.lineTo(0,46);g.arc(-18,46,18,0,2.6);g.moveTo(0,46);g.arc(18,46,18,3.14,.54,true);g.stroke();
+ if(o.tongue){el(0,74+Math.abs(Math.sin(t*10))*5,19,26,"#f06a7a");g.beginPath();g.moveTo(0,62);g.lineTo(0,88);g.strokeStyle="#c94a5c";g.lineWidth=3;g.stroke()}
+ g.restore()}
+const bowl=(x,y,k)=>{g.save();g.translate(x,y);g.scale(k,k);el(0,30,96,16,"#0002");for(let i=0;i<14;i++)el(Math.cos(i*2.4)*46*((i%4)/4+.3),-22-(i%3)*8,15,11,i%2?"#8a4b1f":"#a35d28");g.beginPath();g.moveTo(-90,-16);g.lineTo(90,-16);g.lineTo(66,30);g.lineTo(-66,30);g.fillStyle="#e2483d";g.fill();rr(-94,-24,188,16,8,"#ff6459");g.fillStyle="#fff";g.font="700 26px ui-rounded,sans-serif";g.textAlign="center";g.fillText("PUP",0,16);g.restore()};
+function caption(text,k){if(!text)return;g.save();g.translate(W/2,170);const s=pop(k*3.2);g.scale(s,s);g.font="900 50px ui-rounded,'Arial Rounded MT Bold',sans-serif";g.textAlign="center";g.textBaseline="middle";
+ const words=text.split(" "),lines=[""];for(const w of words){const now=(lines[lines.length-1]+" "+w).trim();if(g.measureText(now).width>430&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=now}
+ lines.forEach((l,i)=>{const w=g.measureText(l).width+40;rr(-w/2,i*72-33,w,66,16,"#fff");g.fillStyle="#17110c";g.fillText(l,0,i*72+2)});g.restore()}
+// [from, to, caption]
+const SHOTS=[[0,2.6,"POV: it's breakfast o'clock"],[2.6,5.2,"the bowl arrives..."],[5.2,8,"zero crumbs left 😮‍💨"],[8,10,"10/10, would sit again"],[10,12,""]];
+function draw(t){const i=SHOTS.findIndex(s=>t>=s[0]&&t<s[1]),[a,,text]=SHOTS[i],k=t-a;
+ g.fillStyle=["#ffc93c","#ff8a5c","#5ec8c0","#a78bfa","#10222e"][i];g.fillRect(0,0,W,H);
+ if(i<4){g.save();g.translate(W/2,H*.56);g.rotate(t*.12);g.fillStyle="#ffffff1f";for(let r=0;r<12;r++){g.rotate(.5236);g.beginPath();g.moveTo(0,0);g.lineTo(-90,720);g.lineTo(90,720);g.fill()}g.restore();el(W/2,H+40,W,250,"#0000001c")}
+ if(i===0){const up=ease(k/.5);puppy(W/2,H*.8+(1-up)*520,1.15,t,{ear:1,tongue:k>1.3,tilt:Math.sin(k*3)*.12})}
+ if(i===1){const slide=ease((k-.3)/.6);puppy(W/2,H*.76,1.05,t,{wag:22,tongue:true,tilt:.06,ear:.6});bowl(W+140-(W/2+140)*slide,H*.82,1.25)}
+ if(i===2){const dip=Math.abs(Math.sin(k*6))*26;puppy(W/2,H*.76+dip,1.05,t,{chew:true,happy:true,wag:18});bowl(W/2,H*.82,1.25);for(let p=0;p<12;p++){const q=(k*1.6+p/12)%1;el(W/2+Math.cos(p*2.1)*q*220,H*.77-Math.sin(q*3.14)*150,9*(1-q),9*(1-q),"#8a4b1f")}}
+ if(i===3){const hop=Math.abs(Math.sin(k*5.2))*90;puppy(W/2,H*.76-hop,1.1,t,{happy:true,tongue:true,wag:26,ear:1});for(let p=0;p<10;p++){const q=(k*.8+p/10)%1;g.fillStyle="#fff";g.globalAlpha=1-q;g.font="44px sans-serif";g.textAlign="center";g.fillText(p%2?"♥":"★",60+(p*97)%420,H*.75-q*430);g.globalAlpha=1}}
+ if(i===4){const up=pop(k*2);puppy(W/2,H*.86,.72*up,t,{happy:true,tongue:true});g.textAlign="center";g.textBaseline="alphabetic";g.fillStyle="#fff";g.font="900 84px ui-rounded,'Arial Rounded MT Bold',sans-serif";g.fillText("Happy Pup",W/2,270);g.font="600 34px sans-serif";g.fillStyle="#cfe";g.fillText("Food they actually finish.",W/2,330);const b=ease((k-.5)/.5);g.globalAlpha=b;rr(W/2-170,390,340,82,41,"#ff6b4a");g.fillStyle="#1a0904";g.font="800 34px sans-serif";g.fillText("Order on WhatsApp",W/2,443);g.globalAlpha=1}
+ caption(text,k)}
+let t=0,last=0,on=!still,seen=false,raf=0;const bar=$("#adbar"),btn=$("#adplay");
+function loop(now){raf=0;if(on&&seen)t=(t+Math.min((now-last)/1000,.05))%DUR;last=now;draw(t);bar.style.transform="scaleX("+t/DUR+")";if(on&&seen)go()}
+function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
+const label=()=>{btn.setAttribute("aria-label",on?"Pause the video":"Play the video");btn.classList.toggle("paused",!on)};
+btn.addEventListener("click",()=>{on=!on;label();go()});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)go()},{threshold:.2}).observe(cv);
+$$("[data-app]").forEach(b=>b.addEventListener("click",()=>{$("#phone").dataset.app=b.dataset.app;press($$("[data-app]"),b)}));
+if(still)t=1.6;label();draw(t)})();
+
+// ---- online store: add to the cart, check out (a demo: nothing is sold) ----
+(()=>{const list=$("#cart");if(!list)return;const cart=new Map(),rand=v=>"R "+v.toLocaleString("en-ZA");
+function draw(){let sum=0,n=0;list.innerHTML="";for(const[name,{qty,price}]of cart){sum+=qty*price;n+=qty;const li=document.createElement("li"),txt=document.createElement("span"),minus=document.createElement("button");txt.textContent=qty+" × "+name+"  ·  "+rand(qty*price);minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Remove one "+name);minus.addEventListener("click",()=>{const it=cart.get(name);if(--it.qty<1)cart.delete(name);draw()});li.append(txt,minus);list.appendChild(li)}
+ if(!n)list.appendChild(Object.assign(document.createElement("li"),{className:"none",textContent:T("Your cart is empty.")}));
+ $("#cartn").textContent=n;$("#cartsum").textContent=rand(sum);$("#checkout").disabled=!n;$("#thanks").hidden=true}
+$$("[data-buy]").forEach(b=>b.addEventListener("click",()=>{const it=cart.get(b.dataset.buy)||{qty:0,price:+b.dataset.price};it.qty++;cart.set(b.dataset.buy,it);draw();
+ if(!still)$("#cartn").animate([{transform:"scale(1.8)"},{transform:"none"}],{duration:300,easing:"cubic-bezier(.23,1,.32,1)"})}));
+$("#checkout").addEventListener("click",()=>{cart.clear();draw();$("#thanks").hidden=false});
+document.addEventListener("langchange",draw);draw()})();
+
+// ---- book a sit-down: pick a day, pick a time, send it ----
+(()=>{const grid=$("#cal");if(!grid)return;
+// our hours. Weekdays 9 to 4, Saturday mornings. Closed Sundays and public holidays.
+const HOURS={1:["09:00","10:30","12:00","14:00","15:30"],6:["09:00","10:30"]};for(const d of[2,3,4,5])HOURS[d]=HOURS[1];
+const OFF=["2026-12-25","2026-12-26","2027-01-01","2027-03-22","2027-03-26","2027-03-29","2027-04-27","2027-05-01","2027-06-16","2027-08-09","2027-09-24","2027-12-16","2027-12-27"];
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=new Date();today.setHours(0,0,0,0);let month=new Date(today.getFullYear(),today.getMonth(),1),day=null,time=null,plan="";
+const open=d=>d>today&&HOURS[d.getDay()]&&!OFF.includes(key(d));
+const loc=()=>({en:"en-ZA",af:"af-ZA",zu:"zu-ZA",xh:"xh-ZA",nso:"en-ZA",tn:"en-ZA",st:"en-ZA"})[document.documentElement.lang]||"en-ZA";
+const long=d=>d.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long"});
+function send(){const a=$("#booksend"),ready=day&&time;a.classList.toggle("off",!ready);a.setAttribute("aria-disabled",!ready);
+ $("#picked").textContent=ready?long(day)+", "+time:T("Pick a day and a time.");
+ a.href=WA+encodeURIComponent("Hi Hailey Digital, can we sit down on "+(ready?long(day)+" at "+time:"...")+(plan?" to talk about the "+plan+" care package":"")+"?")}
+function times(){const box=$("#times");box.innerHTML="";if(!day)return;for(const h of HOURS[day.getDay()]){const b=Object.assign(document.createElement("button"),{type:"button",className:"pill",textContent:h});b.setAttribute("aria-pressed",h===time);b.addEventListener("click",()=>{time=h;press([...box.children],b);send()});box.appendChild(b)}}
+function draw(){$("#month").textContent=month.toLocaleDateString(loc(),{month:"long",year:"numeric"});grid.innerHTML="";
+ for(const d of["Mo","Tu","We","Th","Fr","Sa","Su"])grid.appendChild(Object.assign(document.createElement("b"),{textContent:d}));
+ const lead=(month.getDay()+6)%7,days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+ for(let i=0;i<lead;i++)grid.appendChild(document.createElement("i"));
+ for(let n=1;n<=days;n++){const d=new Date(month.getFullYear(),month.getMonth(),n),b=Object.assign(document.createElement("button"),{type:"button",textContent:n,disabled:!open(d)});b.setAttribute("aria-label",long(d));b.setAttribute("aria-pressed",!!day&&key(d)===key(day));
+  b.addEventListener("click",()=>{day=d;time=null;press([...grid.querySelectorAll("button")],b);times();send()});grid.appendChild(b)}
+ $("#prev").disabled=month<=new Date(today.getFullYear(),today.getMonth(),1);$("#next").disabled=month>=new Date(today.getFullYear(),today.getMonth()+3,1)}
+$("#prev").addEventListener("click",()=>{month.setMonth(month.getMonth()-1);draw()});
+$("#next").addEventListener("click",()=>{month.setMonth(month.getMonth()+1);draw()});
+$("#booksend").addEventListener("click",e=>{if(!day||!time)e.preventDefault()});
+// "Book now" on a package comes to the calendar and remembers which one
+$$("[data-plan]").forEach(a=>a.addEventListener("click",()=>{plan=a.dataset.plan;send()}));
+document.addEventListener("langchange",()=>{draw();send()});
+// this month may have nothing left in it
+if(![...Array(32).keys()].some(n=>{const d=new Date(month.getFullYear(),month.getMonth(),today.getDate()+n+1);return d.getMonth()===month.getMonth()&&open(d)}))month.setMonth(month.getMonth()+1);
+draw();send()})();
+
+// ---- room maker: a floor plan in metres ----
+(()=>{const svg=$("#plan");if(!svg)return;const NS="http://www.w3.org/2000/svg";
+const KIT={Couch:[2,.9,"#2f6f73"],Bed:[1.6,2,"#8fa9c4"],Table:[1.2,.7,"#8a5a34"],Chair:[.55,.55,"#d9a441"],Cupboard:[1.4,.55,"#5a4636"],Rug:[2.2,1.5,"#b85c4a"],Plant:[.45,.45,"#3c9460"]};
+let W=4.5,L=3.6,floor="#c79a6b",items=[{n:"Rug",x:2.25,y:2,r:0},{n:"Couch",x:2.25,y:3,r:0},{n:"Table",x:2.25,y:1.9,r:0},{n:"Plant",x:.45,y:.45,r:0}],sel=1,grab=null;
+const el=(tag,at,to)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);to&&to.appendChild(e);return e};
+const size=it=>{const[w,h]=KIT[it.n];return it.r%2?[h,w]:[w,h]};
+const keep=it=>{const[w,h]=size(it);it.x=Math.max(w/2,Math.min(W-w/2,it.x));it.y=Math.max(h/2,Math.min(L-h/2,it.y))};
+function draw(){svg.setAttribute("viewBox",`-.45 -.45 ${W+.9} ${L+.9}`);svg.innerHTML="";
+ el("rect",{x:-.1,y:-.1,width:W+.2,height:L+.2,fill:"#e8e2d6"},svg);el("rect",{x:0,y:0,width:W,height:L,fill:floor},svg);
+ for(let i=1;i<W;i++)el("line",{x1:i,y1:0,x2:i,y2:L,stroke:"#0000001f","stroke-width":.012},svg);for(let i=1;i<L;i++)el("line",{x1:0,y1:i,x2:W,y2:i,stroke:"#0000001f","stroke-width":.012},svg);
+ el("text",{x:W/2,y:-.2,fill:"#eef3f2","font-size":.22,"text-anchor":"middle"},svg).textContent=W.toFixed(1)+" m";
+ el("text",{x:-.2,y:L/2,fill:"#eef3f2","font-size":.22,"text-anchor":"middle",transform:`rotate(-90 -.2 ${L/2})`},svg).textContent=L.toFixed(1)+" m";
+ // rugs lie under everything else
+ items.map((it,i)=>[it,i]).sort((a,b)=>(a[0].n!=="Rug")-(b[0].n!=="Rug")).forEach(([it,i])=>{keep(it);const[w,h]=size(it),g=el("g",{class:"item"+(i===sel?" sel":""),transform:`translate(${it.x} ${it.y})`},svg),c=KIT[it.n][2];
+  if(it.n==="Plant"){el("circle",{r:w/2,fill:c},g);el("circle",{r:w/5,fill:"#2f7d4f"},g)}
+  else{el("rect",{x:-w/2,y:-h/2,width:w,height:h,rx:.09,fill:c},g);
+   const inner=el("g",{transform:`rotate(${it.r*90})`},g),[a,b]=KIT[it.n],r=(x,y,ww,hh)=>el("rect",{x,y,width:ww,height:hh,rx:.06,fill:"#ffffff38",stroke:"none",style:"stroke:none"},inner);
+   if(it.n==="Couch"){r(-a/2+.12,b/2-.26,a-.24,.2);r(-a/2+.18,-b/2+.1,a/2-.22,b-.42);r(.04,-b/2+.1,a/2-.22,b-.42)}
+   if(it.n==="Bed"){r(-a/2+.12,-b/2+.12,a/2-.18,.4);r(.06,-b/2+.12,a/2-.18,.4)}
+   if(it.n==="Chair")r(-a/2+.06,b/2-.18,a-.12,.12)}
+  el("text",{y:.06,fill:"#fff","font-size":.17,"font-weight":700,"text-anchor":"middle","pointer-events":"none",style:"paint-order:stroke;stroke:#0007;stroke-width:.04"},g).textContent=T(it.n);
+  g.addEventListener("pointerdown",e=>{e.preventDefault();const p=at(e);sel=i;grab={it,dx:p.x-it.x,dy:p.y-it.y};draw()})});
+ $("#wv").textContent=W.toFixed(1)+" m";$("#lv").textContent=L.toFixed(1)+" m";
+ $("#plansend").href=WA+encodeURIComponent("Hi Hailey Digital, I made a room in the Lab: "+W.toFixed(1)+" m by "+L.toFixed(1)+" m, with "+(items.map(i=>i.n.toLowerCase()).join(", ")||"nothing in it yet")+".")}
+const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+addEventListener("pointermove",e=>{if(!grab)return;const p=at(e);grab.it.x=Math.round((p.x-grab.dx)*20)/20;grab.it.y=Math.round((p.y-grab.dy)*20)/20;draw()});
+for(const n of["pointerup","pointercancel"])addEventListener(n,()=>grab=null);
+$("#rw").addEventListener("input",e=>{W=+e.target.value;draw()});$("#rl").addEventListener("input",e=>{L=+e.target.value;draw()});
+$$("[data-add]").forEach(b=>b.addEventListener("click",()=>{if(items.length>=14)return;items.push({n:b.dataset.add,x:W/2,y:L/2,r:0});sel=items.length-1;draw()}));
+$$("[data-floor]").forEach(b=>b.addEventListener("click",()=>{floor=b.dataset.floor;press($$("[data-floor]"),b);draw()}));
+$("#spinit").addEventListener("click",()=>{if(items[sel]){items[sel].r=(items[sel].r+1)%2;draw()}});
+$("#binit").addEventListener("click",()=>{if(items[sel]){items.splice(sel,1);sel=items.length-1;draw()}});
 document.addEventListener("langchange",draw);draw()})();
 })();
 </script>
