@@ -161,6 +161,13 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 @media(hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){header{background:var(--bg);backdrop-filter:none}}
+header nav .work{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;background:#ff6b4a;color:#10222e!important;border-radius:99px;padding:7px 14px;font-weight:800;border:0}header nav .work::before{content:"";width:8px;height:8px;border-radius:50%;background:#10222e;animation:blip 1.4s ease-in-out infinite}
+@keyframes blip{50%{opacity:.25}}
+.btn.labgo{background:#ff6b4a;color:#10222e;border:0;font-weight:800;animation:beckon 2.2s ease-out infinite}
+@keyframes beckon{0%{box-shadow:0 0 0 0 #ff6b4aaa}70%,100%{box-shadow:0 0 0 16px #ff6b4a00}}
+.labbox{position:relative;text-align:center;border-radius:28px;padding:38px 20px;background:radial-gradient(600px 300px at 80% 0,#0f8b8d66,transparent 70%),radial-gradient(500px 300px at 0 100%,#ff6b4a40,transparent 70%),#10222e;box-shadow:inset 0 0 0 2px #ff6b4a80,0 0 50px #ff6b4a26;color:#eef3f2}.labbox h2{margin:0 0 8px}.labbox p{margin:0 0 20px;color:#b9ccd1}
+.labchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}.labchips a{text-decoration:none;color:#eef3f2;border-radius:99px;padding:10px 15px;box-shadow:inset 0 0 0 1.5px #7fe0e266;font-weight:700;font-size:.92rem}.labchips a:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.btn.labgo,header nav .work::before{animation:none}}
 </style>
 </head>
 <body class="lab">
@@ -326,6 +333,12 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .pop{opacity:0;transform:translateY(34px);transition:opacity 500ms var(--out),transform 600ms var(--out)}
 .pop.in{opacity:1;transform:none}
 @media(max-width:820px){.toy{grid-template-columns:minmax(0,1fr)}.stagebox{min-height:380px}}
+.toy.roomtoy{display:flex;flex-direction:column}.roomhead{padding:22px 22px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.roomhead h3{margin:0;font-size:1.6rem}.roomhead p{margin:0;color:var(--soft)}
+.toy.roomtoy .stagebox.yours{width:100%;min-height:0;aspect-ratio:16/10;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.yours #thing{touch-action:none;cursor:grab;min-width:56px;-webkit-touch-callout:none}.yours #thing.glide{transition:left 260ms var(--out),top 260ms var(--out)}
+.ctl{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px}.ctl button{width:48px;height:48px;border-radius:50%;border:0;background:#08131bd9;color:#fff;font:700 1.5rem/1 ui-rounded,sans-serif;box-shadow:inset 0 0 0 1.5px #ffffff40;touch-action:manipulation}.ctl button:active{transform:scale(.92);background:var(--coral)}
+.roompick{padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px}.roompick .row:first-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}.roompick .piece{flex:none}.roompick .small-note{margin:0}
+@media(max-width:820px){.toy.roomtoy .stagebox.yours{aspect-ratio:3/4;max-height:68svh}}
 @media(prefers-reduced-motion:reduce){.hero h1 span,.blob,.ticker div,.old .blink,#mylist li{animation:none}.pop{opacity:1;transform:none;transition:none}}
 </style>
 <main>
@@ -350,15 +363,10 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div><span class="lbl">Lid</span><div class="row"><button type="button" class="swatch" data-flask="cap" data-colour="#10222e" style="background:#10222e" aria-label="Navy" aria-pressed="true"></button><button type="button" class="swatch" data-flask="cap" data-colour="#e9e4da" style="background:#e9e4da" aria-label="Cream" aria-pressed="false"></button><button type="button" class="swatch" data-flask="cap" data-colour="#ff6b4a" style="background:#ff6b4a" aria-label="Coral" aria-pressed="false"></button><button type="button" class="swatch" data-flask="cap" data-colour="#8a8f98" style="background:#8a8f98" aria-label="Steel" aria-pressed="false"></button></div></div>
 <div><span class="lbl">Finish</span><div class="row"><button type="button" class="pill" data-gloss="0.9" aria-pressed="true">Shiny</button><button type="button" class="pill" data-gloss="0.05" aria-pressed="false">Matte</button></div></div></div></div>
 
-<div class="toy pop">
-<div class="stagebox yours" id="yours"><img id="roombg" alt="" hidden><img id="thing" alt="The piece you picked, drag it into place" draggable="false"></div>
-<div class="panel"><div><span class="for" id="t-room" >You sell furniture or decor</span><h3>See it in your room</h3><p>Your customer snaps their room and drops your furniture in. We can put this on your site.</p></div>
-<label class="btn pick">Use a photo of your room<input type="file" id="photo" accept="image/*"></label>
-<div class="row"><button type="button" class="piece" data-thing="couch" aria-pressed="true">Couch</button><button type="button" class="piece" data-thing="table" aria-pressed="false">Coffee table</button><button type="button" class="piece" data-thing="lamp" aria-pressed="false">Lamp</button><button type="button" class="piece" data-thing="plant" aria-pressed="false">Plant</button><button type="button" class="piece" data-thing="art" aria-pressed="false">Wall art</button></div>
-<div class="row"><button type="button" class="swatch" data-cloth="#2f6f73" style="background:#2f6f73" aria-label="Teal couch" aria-pressed="true"></button><button type="button" class="swatch" data-cloth="#d9a441" style="background:#d9a441" aria-label="Mustard couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#b85c4a" style="background:#b85c4a" aria-label="Brick couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#4a4e57" style="background:#4a4e57" aria-label="Charcoal couch" aria-pressed="false"></button></div>
-<label class="lbl">Size<input type="range" id="size" min="0.5" max="1.7" step="0.01" value="1"></label>
-<label class="lbl">Turn<input type="range" id="turn" min="-1.3" max="1.3" step="0.05" value="-0.35"></label>
-<p class="small-note">Your photo stays on your phone.</p></div></div>
+<div class="toy pop roomtoy">
+<div class="roomhead"><span class="for" id="t-room">You sell furniture or decor</span><h3>See it in your room</h3><p>Snap your room, tap where you want it, pinch to resize.</p><label class="btn pick">Use a photo of your room<input type="file" id="photo" accept="image/*"></label></div>
+<div class="stagebox yours" id="yours"><img id="roombg" alt="" hidden><img id="thing" alt="The piece you picked, drag it into place" draggable="false"><div class="ctl"><button type="button" data-zoom="0.87" aria-label="Smaller">&#8722;</button><button type="button" data-zoom="1.15" aria-label="Bigger">+</button><button type="button" data-turn="-0.35" aria-label="Turn left">&#8634;</button><button type="button" data-turn="0.35" aria-label="Turn right">&#8635;</button></div></div>
+<div class="roompick"><div class="row"><button type="button" class="piece" data-thing="couch" aria-pressed="true">Couch</button><button type="button" class="piece" data-thing="table" aria-pressed="false">Coffee table</button><button type="button" class="piece" data-thing="lamp" aria-pressed="false">Lamp</button><button type="button" class="piece" data-thing="plant" aria-pressed="false">Plant</button><button type="button" class="piece" data-thing="art" aria-pressed="false">Wall art</button></div><div class="row"><button type="button" class="swatch" data-cloth="#2f6f73" style="background:#2f6f73" aria-label="Teal couch" aria-pressed="true"></button><button type="button" class="swatch" data-cloth="#d9a441" style="background:#d9a441" aria-label="Mustard couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#b85c4a" style="background:#b85c4a" aria-label="Brick couch" aria-pressed="false"></button><button type="button" class="swatch" data-cloth="#4a4e57" style="background:#4a4e57" aria-label="Charcoal couch" aria-pressed="false"></button></div><p class="small-note">Your photo stays on your phone.</p></div></div>
 
 <div class="toy pop wide">
 <div class="ba" id="ba">
@@ -814,7 +822,13 @@ const ROWS=[
 ["Your rating now", "Jou gradering nou", "Isilinganiso sakho manje", "Umlinganiselo wakho ngoku", "Maemo a gago bjale", "Maemo a gago jaanong", "Boemo ba hao jwale"],
 ["How many reviews", "Hoeveel resensies", "Zingaki izibuyekezo", "Zingaphi izimvo", "Ditshekatsheko tše kae", "Ditshekatsheko tse kae", "Ditlhahlobo tse kae"],
 ["Rating you want", "Gradering wat jy wil hê", "Isilinganiso osifunayo", "Umlinganiselo owufunayo", "Maemo ao o a nyakago", "Maemo a o a batlang", "Boemo boo o bo batlang"],
-["five-star reviews to get there", "vyfster-resensies om daar te kom", "izibuyekezo ezinezinkanyezi ezinhlanu ukuze ufike lapho", "izimvo ezineenkwenkwezi ezintlanu ukuze ufike apho", "ditshekatsheko tša dinaledi tše hlano go fihla moo", "ditshekatsheko tsa dinaledi tse tlhano go fitlha koo", "ditlhahlobo tsa dinaledi tse hlano ho fihla moo"]];
+["five-star reviews to get there", "vyfster-resensies om daar te kom", "izibuyekezo ezinezinkanyezi ezinhlanu ukuze ufike lapho", "izimvo ezineenkwenkwezi ezintlanu ukuze ufike apho", "ditshekatsheko tša dinaledi tše hlano go fihla moo", "ditshekatsheko tsa dinaledi tse tlhano go fitlha koo", "ditlhahlobo tsa dinaledi tse hlano ho fihla moo"],
+["Snap your room, tap where you want it, pinch to resize.", "Neem 'n foto van jou kamer, tik waar jy dit wil hê, knyp om die grootte te verander.", "Thwebula igumbi lakho, thepha lapho uyifuna khona, shutheka ukushintsha usayizi.", "Fota igumbi lakho, cofa apho uyifuna khona, shwabanisa ukutshintsha ubungakanani.", "Tšea senepe sa phapoši ya gago, kgotla mo o se nyakago, pitla go fetola bogolo.", "Tsaya setshwantsho sa phaposi ya gago, tobetsa fa o se batlang, pitla go fetola bogolo.", "Nka setshwantsho sa phaposi ya hao, tobetsa moo o se batlang, petetsa ho fetola boholo."],
+["Come play in the Lab.", "Kom speel in die Lab.", "Woza uzodlala ku-Lab.", "Yiza uzokudlala kwiLab.", "Etla o bapale ka Lab.", "Tla o tshameke mo Lab.", "Tlo bapala ka hara Lab."],
+["Tap, spin and drag. Everything moves, and it's free to try.", "Tik, draai en sleep. Alles beweeg, en dis gratis om te probeer.", "Thepha, jikelezisa, udonse. Konke kuyanyakaza, futhi kumahhala ukuzama.", "Cofa, jikelezisa, utsale. Yonke into iyashukuma, kwaye kusimahla ukuzama.", "Kgotla, dikološa, goga. Tšohle di a sepela, gomme ke mahala go leka.", "Tobetsa, dikolosa, goga. Tsotlhe di a tsamaya, mme go leka ke mahala.", "Tobetsa, potolosa, hula. Tsohle di a tsamaya, mme ho leka ke mahala."],
+["Open the Lab", "Maak die Lab oop", "Vula i-Lab", "Vula iLab", "Bula Lab", "Bula Lab", "Bula Lab"],
+["Test your internet", "Toets jou internet", "Hlola i-inthanethi yakho", "Vavanya i-intanethi yakho", "Leka inthanete ya gago", "Leka inthanete ya gago", "Leka inthanete ya hao"],
+["Rate us", "Gradeer ons", "Sikale", "Sikale", "Re lekanyetše", "Re lekanyetse", "Re lekanye"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
@@ -944,7 +958,11 @@ window.snapPiece=(name,couch,turn)=>{const[cy,r]=SHOT[name],item=ITEMS[name];cv.
  gl.useProgram(P.p);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.uniform2f(P.u.F,1/tan,1/tan);gl.uniform1f(P.u.night,0);
  gl.uniformMatrix4fv(P.u.V,false,M(T(0,0,-r/tan),RX(.2),T(0,-cy,0),RY(turn+(name==="art"?-1.5708:0))));
  for(const[shape,colour,m,glow]of item.parts({...state,couch},0))draw(shape,colour,m,glow||0);
- const url=cv.toDataURL();wake();return url};
+
+ const c=document.createElement("canvas");c.width=c.height=720;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(cv,0,0);const d=g.getImageData(0,0,720,720).data;
+ let x0=720,y0=720,x1=0,y1=0;for(let y=0;y<720;y+=2)for(let x=0;x<720;x+=2)if(d[(y*720+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ wake();if(x1<=x0)return{url:cv.toDataURL(),k:1};const out=document.createElement("canvas");out.width=x1-x0+2;out.height=y1-y0+2;out.getContext("2d").drawImage(c,x0,y0,out.width,out.height,0,0,out.width,out.height);
+ return{url:out.toDataURL(),k:out.width/720}};
 // pieces arrive one after another the first time the room scrolls into view
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen){wake();if(!cv.dataset.begun){cv.dataset.begun=1;["rug","couch","table","lamp"].forEach((n,i)=>setTimeout(()=>set(n,true),250+i*260))}}},{threshold:.25}).observe(cv);
 addEventListener("resize",wake);
@@ -1006,19 +1024,31 @@ $$("[data-gloss]").forEach(b=>b.addEventListener("click",()=>{glossTo=+b.dataset
 })();
 
 // 2. see it in your room: a 3D piece over a photo from the visitor's own phone (the photo never leaves it)
+// tap to place, drag the piece, pinch or +/- to resize, arrows to turn
 (()=>{
-const stage=$("#yours"),img=$("#thing"),size=$("#size"),turn=$("#turn");if(!stage||!window.snapPiece)return;
-let name="couch",colour="#2f6f73",x=.5,y=.72,grab=null;
-const WIDTH={couch:.62,table:.4,lamp:.5,plant:.4,art:.34};
-const place=()=>{img.style.width=WIDTH[name]*size.value*100+"%";img.style.left=x*100+"%";img.style.top=y*100+"%"};
-const paint=()=>{img.src=window.snapPiece(name,colour,+turn.value);place()};
-$$("[data-thing]").forEach(b=>b.addEventListener("click",()=>{name=b.dataset.thing;y=name==="art"?.34:.72;pressOne($$("[data-thing]"),b);paint();if(!still)img.animate([{opacity:0,translate:"0 -30px"},{opacity:1,translate:"0 0"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"})}));
+const stage=$("#yours"),img=$("#thing");if(!stage||!window.snapPiece)return;
+let name="couch",colour="#2f6f73",x=.5,y=.72,size=1,turn=-.35,k=1,grab=null,pinch=null,tap=null;
+const WIDTH={couch:.62,table:.4,lamp:.5,plant:.4,art:.34},pts=new Map();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const place=()=>{img.style.width=WIDTH[name]*size*k*100+"%";img.style.left=x*100+"%";img.style.top=y*100+"%"};
+const paint=()=>{const shot=window.snapPiece(name,colour,turn);k=shot.k;img.src=shot.url;place()};
+const grow=f=>{size=clamp(size*f,.4,2.4);place()};
+const gap=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+const spot=e=>{const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}};
+$$("[data-thing]").forEach(b=>b.addEventListener("click",()=>{name=b.dataset.thing;x=.5;y=name==="art"?.34:.68;size=1;pressOne($$("[data-thing]"),b);paint();if(!still)img.animate([{opacity:0,translate:"0 -30px"},{opacity:1,translate:"0 0"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"})}));
 $$("[data-cloth]").forEach(b=>b.addEventListener("click",()=>{colour=b.dataset.cloth;pressOne($$("[data-cloth]"),b);if(name!=="couch")$('[data-thing="couch"]').click();else paint()}));
-size.addEventListener("input",place);turn.addEventListener("input",paint);
-img.addEventListener("pointerdown",e=>{const r=stage.getBoundingClientRect();grab={dx:e.clientX-r.left-x*r.width,dy:e.clientY-r.top-y*r.height};img.setPointerCapture(e.pointerId);e.preventDefault()});
-img.addEventListener("pointermove",e=>{if(!grab)return;const r=stage.getBoundingClientRect();x=Math.max(0,Math.min(1,(e.clientX-r.left-grab.dx)/r.width));y=Math.max(0,Math.min(1,(e.clientY-r.top-grab.dy)/r.height));place()});
-for(const n of["pointerup","pointercancel"])img.addEventListener(n,()=>grab=null);
-$("#photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const bg=$("#roombg");URL.revokeObjectURL(bg.src);bg.src=URL.createObjectURL(f);bg.hidden=false});
+$$("[data-zoom]").forEach(b=>b.addEventListener("click",()=>grow(+b.dataset.zoom)));
+$$("[data-turn]").forEach(b=>b.addEventListener("click",()=>{turn+=+b.dataset.turn;paint()}));
+stage.addEventListener("pointerdown",e=>{if(e.target.closest(".ctl"))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});img.classList.remove("glide");
+ if(pts.size===2){pinch={d:gap(),size};grab=tap=null;return}
+ const p=spot(e);if(e.target===img){grab={dx:p.x-x,dy:p.y-y};img.setPointerCapture(e.pointerId);e.preventDefault()}else tap={x:e.clientX,y:e.clientY}});
+stage.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pts.size===2){size=clamp(pinch.size*gap()/pinch.d,.4,2.4);place();return}
+ if(grab){const p=spot(e);x=clamp(p.x-grab.dx,0,1);y=clamp(p.y-grab.dy,0,1);place()}});
+for(const n of["pointerup","pointercancel"])stage.addEventListener(n,e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;grab=null;
+ if(n==="pointerup"&&tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<10){const p=spot(e);x=p.x;y=p.y;img.classList.add("glide");place()}tap=null});
+// the stage takes the photo's own shape, so the room is not cut off
+$("#photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const bg=$("#roombg");URL.revokeObjectURL(bg.src);bg.onload=()=>{stage.style.aspectRatio=clamp(bg.naturalWidth/bg.naturalHeight,.7,1.7);stage.scrollIntoView({block:"center",behavior:still?"auto":"smooth"})};bg.src=URL.createObjectURL(f);bg.hidden=false});
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){paint();o.disconnect()}},{rootMargin:"200px"}).observe(stage);
 })();
 

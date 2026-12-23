@@ -164,6 +164,13 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 @media(hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){header{background:var(--bg);backdrop-filter:none}}
+header nav .work{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;background:#ff6b4a;color:#10222e!important;border-radius:99px;padding:7px 14px;font-weight:800;border:0}header nav .work::before{content:"";width:8px;height:8px;border-radius:50%;background:#10222e;animation:blip 1.4s ease-in-out infinite}
+@keyframes blip{50%{opacity:.25}}
+.btn.labgo{background:#ff6b4a;color:#10222e;border:0;font-weight:800;animation:beckon 2.2s ease-out infinite}
+@keyframes beckon{0%{box-shadow:0 0 0 0 #ff6b4aaa}70%,100%{box-shadow:0 0 0 16px #ff6b4a00}}
+.labbox{position:relative;text-align:center;border-radius:28px;padding:38px 20px;background:radial-gradient(600px 300px at 80% 0,#0f8b8d66,transparent 70%),radial-gradient(500px 300px at 0 100%,#ff6b4a40,transparent 70%),#10222e;box-shadow:inset 0 0 0 2px #ff6b4a80,0 0 50px #ff6b4a26;color:#eef3f2}.labbox h2{margin:0 0 8px}.labbox p{margin:0 0 20px;color:#b9ccd1}
+.labchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}.labchips a{text-decoration:none;color:#eef3f2;border-radius:99px;padding:10px 15px;box-shadow:inset 0 0 0 1.5px #7fe0e266;font-weight:700;font-size:.92rem}.labchips a:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.btn.labgo,header nav .work::before{animation:none}}
 </style>
 </head>
 <body>
@@ -197,13 +204,14 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <p class="line">Putting local businesses on the map.</p>
 <p class="small">Websites, brands and videos. Proudly South African.</p>
 <button class="fly" type="button" id="fly"><span class="shot"><img src="img/07.jpg" alt=""></span><span>Take the flight</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10.5 6 3 10.5z"/></svg></button>
-<div class="go"><a class="btn ghost" href="lab.html">Go to the Lab &#8594;</a></div>
+<div class="go"><a class="btn labgo" href="lab.html">Go to the Lab &#8594;</a></div>
 </div>
 <div class="cap mid"><h2>Stay connected.</h2><p class="line">Websites, online stores and bookings that reach your customers.</p></div>
 <div class="cap last"><h2>Your business, on the map.</h2><button class="fly" type="button" id="again"><span class="shot"><img src="img/07.jpg" alt=""></span><span>Take the flight</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10.5 6 3 10.5z"/></svg></button><div class="go small"><a class="btn ghost" href="#contact">Get on the map</a></div></div>
 </div>
 </div>
 
+<section class="pad labcall" id="play"><div class="wrap"><div class="labbox"><h2>Come play in the Lab.</h2><p>Tap, spin and drag. Everything moves, and it's free to try.</p><a class="btn labgo" href="lab.html">Open the Lab &#8594;</a><div class="labchips"><a href="lab.html#yours">See it in your room</a><a href="lab.html#widgets">Test your internet</a><a href="lab.html#shop">Try the shop</a><a href="lab.html#book">Book a meeting</a><a href="lab.html#rate">Rate us</a></div></div></div></section>
 <section class="pad" id="services"><div class="wrap"><h2>What we do.</h2>
 <ul class="cards">
 <li><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="M3 12h26M8 9h.1M12 9h.1"/></svg><h3>Websites</h3><p>Fresh build or a glow-up. Quick and sharp on a phone.</p><a class="more" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener">See one we built <span aria-hidden="true">&#8594;</span></a></li>
@@ -1060,7 +1068,13 @@ const ROWS=[
 ["Your rating now", "Jou gradering nou", "Isilinganiso sakho manje", "Umlinganiselo wakho ngoku", "Maemo a gago bjale", "Maemo a gago jaanong", "Boemo ba hao jwale"],
 ["How many reviews", "Hoeveel resensies", "Zingaki izibuyekezo", "Zingaphi izimvo", "Ditshekatsheko tše kae", "Ditshekatsheko tse kae", "Ditlhahlobo tse kae"],
 ["Rating you want", "Gradering wat jy wil hê", "Isilinganiso osifunayo", "Umlinganiselo owufunayo", "Maemo ao o a nyakago", "Maemo a o a batlang", "Boemo boo o bo batlang"],
-["five-star reviews to get there", "vyfster-resensies om daar te kom", "izibuyekezo ezinezinkanyezi ezinhlanu ukuze ufike lapho", "izimvo ezineenkwenkwezi ezintlanu ukuze ufike apho", "ditshekatsheko tša dinaledi tše hlano go fihla moo", "ditshekatsheko tsa dinaledi tse tlhano go fitlha koo", "ditlhahlobo tsa dinaledi tse hlano ho fihla moo"]];
+["five-star reviews to get there", "vyfster-resensies om daar te kom", "izibuyekezo ezinezinkanyezi ezinhlanu ukuze ufike lapho", "izimvo ezineenkwenkwezi ezintlanu ukuze ufike apho", "ditshekatsheko tša dinaledi tše hlano go fihla moo", "ditshekatsheko tsa dinaledi tse tlhano go fitlha koo", "ditlhahlobo tsa dinaledi tse hlano ho fihla moo"],
+["Snap your room, tap where you want it, pinch to resize.", "Neem 'n foto van jou kamer, tik waar jy dit wil hê, knyp om die grootte te verander.", "Thwebula igumbi lakho, thepha lapho uyifuna khona, shutheka ukushintsha usayizi.", "Fota igumbi lakho, cofa apho uyifuna khona, shwabanisa ukutshintsha ubungakanani.", "Tšea senepe sa phapoši ya gago, kgotla mo o se nyakago, pitla go fetola bogolo.", "Tsaya setshwantsho sa phaposi ya gago, tobetsa fa o se batlang, pitla go fetola bogolo.", "Nka setshwantsho sa phaposi ya hao, tobetsa moo o se batlang, petetsa ho fetola boholo."],
+["Come play in the Lab.", "Kom speel in die Lab.", "Woza uzodlala ku-Lab.", "Yiza uzokudlala kwiLab.", "Etla o bapale ka Lab.", "Tla o tshameke mo Lab.", "Tlo bapala ka hara Lab."],
+["Tap, spin and drag. Everything moves, and it's free to try.", "Tik, draai en sleep. Alles beweeg, en dis gratis om te probeer.", "Thepha, jikelezisa, udonse. Konke kuyanyakaza, futhi kumahhala ukuzama.", "Cofa, jikelezisa, utsale. Yonke into iyashukuma, kwaye kusimahla ukuzama.", "Kgotla, dikološa, goga. Tšohle di a sepela, gomme ke mahala go leka.", "Tobetsa, dikolosa, goga. Tsotlhe di a tsamaya, mme go leka ke mahala.", "Tobetsa, potolosa, hula. Tsohle di a tsamaya, mme ho leka ke mahala."],
+["Open the Lab", "Maak die Lab oop", "Vula i-Lab", "Vula iLab", "Bula Lab", "Bula Lab", "Bula Lab"],
+["Test your internet", "Toets jou internet", "Hlola i-inthanethi yakho", "Vavanya i-intanethi yakho", "Leka inthanete ya gago", "Leka inthanete ya gago", "Leka inthanete ya hao"],
+["Rate us", "Gradeer ons", "Sikale", "Sikale", "Re lekanyetše", "Re lekanyetse", "Re lekanye"]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
