@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haileydigital.co.za/sitemap.xml
