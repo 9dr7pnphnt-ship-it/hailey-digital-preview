@@ -309,6 +309,10 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 .stars{font-size:2.2rem;letter-spacing:6px;line-height:1;width:max-content;background:linear-gradient(90deg,#ffc34a var(--fill,80%),#ffffff26 var(--fill,80%));-webkit-background-clip:text;background-clip:text;color:transparent}
 #bookform{display:flex;flex-direction:column;gap:12px}#bookform[hidden],#booksend[hidden]{display:none}#bookform input{margin-top:6px}.hp{position:absolute;left:-9999px;width:1px;height:1px}#booknote{margin:0;color:#7fe0e2;font-weight:700}#booknote:empty{display:none}
 [hidden]{display:none!important}
+.widgets{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.widgets article{background:var(--deep);border:1px solid rgba(159,182,189,.2);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}.widgets h3{margin:0;font-size:1.3rem}.widgets p{margin:0;color:var(--soft);font-size:.9rem}
+.big b{font:800 3.6rem/1 ui-rounded,"SF Pro Rounded",sans-serif;font-variant-numeric:tabular-nums}.big small{color:var(--soft);margin-left:6px}
+.meter{width:100%;height:10px;border-radius:9px;background:#ffffff14;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#0f8b8d,#ff6b4a);transform-origin:0 50%;transform:scaleX(0);transition:transform 200ms var(--out)}
+.bars{display:flex;align-items:flex-end;gap:5px;width:100%;height:90px}.bars i{flex:1;height:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(#3fb9bb,#0f8b8d55);transform-origin:50% 100%;transform:scaleY(.05);transition:transform 420ms var(--out)}
 .calhead{display:flex;justify-content:space-between;align-items:center}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #cal b{color:var(--soft);font-size:.75rem;padding:4px 0}
@@ -334,7 +338,7 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <p class="lead">Real ones. Tap in and have a scroll.</p>
 <div class="sites"><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-plumb-m.jpg"><img src="img/ex-plumb.jpg" alt="The Plumb Africa website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Plumb Africa</h3><p>Plumbers, but make it space age.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/plumb-africa-preview/" target="_blank" rel="noopener" aria-label="Open the Plumb Africa website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-mesty-m.jpg"><img src="img/ex-mesty.jpg" alt="The Mesty Olive Oil website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>Mesty Olive Oil</h3><p>That tin really pours.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/mesty-preview/" target="_blank" rel="noopener" aria-label="Open the Mesty Olive Oil website">Open it &#8599;</a></div></article><article class="site pop"><a class="screen" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" tabindex="-1"><picture><source media="(max-width:760px)" srcset="img/ex-dinfo-m.jpg"><img src="img/ex-dinfo.jpg" alt="The D-Infotech website" loading="lazy" decoding="async"></picture></a><div class="name"><div><em>We built this</em><h3>D-Infotech</h3><p>Whole shop, live map, sorted.</p></div><a class="open" href="https://9dr7pnphnt-ship-it.github.io/dinfotech-preview/" target="_blank" rel="noopener" aria-label="Open the D-Infotech website">Open it &#8599;</a></div></article></div></div></section>
 
-<section class="pad" id="toys"><div class="wrap"><h2>What do you want to do?</h2><div class="wants" role="group" aria-label="Pick a tool"><a href="#rate">Get reviews</a><a href="#book">Book a meeting</a><a href="#t-product">Show off my product</a><a href="#t-room">Let people see it at home</a><a href="#t-old">Refresh my website</a><a href="#t-quote">Get a quote</a><a href="#t-lounge">Sell a whole room</a><a href="#brand">Get a new look</a><a href="#video">Get seen on social</a><a href="#maker">Plan a room</a><a href="#shop">Sell online</a><a href="#chat">Sell on WhatsApp</a></div>
+<section class="pad" id="toys"><div class="wrap"><h2>What do you want to do?</h2><div class="wants" role="group" aria-label="Pick a tool"><a href="#widgets">Test my internet</a><a href="#rate">Get reviews</a><a href="#book">Book a meeting</a><a href="#t-product">Show off my product</a><a href="#t-room">Let people see it at home</a><a href="#t-old">Refresh my website</a><a href="#t-quote">Get a quote</a><a href="#t-lounge">Sell a whole room</a><a href="#brand">Get a new look</a><a href="#video">Get seen on social</a><a href="#maker">Plan a room</a><a href="#shop">Sell online</a><a href="#chat">Sell on WhatsApp</a></div>
 <p class="lead">Pick one. Each of these can go on your own website.</p>
 
 <div class="toy pop">
@@ -448,6 +452,14 @@ footer{padding:40px 0 90px;border-top:1px solid rgba(159,182,189,.16);color:var(
 <div><span class="lbl">What stood out?</span><div class="row"><button type="button" class="pill" data-tag="Quick" aria-pressed="false">Quick</button><button type="button" class="pill" data-tag="Friendly" aria-pressed="false">Friendly</button><button type="button" class="pill" data-tag="Great quality" aria-pressed="false">Great quality</button><button type="button" class="pill" data-tag="Good price" aria-pressed="false">Good price</button><button type="button" class="pill" data-tag="Would come back" aria-pressed="false">Would come back</button></div></div>
 <label class="lbl">Tell us more<input type="text" id="rtext" maxlength="140" autocomplete="off"></label>
 <a class="btn" id="rsend" href="https://wa.me/27794473865">Send my rating</a></div></div></div></section>
+
+<section class="pad" id="widgets"><div class="wrap"><h2>Cool little widgets.</h2>
+<p class="lead">Small things that make a website feel alive.</p>
+<div class="widgets">
+<article><span class="for">Check your connection</span><h3>Internet speed test</h3><div class="big"><b id="spd">0</b><small>Mbps</small></div><div class="meter"><i id="spdbar"></i></div><p id="spdnote">Tap to test. Uses about 10 MB of data.</p><button type="button" class="btn" id="spdgo">Test my speed</button></article>
+<article><span class="for">How quick is this page</span><h3>Page load time</h3><div class="big"><b id="loadt">-</b><small>seconds</small></div><p>Measured on your device, just now. Slow pages lose customers.</p></article>
+<article><span class="for">See who's visiting</span><h3>Visitor chart</h3><div class="big"><b id="views">0</b><small>views</small></div><div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row"><button type="button" class="pill" data-range="week" aria-pressed="false">This week</button><button type="button" class="pill" data-range="month" aria-pressed="true">This month</button></div><p>Sample numbers. On your site it shows your real visitors.</p></article>
+</div></div></section>
 
 <section class="pad" id="shop"><div class="wrap"><span class="for" >You want to sell online</span><h2>Your online store.</h2>
 <p class="lead">Add a few things and check out. It's a demo, so nothing gets sold.</p>
@@ -757,12 +769,34 @@ const ROWS=[
 ["Booked! We'll see you then.", "Bespreek! Ons sien jou dan.", "Kubhukhiwe! Sizokubona ngaleso sikhathi.", "Kubhukishiwe! Siza kukubona ngoko.", "Go beeletšwe! Re tla go bona ka nako yeo.", "Go beeletswe! Re tla go bona ka nako eo.", "Ho beheletswe! Re tla o bona ka nako eo."],
 ["Someone just took that time. Pick another.", "Iemand het pas daardie tyd gevat. Kies 'n ander.", "Kukhona osanda kusithatha leso sikhathi. Khetha esinye.", "Kukho osandul' ukulithatha elo xesha. Khetha elinye.", "Motho yo mongwe o sa tšwa go tšea nako yeo. Kgetha ye nngwe.", "Mongwe o sa tswa go tsaya nako eo. Tlhopha e nngwe.", "Motho e mong o sa tswa nka nako eo. Kgetha e nngwe."],
 ["Check your name and number.", "Gaan jou naam en nommer na.", "Hlola igama nenombolo yakho.", "Khangela igama nenombolo yakho.", "Lekola leina le nomoro ya gago.", "Tlhola leina le nomoro ya gago.", "Hlahloba lebitso le nomoro ya hao."],
-["Couldn't book. Send it on WhatsApp instead.", "Kon nie bespreek nie. Stuur dit eerder op WhatsApp.", "Asikwazanga ukubhukha. Kuthumele ku-WhatsApp.", "Asikwazanga ukubhukisha. Yithumele ku-WhatsApp.", "Ga re a kgona go beeletša. Romela ka WhatsApp.", "Ga re a kgona go beeletsa. Romela ka WhatsApp.", "Ha re a kgona ho beheletsa. Romela ka WhatsApp."]];
+["Couldn't book. Send it on WhatsApp instead.", "Kon nie bespreek nie. Stuur dit eerder op WhatsApp.", "Asikwazanga ukubhukha. Kuthumele ku-WhatsApp.", "Asikwazanga ukubhukisha. Yithumele ku-WhatsApp.", "Ga re a kgona go beeletša. Romela ka WhatsApp.", "Ga re a kgona go beeletsa. Romela ka WhatsApp.", "Ha re a kgona ho beheletsa. Romela ka WhatsApp."],
+["Cool little widgets.", "Oulike klein widgets.", "Amawijethi amancane amnandi.", "Iiwijethi ezincinane ezimnandi.", "Diwijete tše nnyane tše botse.", "Diwijete tse dinnye tse di monate.", "Diwijete tse nyane tse monate."],
+["Small things that make a website feel alive.", "Klein goedjies wat 'n webwerf laat leef.", "Izinto ezincane ezenza iwebhusayithi iphile.", "Izinto ezincinci ezenza iwebhusayithi iphile.", "Dilo tše nnyane tše di dirago gore wepesaete e phele.", "Dilo tse dinnye tse di dirang gore webosaete e tshele.", "Dintho tse nyane tse etsang hore webosaete e phele."],
+["Test my internet", "Toets my internet", "Hlola i-inthanethi yami", "Vavanya i-intanethi yam", "Leka inthanete ya ka", "Leka inthanete ya me", "Leka inthanete ya ka"],
+["Check your connection", "Toets jou verbinding", "Hlola ukuxhumana kwakho", "Khangela uqhagamshelwano lwakho", "Lekola kgokagano ya gago", "Tlhola kgolagano ya gago", "Hlahloba khokahano ya hao"],
+["Internet speed test", "Internetspoedtoets", "Ukuhlolwa kwesivinini se-inthanethi", "Uvavanyo lwesantya se-intanethi", "Teko ya lebelo la inthanete", "Teko ya lebelo la inthanete", "Teko ya lebelo la inthanete"],
+["Tap to test. Uses about 10 MB of data.", "Tik om te toets. Gebruik omtrent 10 MB data.", "Thepha ukuze uhlole. Kusebenzisa cishe u-10 MB wedatha.", "Cofa uvavanye. Isebenzisa malunga ne-10 MB yedatha.", "Kgotla go leka. E šomiša tekano ya 10 MB ya datha.", "Tobetsa go leka. E dirisa 10 MB ya data.", "Tobetsa ho leka. E sebedisa 10 MB ya data."],
+["Test my speed", "Toets my spoed", "Hlola isivinini sami", "Vavanya isantya sam", "Leka lebelo la ka", "Leka lebelo la me", "Leka lebelo la ka"],
+["Testing…", "Toets…", "Siyahlola…", "Siyavavanya…", "Re a leka…", "Re a leka…", "Re a leka…"],
+["Flying. Good for video and calls.", "Dit vlieg. Goed vir video en oproepe.", "Iyandiza. Ilungele amavidiyo namakholi.", "Iyabhabha. Ilungele iividiyo neefowuni.", "E a fofa. E loketše bidio le megala.", "E a fofa. E siametse bidio le megala.", "E a fofa. E loketse video le mehala."],
+["Solid for everyday browsing.", "Goed vir alledaagse gebruik.", "Ilungele ukusebenzisa kwansuku zonke.", "Ilungele ukusetyenziswa kwemihla ngemihla.", "E lokile go tšhomišo ya letšatši le letšatši.", "E siame mo tirisong ya letsatsi le letsatsi.", "E loketse tshebediso ya letsatsi le letsatsi."],
+["On the slow side.", "Aan die stadige kant.", "Ihamba kancane.", "Iyacotha.", "E a nanya.", "E bonya.", "E a lieha."],
+["Couldn't run the test. Check your connection.", "Kon nie toets nie. Gaan jou verbinding na.", "Asikwazanga ukuhlola. Hlola ukuxhumana kwakho.", "Asikwazanga ukuvavanya. Khangela uqhagamshelwano lwakho.", "Ga re a kgona go leka. Lekola kgokagano ya gago.", "Ga re a kgona go leka. Tlhola kgolagano ya gago.", "Ha re a kgona ho leka. Hlahloba khokahano ya hao."],
+["How quick is this page", "Hoe vinnig is hierdie bladsy", "Lishesha kangakanani leli khasi", "Likhawuleza kangakanani eli phepha", "Letlakala le le akgofa gakaakang", "Tsebe e e bonako go le kae", "Leqephe lena le potlakile hakae"],
+["Page load time", "Laaityd van die bladsy", "Isikhathi sokulayisha ikhasi", "Ixesha lokulayisha iphepha", "Nako ya go laiša letlakala", "Nako ya go laisa tsebe", "Nako ya ho laola leqephe"],
+["seconds", "sekondes", "imizuzwana", "imizuzwana", "metsotswana", "metsotswana", "metsotswana"],
+["Measured on your device, just now. Slow pages lose customers.", "Nou net op jou toestel gemeet. Stadige bladsye verloor kliënte.", "Kulinganiswe kudivayisi yakho manje. Amakhasi ahamba kancane alahlekelwa amakhasimende.", "Kulinganiswe kwisixhobo sakho ngoku. Amaphepha acothayo alahlekelwa ngabathengi.", "E lekantšwe sedirišweng sa gago gona bjale. Matlakala a go nanya a lahlegelwa ke bareki.", "E lekantswe mo sedirisweng sa gago jaanong. Ditsebe tse di bonya di latlhegelwa ke bareki.", "E lekantswe sesebedisweng sa hao hona joale. Maqephe a liehang a lahlehelwa ke bareki."],
+["See who's visiting", "Sien wie kom kuier", "Bona ukuthi ubani ovakashayo", "Bona ukuba ngubani otyelelayo", "Bona gore ke mang a etetšego", "Bona gore ke mang a etang", "Bona hore na ke mang a etetseng"],
+["Visitor chart", "Besoekersgrafiek", "Ishadi lezivakashi", "Itshati yabatyeleli", "Tšhate ya baeti", "Tšhate ya baeti", "Tjhate ya baeti"],
+["views", "besoeke", "ukubukwa", "imiboniso", "dipogelo", "dipono", "dipono"],
+["This week", "Hierdie week", "Kuleli sonto", "Kule veki", "Beke ye", "Beke e", "Beke ena"],
+["This month", "Hierdie maand", "Kule nyanga", "Kule nyanga", "Kgwedi ye", "Kgwedi e", "Kgwedi ena"],
+["Sample numbers. On your site it shows your real visitors.", "Voorbeeldsyfers. Op jou werf wys dit jou regte besoekers.", "Amanani ayisampula. Kusayithi lakho abonisa izivakashi zakho zangempela.", "Amanani omzekelo. Kwisayithi yakho abonisa abatyeleli bakho bokwenene.", "Dipalo tša mohlala. Saeteng ya gago e bontšha baeti ba gago ba nnete.", "Dipalo tsa sekao. Mo saeteng ya gago e bontsha baeti ba gago ba mmatota.", "Dipalo tsa mohlala. Saeteng ya hao e bontsha baeti ba hao ba nnete."]];
 const MAP=new Map(ROWS.map(r=>[r[0],r]));
 let now=0;
 window.tr=s=>{const r=MAP.get(s);return r&&r[now]||s};
 // remember every piece of text in its English form, then swap it
-const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body,#rword,#booknote",nodes=[];
+const skip="script,style,.ticker,.old,.new,.tag,.star,#mylist,#lang,#cart,#plan,#brandbox,#wa-body,#rword,#booknote,#spdnote",nodes=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walk.nextNode()){const n=walk.currentNode,t=n.nodeValue.trim();if(MAP.has(t)&&!n.parentElement.closest(skip))nodes.push([n,n.nodeValue,t])}
 const select=document.getElementById("lang");
@@ -1198,6 +1232,27 @@ for(const n of["pointerup","pointercancel"])svg.addEventListener(n,()=>dragging=
 slider.addEventListener("input",()=>set(+slider.value));text.addEventListener("input",send);
 $$("[data-tag]").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");send()}));
 document.addEventListener("langchange",()=>set(score));set(score)})();
+
+// ---- little widgets: speed test, page load time, visitor chart ----
+(()=>{const go=$("#spdgo");if(!go)return;const num=$("#spd"),bar=$("#spdbar"),note=$("#spdnote");
+// real download from Cloudflare's public speed endpoint, only when tapped; stops at 10 MB or 8 seconds
+const URL_DOWN="https://speed.cloudflare.com/__down?bytes=10000000";
+const show=v=>{num.textContent=v<10?v.toFixed(1):Math.round(v);bar.style.transform="scaleX("+Math.min(1,Math.log10(1+v)/Math.log10(301))+")"};
+go.addEventListener("click",async()=>{go.disabled=true;note.textContent=T("Testing…");show(0);const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),8000);let got=0,first=0,last=0;
+ try{const res=await fetch(URL_DOWN,{cache:"no-store",signal:stop.signal});if(!res.ok||!res.body)throw 0;const reader=res.body.getReader();
+  for(;;){const{done,value}=await reader.read();if(done)break;last=performance.now();if(!first){first=last;continue}got+=value.length;if(last-first>200)show(got*8/((last-first)/1000)/1e6)}}
+ catch(e){}
+ clearTimeout(timer);const secs=(last-first)/1000;
+ if(got>0&&secs>0){const v=got*8/secs/1e6;show(v);note.textContent=T(v>=25?"Flying. Good for video and calls.":v>=8?"Solid for everyday browsing.":"On the slow side.")}
+ else note.textContent=T("Couldn't run the test. Check your connection.");
+ go.disabled=false});
+const load=()=>{const n=performance.getEntriesByType("navigation")[0];const ms=n&&(n.loadEventEnd||n.domComplete);if(ms)$("#loadt").textContent=(ms/1000).toFixed(1)};
+if(document.readyState==="complete")load();else addEventListener("load",()=>setTimeout(load,0));
+const DATA={week:[18,26,22,34,29,45,38],month:[22,30,27,36,41,33,48,52,46,61,58,72]},bars=$$("#bars i");let range="month",seen=false;
+function chart(){const d=DATA[range],max=Math.max(...d),total=d.reduce((a,b)=>a+b,0)*(range==="month"?8:1);bars.forEach((b,i)=>{b.style.display=i<d.length?"":"none";b.style.transform="scaleY("+(seen&&d[i]?d[i]/max:.05)+")"});
+ const out=$("#views"),t0=performance.now();if(!seen)return;const tick=now=>{const k=still?1:Math.min(1,(now-t0)/700);out.textContent=Math.round(total*(1-Math.pow(1-k,3))).toLocaleString("en-ZA");if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+$$("[data-range]").forEach(b=>b.addEventListener("click",()=>{range=b.dataset.range;press($$("[data-range]"),b);chart()}));
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){seen=true;chart();o.disconnect()}},{threshold:.5}).observe($("#bars"));chart()})();
 })();
 </script>
 
