@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5zKE11M9NPGK7GHy6ae7QjPhC3Dws2QPTk4hgV/pgYc=' 'sha256-8rCzatV0egFq6sDStumv6cePOosJh/vyiyJwkfnN9wI=' 'sha256-C+TAt4vPCIJEsXseDplGKLDQTYYMig0VrnGHEG/KjQw=' 'sha256-GIKrzwRM4q5LuSVa69RWnT9sQe34Twvgy1GF7sh57OI=' 'sha256-WEKMYXYflafOM1XvwD/cQzrMqji3/TAzgLbXoGYAoXQ=' 'sha256-pS1342U18DDlSUMHKlILUlSCLggXVWugXC5q/pijJek=' 'sha256-quRbL+OssgmN04TiNZTnU5Yy++vV5y+UWbSTEhjZiaM=' 'sha256-rhRhI65S2cW1feTNCFCV5BWZT3Qujmyv5w3BTDzD4bw=' 'sha256-zCYAmn4rNA3/bKsQyU7nMX46gfNhYB2AckTboeAVPzU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="google-site-verification" content="rBQKLth_eQKD61MDmmGBYr6Jn0fmCYIibGLvIm36IR0">
@@ -279,7 +281,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(s
 let fresh=false;try{fresh=!sessionStorage.getItem("seen");sessionStorage.setItem("seen","1")}catch(x){}
 const r=await fetch(U,fresh?{method:"PUT",body:JSON.stringify({".sv":{increment:1}})}:{});const n=await r.json();if(typeof n==="number"){e.querySelector("b").textContent=n.toLocaleString("en-ZA");e.hidden=false}}catch(x){}})();</script>
 
-<footer><div class="wrap">Hailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br>Space photo: NASA.</div></footer>
+<footer><div class="wrap">Hailey Digital · Hillcrest, KwaZulu-Natal · Proudly South African<br>Space photo: NASA.<br>Secured by Gatekept AI security</div></footer>
 <script>
 (()=>{const $=s=>document.querySelector(s),f=$("#ask");
 function msg(){const s=[...f.querySelectorAll("[name=need]:checked")].map(i=>i.value),n=$("#nm").value.trim(),b=$("#bz").value.trim();
