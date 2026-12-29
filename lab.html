@@ -409,6 +409,7 @@ const paint=()=>obj.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";pain
 new IntersectionObserver(x=>seen=x[0].isIntersecting).observe(stage);
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let t=0;(function turn(now){const d=Math.min(50,now-t||16);t=now;if(seen&&!drag&&!still){ry=(ry+d*.03)%360;paint()}requestAnimationFrame(turn)})(0)})();</script>
+<section class="pad" id="crm"><div class="wrap"><h2>Try our CRM, live.</h2><p class="intro">Jobs, schedules, job cards and live tracking. Pick a business and play.</p><p>Name: <b>test</b> &nbsp; Password: <b>test</b></p><a class="btn" href="https://hailey-crm-demo.web.app" target="_blank" rel="noopener">Test the live CRM demo</a></div></section>
 <section class="pad" id="toys"><div class="wrap"><h2>What do you want to do?</h2><div class="wants" role="group" aria-label="Pick a tool"><a href="#widgets">Test my internet</a><a href="#rate">Get reviews</a><a href="#book">Book a meeting</a><a href="#t-product">Show off my product</a><a href="#t-room">Let people see it at home</a><a href="#t-old">Refresh my website</a><a href="#t-quote">Get a quote</a><a href="#t-lounge">Sell a whole room</a><a href="#brand">Get a new look</a><a href="#video">Get seen on social</a><a href="#maker">Plan a room</a><a href="#shop">Sell online</a><a href="#chat">Sell on WhatsApp</a></div>
 <p class="lead">Pick one. Each of these can go on your own website.</p>
 
