@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jHkjPpy1VCWbWdbBzjQcWX41eaAfJHxDzIwiYk48pFU=' 'sha256-AN99PxTWq8BU7rf3sBsUgxKw7J81Zff7jjJAY/Gfobc=' 'sha256-C+TAt4vPCIJEsXseDplGKLDQTYYMig0VrnGHEG/KjQw=' 'sha256-CzoY1qku2vbVGaGkAMjJdM+UmSFonU+hDASMgODSie4=' 'sha256-T36fJ6NLdr+uZGtMHRA1YvBEOJKsGkIb3hjnuw1jE1M=' 'sha256-LkSeIbWgNtxyTsKxnTeoImNETQjRfP7jW2RmaybTGjg=' 'sha256-WEKMYXYflafOM1XvwD/cQzrMqji3/TAzgLbXoGYAoXQ=' 'sha256-hnjrxJQHr8HdSpX9C2Y1thXjwUrMxJOHiKMVJXqZ+E0=' 'sha256-pS1342U18DDlSUMHKlILUlSCLggXVWugXC5q/pijJek=' 'sha256-pqpLmVsiYXAySzYpfCCA1xSf8KSegfArrhOOz5TOqlY=' 'sha256-sabAlDP60QKNx/CZwd0a4WdSm+vv10jK+kAEACzyLd8=' 'sha256-zCYAmn4rNA3/bKsQyU7nMX46gfNhYB2AckTboeAVPzU=' 'unsafe-hashes' 'sha256-n9r07yDw1PCmNvaNOQ+SdEBTI4HiW8CubTHyfkQW1Xs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jHkjPpy1VCWbWdbBzjQcWX41eaAfJHxDzIwiYk48pFU=' 'sha256-AN99PxTWq8BU7rf3sBsUgxKw7J81Zff7jjJAY/Gfobc=' 'sha256-C+TAt4vPCIJEsXseDplGKLDQTYYMig0VrnGHEG/KjQw=' 'sha256-CzoY1qku2vbVGaGkAMjJdM+UmSFonU+hDASMgODSie4=' 'sha256-SHioppRgrBw7UYUYA19jggAWcGDBb0T6VpOzi3mDRKQ=' 'sha256-LkSeIbWgNtxyTsKxnTeoImNETQjRfP7jW2RmaybTGjg=' 'sha256-WEKMYXYflafOM1XvwD/cQzrMqji3/TAzgLbXoGYAoXQ=' 'sha256-hnjrxJQHr8HdSpX9C2Y1thXjwUrMxJOHiKMVJXqZ+E0=' 'sha256-pS1342U18DDlSUMHKlILUlSCLggXVWugXC5q/pijJek=' 'sha256-pqpLmVsiYXAySzYpfCCA1xSf8KSegfArrhOOz5TOqlY=' 'sha256-sabAlDP60QKNx/CZwd0a4WdSm+vv10jK+kAEACzyLd8=' 'sha256-zCYAmn4rNA3/bKsQyU7nMX46gfNhYB2AckTboeAVPzU=' 'unsafe-hashes' 'sha256-n9r07yDw1PCmNvaNOQ+SdEBTI4HiW8CubTHyfkQW1Xs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' data: blob: https://firestore.googleapis.com http://127.0.0.1:8095; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Lab: Hailey Digital</title>
@@ -579,7 +579,7 @@ let t=0;(function turn(now){const d=Math.min(50,now-t||16);t=now;if(seen&&!drag&
 <button type="button" class="btn" id="bookopen" aria-expanded="false" aria-controls="booktool">Open the calendar</button>
 <div class="toy pop" id="booktool" hidden>
 <div class="panel"><div class="calhead"><button type="button" class="pill" id="prev" aria-label="Month before">&#8249;</button><b id="month"></b><button type="button" class="pill" id="next" aria-label="Next month">&#8250;</button></div><div id="cal"></div></div>
-<div class="panel quote"><span class="lbl">Times</span><div class="row" id="times"></div><p id="picked" aria-live="polite"></p><form id="bookform" hidden><label class="lbl">Your name<input type="text" id="bname2" maxlength="60" autocomplete="name" required></label><label class="lbl">Your number<input type="text" id="bphone" inputmode="tel" maxlength="20" autocomplete="tel" required></label><input type="text" id="bweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" id="bookgo">Confirm booking</button></form><p id="booknote" aria-live="polite"></p><a class="btn" id="booksend" href="https://wa.me/27794473865?text=">Book it on WhatsApp</a><a class="btn ghost" id="bookmail" hidden>Send by email</a></div></div></div></section>
+<div class="panel quote"><span class="lbl">Times</span><div class="row" id="times"></div><p id="picked" aria-live="polite"></p><form id="bookform" hidden><label class="lbl">Your name<input type="text" id="bname2" maxlength="60" autocomplete="name" required></label><label class="lbl">Your number<input type="text" id="bphone" inputmode="tel" maxlength="20" autocomplete="tel" required></label><input type="text" id="bweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" id="bookgo">Confirm booking</button><p class="note" style="font-size:12px;opacity:.75">Your name and number are used only by Hailey Digital, to set up this meeting.</p></form><p id="booknote" aria-live="polite"></p><a class="btn" id="booksend" href="https://wa.me/27794473865?text=">Book it on WhatsApp</a><a class="btn ghost" id="bookmail" hidden>Send by email</a></div></div></div></section>
 
 <section class="pad dv" id="devices"><div class="wrap"><h2>All your screens, linked.</h2>
 <p class="dv-intro">Tap any screen and watch the others follow. We can build this into your website or app.</p>
@@ -1289,7 +1289,8 @@ $$('a[href="#book"]').forEach(a=>a.addEventListener("click",()=>show(true)));has
 // our hours. Weekdays 9 to 4, Saturday mornings. Closed Sundays and public holidays.
 const HOURS={1:["09:00","10:00","11:00","12:00","13:00","14:00","15:00"],6:["09:00","10:00","11:00"]};for(const d of[2,3,4,5])HOURS[d]=HOURS[1];
 // the HM booking service link (booking/SETUP.md). Empty = bookings go to WhatsApp by hand
-const BOOKING_URL=window.BOOKING_URL||"";
+const local=location.hostname==="127.0.0.1";
+const BOOKING_URL=(local?"http://127.0.0.1:8095/v1/projects/demo-hailey":"https://firestore.googleapis.com/v1/projects/haileydigital")+"/databases/(default)/documents/bookings";
 const form=$("#bookform"),note=$("#booknote");form.hidden=!BOOKING_URL;$("#booksend").hidden=!!BOOKING_URL;
 const OFF=["2026-12-25","2026-12-26","2027-01-01","2027-03-22","2027-03-26","2027-03-29","2027-04-27","2027-05-01","2027-06-16","2027-08-09","2027-09-24","2027-12-16","2027-12-27"];
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -1303,9 +1304,6 @@ function send(){const a=$("#booksend"),ready=day&&time;a.classList.toggle("off",
  a.href=WA+encodeURIComponent("Hi Hailey Digital, can we sit down on "+(ready?long(day)+" at "+time:"...")+(plan?" to talk about the "+plan+" care package":"")+"?")}
 let asked=0;
 async function times(){const box=$("#times");box.innerHTML="";if(!day)return;let list=HOURS[day.getDay()];
- if(BOOKING_URL){const mine=++asked;note.textContent=T("Checking free times…");
-  try{const r=await(await fetch(BOOKING_URL+"?date="+key(day))).json();if(mine!==asked)return;list=r.times;note.textContent=list.length?"":T("That day is full. Try another.")}
-  catch(e){if(mine!==asked)return;note.textContent=T("Couldn't reach the calendar. Send it on WhatsApp instead.");$("#booksend").hidden=false}}
  box.innerHTML="";for(const h of list){const b=Object.assign(document.createElement("button"),{type:"button",className:"pill",textContent:h});b.setAttribute("aria-pressed",h===time);b.addEventListener("click",()=>{time=h;press([...box.children],b);note.textContent="";send();if(!BOOKING_URL)window.open($("#booksend").href,"_blank","noopener")});box.appendChild(b)}}
 function draw(){$("#month").textContent=month.toLocaleDateString(loc(),{month:"long",year:"numeric"});grid.innerHTML="";
  for(const d of["Mo","Tu","We","Th","Fr","Sa","Su"])grid.appendChild(Object.assign(document.createElement("b"),{textContent:d}));
@@ -1319,11 +1317,12 @@ $("#next").addEventListener("click",()=>{month.setMonth(month.getMonth()+1);draw
 $("#booksend").addEventListener("click",e=>{if(!day||!time)e.preventDefault()});
 form.addEventListener("submit",async e=>{e.preventDefault();if(!day||!time){note.textContent=T("Pick a day and a time.");return}
  const btn=$("#bookgo");btn.disabled=true;note.textContent=T("Booking…");
- try{const r=await(await fetch(BOOKING_URL,{method:"POST",body:JSON.stringify({date:key(day),time,name:$("#bname2").value,phone:$("#bphone").value,website:$("#bweb").value,about:plan?plan+" care package":""})})).json();
+ try{if($("#bweb").value){form.reset();btn.disabled=false;return}
+  const f=v=>({stringValue:v}),phone=$("#bphone").value.trim(),name=$("#bname2").value.trim();
+  const r=await fetch(BOOKING_URL+"?documentId="+key(day)+"_"+time+"&key=AIzaSyDNQ29F_7a2F6L6RBLXv9LegPARG_z55SE",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{name:f(name),phone:f(phone),date:f(key(day)),time:f(time),about:f(plan?plan+" care package":"")}})});
   if(r.ok){note.textContent=T("Booked! We'll see you then.")+" "+long(day)+", "+time;time=null;form.reset()}
-  else if(r.error==="taken"){note.textContent=T("Someone just took that time. Pick another.");time=null;await times()}
-  else note.textContent=T(r.error==="details"?"Check your name and number.":"Couldn't book. Send it on WhatsApp instead.");
-  if(r.error==="busy")$("#booksend").hidden=false}
+  else if(r.status===409){note.textContent=T("Someone just took that time. Pick another.");time=null;await times()}
+  else{note.textContent=T(r.status===403?"Check your name and number.":"Couldn't book. Send it on WhatsApp instead.");$("#booksend").hidden=false}}
  catch(err){note.textContent=T("Couldn't book. Send it on WhatsApp instead.");$("#booksend").hidden=false}
  btn.disabled=false;send()});
 // "Book now" on a package comes to the calendar and remembers which one
